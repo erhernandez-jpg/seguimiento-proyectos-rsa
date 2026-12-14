@@ -1,25 +1,19 @@
-
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CONTROL GENERAL DE PROYECTOS | MIDP — Rotoplas RSA</title>
-    <!-- Tipografía Inter desde Google Fonts -->
+    <title>Control General de Proyectos MIDP - Rotoplas Servicios de Agua</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Chart.js CDN -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-    <!-- Configuración de paleta corporativa Rotoplas -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
                     colors: {
                         roto: {
                             navy: '#002B7F',
@@ -27,7 +21,7 @@
                             blue: '#0085CA',
                             cyan: '#00A3E0',
                             light: '#E6F4FA',
-                            bg: '#F4F7FA',
+                            bg: '#F4F7FA'
                         }
                     }
                 }
@@ -35,39 +29,16 @@
         }
     </script>
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #F4F7FA;
-            color: #1E293B;
-        }
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #F1F5F9;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #CBD5E1;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94A3B8;
-        }
-        .fade-in {
-            animation: fadeIn 0.22s ease-out forwards;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
+        body { font-family: 'Inter', sans-serif; background-color: #F4F7FA; color: #1E293B; }
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #F1F5F9; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+        .fade-in { animation: fadeIn 0.2s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        #project-hover-popover { pointer-events: none; transition: opacity 0.14s ease, transform 0.14s ease; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col bg-roto-bg text-slate-800 antialiased">
@@ -76,10 +47,9 @@
     <header class="bg-roto-navy text-white shadow-lg sticky top-0 z-30 border-b-4 border-roto-cyan">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
             <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-                <!-- Logo SVG corporativo + Títulos -->
                 <div class="flex items-center gap-3.5">
-                    <div class="bg-white/10 p-2 rounded-xl border border-white/15 backdrop-blur-sm flex-shrink-0">
-                        <svg class="w-10 h-10" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Rotoplas RSA">
+                    <div class="bg-white/10 p-2 rounded-xl border border-white/15 flex-shrink-0">
+                        <svg class="w-9 h-9" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Rotoplas RSA">
                             <path d="M24 4C24 4 9 19.5 9 30C9 38.2843 15.7157 44 24 44C32.2843 44 39 38.2843 39 30C39 19.5 24 4 24 4Z" fill="url(#rotoGrad)"/>
                             <path d="M13 31.5C16.5 28.5 20.5 28.5 24 31.5C27.5 34.5 31.5 34.5 35 31.5" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
                             <path d="M15.5 36.5C18.5 34.2 21.5 34.2 24 36.5C26.5 38.8 29.5 38.8 32.5 36.5" stroke="#E6F4FA" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
@@ -93,53 +63,52 @@
                     </div>
                     <div>
                         <h1 class="text-base sm:text-xl font-extrabold tracking-tight leading-tight">
-                            CONTROL GENERAL DE PROYECTOS <span class="text-roto-cyan font-light">|</span> MIDP
+                            Control General de Proyectos MIDP
                         </h1>
                         <p class="text-xs sm:text-sm text-blue-100/90 font-normal">
-                            Rotoplas Servicios de Agua (RSA) &mdash; Ingeniería
+                            Rotoplas Servicios de Agua (RSA) &mdash; Ingeniería de Detalle
                         </p>
                     </div>
                 </div>
 
-                <!-- Controles de conexión Apps Script y Sincronización -->
-                <div class="flex items-center flex-wrap gap-2 sm:gap-2.5">
+                <div class="flex items-center flex-wrap gap-2">
                     <div id="connection-badge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 border border-white/20 text-blue-50">
-                        <span id="connection-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+                        <span id="connection-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
                         <span id="connection-text">Modo Local</span>
                     </div>
-                    <button id="btn-sync-now" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-white/50">
-                        <span id="sync-icon">🔄</span>
-                        <span>Sincronizar</span>
+                    <button id="btn-sync-now" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition-all cursor-pointer">
+                        <svg id="sync-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                        <span>Sincronizar Sheets</span>
                     </button>
-                    <button id="btn-open-apps-script" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-roto-blue hover:bg-roto-cyan text-white shadow-sm transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-white/50">
-                        <span>⚙️</span>
-                        <span>Conectar Apps Script</span>
+                    <button id="btn-open-apps-script" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-roto-blue hover:bg-roto-cyan text-white shadow-sm transition-all cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        <span>Configurar Apps Script</span>
                     </button>
                 </div>
             </div>
         </div>
 
-        <!-- Barra de Navegación por 4 Pestañas -->
+        <!-- Barra de Navegación -->
         <nav class="bg-roto-navyDark/75 border-t border-white/10">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex space-x-1 sm:space-x-2 overflow-x-auto py-2 no-scrollbar" role="tablist">
-                    <button data-tab="resumen" class="tab-btn active-tab whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-150 flex items-center gap-2 bg-white text-roto-navy shadow-sm cursor-pointer">
-                        <span>📊</span>
+                    <button data-tab="resumen" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-150 flex items-center gap-2 bg-white text-roto-navy shadow-sm cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
                         <span>Resumen General</span>
                     </button>
                     <button data-tab="proyectos" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-blue-100 hover:bg-white/10 hover:text-white transition-all duration-150 flex items-center gap-2 cursor-pointer">
-                        <span>📁</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
                         <span>Proyectos MIDP</span>
                         <span id="nav-proj-badge" class="px-1.5 py-0.5 text-[10px] rounded-full bg-roto-cyan/30 text-white font-bold">20</span>
                     </button>
                     <button data-tab="actividades" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-blue-100 hover:bg-white/10 hover:text-white transition-all duration-150 flex items-center gap-2 cursor-pointer">
-                        <span>✅</span>
-                        <span>Actividades Pendientes (-120 a +60 días)</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                        <span>Actividades Pendientes</span>
                         <span id="nav-act-badge" class="px-1.5 py-0.5 text-[10px] rounded-full bg-amber-400/30 text-white font-bold">0</span>
                     </button>
                     <button data-tab="recordatorios" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-blue-100 hover:bg-white/10 hover:text-white transition-all duration-150 flex items-center gap-2 cursor-pointer">
-                        <span>🔔</span>
-                        <span>Recordatorios a Empleados</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                        <span>Recordatorios</span>
                     </button>
                 </div>
             </div>
@@ -151,57 +120,51 @@
 
         <!-- ==================== PESTAÑA 1: RESUMEN GENERAL ==================== -->
         <section id="tab-resumen" class="tab-panel fade-in space-y-6">
-            <!-- 6 Tarjetas KPI -->
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 hover:shadow-md transition-shadow">
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
                     <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total Proyectos</span>
                     <p id="kpi-total" class="text-3xl font-extrabold text-roto-navy mt-1.5">20</p>
                     <p class="text-[11px] text-slate-400 mt-1">Cartera BD_PROYECTOS</p>
                 </div>
-
-                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 hover:shadow-md transition-shadow">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Terminados (Cerrado)</span>
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Terminados</span>
                     <p id="kpi-terminados" class="text-3xl font-extrabold text-emerald-600 mt-1.5">11</p>
                     <p id="kpi-terminados-pct" class="text-[11px] text-emerald-600/80 mt-1">55% cerrados</p>
                 </div>
-
-                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 hover:shadow-md transition-shadow">
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
                     <span class="text-[11px] font-bold uppercase tracking-wider text-roto-blue">En Curso (WIP)</span>
                     <p id="kpi-wip" class="text-3xl font-extrabold text-roto-blue mt-1.5">7</p>
                     <p id="kpi-wip-pct" class="text-[11px] text-roto-blue/80 mt-1">35% activos</p>
                 </div>
-
-                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 hover:shadow-md transition-shadow">
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
                     <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600">Pausados</span>
                     <p id="kpi-pausa" class="text-3xl font-extrabold text-amber-600 mt-1.5">2</p>
                     <p id="kpi-pausa-pct" class="text-[11px] text-amber-600/80 mt-1">10% en pausa</p>
                 </div>
-
-                <div class="bg-gradient-to-br from-roto-navy to-roto-blue rounded-2xl p-4 shadow-sm text-white hover:shadow-md transition-shadow">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-blue-100">Pendientes (-120 a +60 d)</span>
+                <div class="bg-gradient-to-br from-roto-navy to-roto-blue rounded-2xl p-4 shadow-sm text-white">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-blue-100">Ventana (-120 a +60 d)</span>
                     <p id="kpi-ventana" class="text-3xl font-extrabold mt-1.5">0</p>
-                    <p class="text-[11px] text-blue-100/90 mt-1">Ventana activa MIDP</p>
+                    <p class="text-[11px] text-blue-100/90 mt-1">Actividades activas</p>
                 </div>
-
-                <div class="bg-white rounded-2xl p-4 shadow-sm border border-red-200 hover:shadow-md transition-shadow">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-red-600">Críticas / Vencidas</span>
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-red-200">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-red-600">Vencidas Críticas</span>
                     <p id="kpi-criticas" class="text-3xl font-extrabold text-red-600 mt-1.5">0</p>
                     <p class="text-[11px] text-red-500 mt-1">Atención prioritaria</p>
                 </div>
             </div>
 
-            <!-- Bloque: Resumen Ejecutivo Automático -->
+            <!-- Resumen Ejecutivo Automático -->
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
                 <div class="bg-gradient-to-r from-roto-navy via-roto-navy to-roto-blue px-5 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                     <div class="flex items-center gap-2.5 text-white">
-                        <span class="text-lg">📄</span>
+                        <svg class="w-5 h-5 text-roto-cyan flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                         <div>
                             <h2 class="text-sm sm:text-base font-bold tracking-tight">Resumen Ejecutivo Automático</h2>
                             <p class="text-[11px] text-blue-100/80">Generado dinámicamente con el corte de proyectos y ventana -120/+60 días</p>
                         </div>
                     </div>
                     <button id="btn-copy-summary" type="button" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition-all cursor-pointer">
-                        <span>📋</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                         <span>Copiar Resumen</span>
                     </button>
                 </div>
@@ -219,7 +182,7 @@
                 </div>
             </div>
 
-            <!-- 2 Gráficas Interactivas Chart.js -->
+            <!-- 2 Gráficas Chart.js -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col">
                     <div class="mb-4">
@@ -230,11 +193,10 @@
                         <canvas id="chart-status-donut"></canvas>
                     </div>
                 </div>
-
                 <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col">
                     <div class="mb-4">
-                        <h3 class="text-base font-bold text-roto-navy">Top Responsables con Pendientes en Ventana (-120 a +60 d)</h3>
-                        <p class="text-xs text-slate-500">Entregables activos asignados por colaborador</p>
+                        <h3 class="text-base font-bold text-roto-navy">Carga de Pendientes por Responsable</h3>
+                        <p class="text-xs text-slate-500">Entregables activos en ventana -120 a +60 días</p>
                     </div>
                     <div class="relative flex-1 min-h-[270px]">
                         <canvas id="chart-responsibles-bar"></canvas>
@@ -245,7 +207,6 @@
 
         <!-- ==================== PESTAÑA 2: PROYECTOS MIDP ==================== -->
         <section id="tab-proyectos" class="tab-panel hidden fade-in space-y-5">
-            <!-- Barra superior con filtros y botón "+ Crear Nuevo Proyecto" -->
             <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
                     <div class="md:col-span-4">
@@ -268,19 +229,18 @@
                         </select>
                     </div>
                     <div class="md:col-span-3">
-                        <button id="btn-open-new-project" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-emerald-600 to-roto-blue hover:from-emerald-700 hover:to-roto-navy text-white shadow-md transition-all cursor-pointer">
-                            <span class="text-base leading-none">+</span>
+                        <button id="btn-open-new-project" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-roto-navy hover:bg-roto-blue text-white shadow-sm transition-all cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
                             <span>Crear Nuevo Proyecto</span>
                         </button>
                     </div>
                 </div>
             </div>
 
-            <!-- Tabla Completa de Proyectos MIDP -->
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
                 <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between flex-wrap gap-2">
                     <h2 class="text-sm sm:text-base font-bold text-roto-navy">Catálogo BD_PROYECTOS (<span id="proj-count-label">20</span>)</h2>
-                    <span class="text-xs text-slate-500">Haz clic en "Disciplinas" para ver el desglose o en "Abrir MIDP" para ir a la hoja</span>
+                    <span class="text-xs text-slate-500">Pasa el cursor sobre un proyecto para vista previa &bull; Haz clic en una fila para abrir su Registro MIDP</span>
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
@@ -290,22 +250,20 @@
                                 <th class="py-3 px-4 font-semibold">Proyecto / Cliente</th>
                                 <th class="py-3 px-4 font-semibold">Responsable Principal</th>
                                 <th class="py-3 px-4 font-semibold">Periodo</th>
+                                <th class="py-3 px-4 font-semibold">Docs</th>
                                 <th class="py-3 px-4 font-semibold">Estado</th>
                                 <th class="py-3 px-4 font-semibold">Avance</th>
                                 <th class="py-3 px-4 font-semibold text-right">Acciones</th>
                             </tr>
                         </thead>
-                        <tbody id="projects-table-body" class="divide-y divide-slate-100 text-sm">
-                            <!-- Renderizado dinámico -->
-                        </tbody>
+                        <tbody id="projects-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
                     </table>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== PESTAÑA 3: ACTIVIDADES PENDIENTES (-120 A +60 DÍAS) ==================== -->
+        <!-- ==================== PESTAÑA 3: ACTIVIDADES PENDIENTES ==================== -->
         <section id="tab-actividades" class="tab-panel hidden fade-in space-y-5">
-            <!-- Píldoras de Filtro Rápido por Ventana de Tiempo -->
             <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-4">
                 <div class="flex flex-wrap items-center gap-2" id="window-pills-container">
                     <button type="button" data-window="ventana" class="window-pill px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 bg-roto-navy text-white shadow-sm">
@@ -330,10 +288,9 @@
                     </button>
                 </div>
 
-                <!-- Filtros adicionales -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-slate-100">
                     <div>
-                        <label for="filter-act-search" class="block text-xs font-semibold text-slate-500 mb-1">Buscar descripción</label>
+                        <label for="filter-act-search" class="block text-xs font-semibold text-slate-500 mb-1">Buscar descripción o código</label>
                         <input id="filter-act-search" type="text" placeholder="Ej. Unifilar, Layout, BIM..." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:border-roto-blue focus:ring-2 focus:ring-roto-blue/20 outline-none">
                     </div>
                     <div>
@@ -361,11 +318,10 @@
                 </div>
             </div>
 
-            <!-- Tabla Detallada de Actividades (Sin límite de 5 registros) -->
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
                 <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between flex-wrap gap-2">
-                    <h2 class="text-sm sm:text-base font-bold text-roto-navy">Actividades Detectadas (<span id="act-count-label">0</span>)</h2>
-                    <span class="text-xs text-slate-500">Mostrando todos los registros sin límite &bull; Ordenado por urgencia</span>
+                    <h2 class="text-sm sm:text-base font-bold text-roto-navy">Actividades Pendientes Detectadas (<span id="act-count-label">0</span>)</h2>
+                    <span class="text-xs text-slate-500">Listado completo sin límite &bull; Ordenado por fecha estimada</span>
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
@@ -374,7 +330,7 @@
                                 <th class="py-3 px-3.5 font-semibold">Estado</th>
                                 <th class="py-3 px-3.5 font-semibold">Prioridad</th>
                                 <th class="py-3 px-3.5 font-semibold">Proyecto</th>
-                                <th class="py-3 px-3.5 font-semibold">Descripción</th>
+                                <th class="py-3 px-3.5 font-semibold">Descripción / Código</th>
                                 <th class="py-3 px-3.5 font-semibold">Responsable</th>
                                 <th class="py-3 px-3.5 font-semibold">Fecha Fin</th>
                                 <th class="py-3 px-3.5 font-semibold">Días</th>
@@ -382,47 +338,38 @@
                                 <th class="py-3 px-3.5 font-semibold text-right">Enlace</th>
                             </tr>
                         </thead>
-                        <tbody id="activities-table-body" class="divide-y divide-slate-100 text-sm">
-                            <!-- Renderizado dinámico -->
-                        </tbody>
+                        <tbody id="activities-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
                     </table>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== PESTAÑA 4: RECORDATORIOS A EMPLEADOS ==================== -->
+        <!-- ==================== PESTAÑA 4: RECORDATORIOS ==================== -->
         <section id="tab-recordatorios" class="tab-panel hidden fade-in space-y-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- Directorio de Colaboradores Activos (BD_RESPONSABLES) -->
                 <div class="lg:col-span-8 space-y-4">
                     <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                         <div>
                             <h2 class="text-base font-bold text-roto-navy">Directorio de Colaboradores Activos (BD_RESPONSABLES)</h2>
-                            <p class="text-xs text-slate-500">Conteo automático de tareas en la ventana -120 a +60 días</p>
+                            <p class="text-xs text-slate-500">Conteo automático de entregables pendientes en ventana -120 a +60 días</p>
                         </div>
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-roto-light text-roto-navy">
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-roto-light text-roto-navy">
                             Ventana: -120 a +60 días
                         </span>
                     </div>
-
-                    <div id="employees-directory-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <!-- Renderizado dinámico de tarjetas por empleado -->
-                    </div>
+                    <div id="employees-directory-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                 </div>
 
-                <!-- Historial de Recordatorios Enviados -->
                 <div class="lg:col-span-4">
                     <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden sticky top-36">
                         <div class="bg-roto-navy px-5 py-3.5 text-white flex items-center justify-between">
                             <h3 class="text-sm font-bold flex items-center gap-2">
-                                <span>🕒</span>
+                                <svg class="w-4 h-4 text-roto-cyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                                 <span>Historial de Recordatorios</span>
                             </h3>
                             <button id="btn-clear-history" type="button" class="text-xs text-blue-200 hover:text-white transition-colors cursor-pointer">Limpiar</button>
                         </div>
-                        <div id="reminder-history-list" class="p-4 space-y-2.5 max-h-[540px] overflow-y-auto text-xs">
-                            <!-- Renderizado desde localStorage -->
-                        </div>
+                        <div id="reminder-history-list" class="p-4 space-y-2.5 max-h-[540px] overflow-y-auto text-xs"></div>
                     </div>
                 </div>
             </div>
@@ -437,33 +384,277 @@
         </div>
     </footer>
 
-    <!-- ==================== MODAL: CREAR NUEVO PROYECTO (IDÉNTICO A NuevoProyecto.html / proyectos.gs) ==================== -->
-    <div id="modal-new-project" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/55 backdrop-blur-xs p-4">
+    <!-- ==================== TARJETA FLOTANTE: VISTA PREVIA HOVER DE PROYECTO ==================== -->
+    <div id="project-hover-popover" class="fixed z-40 hidden w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+        <div class="bg-roto-navy px-4 py-3 text-white flex items-start justify-between gap-2">
+            <div class="min-w-0">
+                <p id="hp-id" class="text-[10px] font-bold uppercase tracking-wider text-roto-cyan"></p>
+                <h4 id="hp-name" class="text-sm font-bold leading-snug truncate"></h4>
+                <p id="hp-meta" class="text-[11px] text-blue-100/90 truncate mt-0.5"></p>
+            </div>
+            <span id="hp-status" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/15 flex-shrink-0"></span>
+        </div>
+        <div class="p-4 space-y-3.5">
+            <div>
+                <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Control de Documentos MIDP</p>
+                <div class="grid grid-cols-4 gap-2 text-center">
+                    <div class="bg-slate-50 rounded-xl p-2 border border-slate-100">
+                        <span class="block text-[10px] text-slate-500">Total</span>
+                        <strong id="hp-docs-total" class="text-sm font-extrabold text-roto-navy">0</strong>
+                    </div>
+                    <div class="bg-emerald-50 rounded-xl p-2 border border-emerald-100">
+                        <span class="block text-[10px] text-emerald-700">Term.</span>
+                        <strong id="hp-docs-done" class="text-sm font-extrabold text-emerald-700">0</strong>
+                    </div>
+                    <div class="bg-amber-50 rounded-xl p-2 border border-amber-100">
+                        <span class="block text-[10px] text-amber-700">Pend.</span>
+                        <strong id="hp-docs-pend" class="text-sm font-extrabold text-amber-700">0</strong>
+                    </div>
+                    <div class="bg-roto-light rounded-xl p-2 border border-roto-cyan/20">
+                        <span class="block text-[10px] text-roto-navy">Avance</span>
+                        <strong id="hp-progress" class="text-sm font-extrabold text-roto-navy">0%</strong>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Avance por Disciplina</p>
+                <div id="hp-disciplines" class="space-y-1.5"></div>
+            </div>
+        </div>
+        <div class="bg-slate-50 px-4 py-2 border-t border-slate-100 text-[11px] font-semibold text-roto-blue flex items-center justify-between">
+            <span>Clic para abrir el Registro de Actividades MIDP</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL AMPLIO: REGISTRO DE ACTIVIDADES MIDP (MIDP MAESTRO) ==================== -->
+    <div id="modal-midp-sheet" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-3 sm:p-5">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-6xl max-h-[92vh] flex flex-col overflow-hidden fade-in">
+            <!-- Encabezado Control del Proyecto -->
+            <div class="bg-roto-navy px-6 py-4 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 flex-shrink-0">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span id="midp-m-id" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-roto-cyan/25 text-roto-cyan">PRJ0000</span>
+                        <span id="midp-m-status" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-white/15">WIP</span>
+                        <span id="midp-m-year" class="text-xs text-blue-200">2026</span>
+                    </div>
+                    <h3 id="midp-m-title" class="text-lg sm:text-xl font-extrabold leading-snug mt-1 truncate">Nombre del Proyecto</h3>
+                    <p id="midp-m-meta" class="text-xs text-blue-100/90 mt-0.5"></p>
+                </div>
+                <div class="flex items-center gap-2 flex-shrink-0">
+                    <a id="midp-m-sheet-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-roto-blue hover:bg-roto-cyan text-white transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                        <span>Abrir Google Sheet</span>
+                    </a>
+                    <button id="btn-close-midp-modal" type="button" class="p-2 rounded-xl text-blue-100 hover:bg-white/15 hover:text-white transition-colors cursor-pointer" aria-label="Cerrar">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cuerpo scrolleable -->
+            <div class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-6 bg-roto-bg/50">
+                <!-- Resumen de Control MIDP -->
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200/80">
+                        <span class="text-[11px] font-semibold text-slate-500 block">Periodo</span>
+                        <strong id="midp-m-dates" class="text-xs sm:text-sm font-bold text-slate-800 mt-1 block">--</strong>
+                    </div>
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200/80">
+                        <span class="text-[11px] font-semibold text-slate-500 block">Total Documentos</span>
+                        <strong id="midp-m-total" class="text-xl font-extrabold text-roto-navy mt-0.5 block">0</strong>
+                    </div>
+                    <div class="bg-white p-3.5 rounded-xl border border-emerald-200">
+                        <span class="text-[11px] font-semibold text-emerald-700 block">Terminados</span>
+                        <strong id="midp-m-done" class="text-xl font-extrabold text-emerald-600 mt-0.5 block">0</strong>
+                    </div>
+                    <div class="bg-white p-3.5 rounded-xl border border-amber-200">
+                        <span class="text-[11px] font-semibold text-amber-700 block">Pendientes</span>
+                        <strong id="midp-m-pend" class="text-xl font-extrabold text-amber-600 mt-0.5 block">0</strong>
+                    </div>
+                    <div class="bg-roto-light p-3.5 rounded-xl border border-roto-cyan/30 col-span-2 sm:col-span-1">
+                        <span class="text-[11px] font-semibold text-roto-navy block">Avance General</span>
+                        <strong id="midp-m-progress" class="text-xl font-extrabold text-roto-navy mt-0.5 block">0%</strong>
+                    </div>
+                </div>
+
+                <!-- Formulario: Registrar Nueva Actividad / Documento en MIDP -->
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                    <div class="px-5 py-3 bg-slate-50 border-b border-slate-200/80 flex items-center justify-between">
+                        <h4 class="text-sm font-bold text-roto-navy flex items-center gap-2">
+                            <svg class="w-4 h-4 text-roto-blue" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                            <span>Registrar Nueva Actividad / Documento en MIDP</span>
+                        </h4>
+                        <span class="text-[11px] text-slate-500">Se refleja en el MIDP local y se envía a Google Sheets</span>
+                    </div>
+                    <form id="form-midp-activity" class="p-5 space-y-4">
+                        <!-- Código Documento auto-generado -->
+                        <div class="bg-roto-light/60 border border-roto-cyan/30 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                            <div class="min-w-0">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-roto-navy/70 block">Código Documental Auto-Generado (Columna A)</span>
+                                <input id="ma-codigo-generado" type="text" readonly class="w-full bg-transparent text-sm sm:text-base font-extrabold text-roto-navy outline-none mt-0.5" value="RSA-PRO-01-26-01-A">
+                            </div>
+                            <div class="flex items-center gap-3 text-xs flex-shrink-0">
+                                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">Tipo: <strong id="ma-tipo-preview">Proceso</strong></span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">Disciplina: <strong id="ma-disc-preview">PRO</strong></span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">No. Doc: <strong id="ma-correlativo-preview">01</strong></span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                            <div class="sm:col-span-2">
+                                <label for="ma-descripcion" class="block text-xs font-bold text-slate-700 mb-1">Descripción del Documento <span class="text-red-500">*</span></label>
+                                <input id="ma-descripcion" type="text" required placeholder="Ej. Diagrama Unifilar General de Fuerza" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:border-roto-blue focus:ring-2 focus:ring-roto-blue/20 outline-none">
+                            </div>
+                            <div>
+                                <label for="ma-codigo" class="block text-xs font-bold text-slate-700 mb-1">Código Documental <span class="text-red-500">*</span></label>
+                                <select id="ma-codigo" required class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:border-roto-blue outline-none bg-white"></select>
+                            </div>
+                            <div>
+                                <label for="ma-entidad" class="block text-xs font-bold text-slate-700 mb-1">Entidad Creadora</label>
+                                <select id="ma-entidad" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:border-roto-blue outline-none bg-white">
+                                    <option value="RSA">RSA - Rotoplas Servicios de Agua</option>
+                                    <option value="CLI">CLI - Cliente</option>
+                                    <option value="EXT">EXT - Externo / Consultor</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="ma-redactor" class="block text-xs font-bold text-slate-700 mb-1">Redactor</label>
+                                <select id="ma-redactor" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:border-roto-blue outline-none bg-white"></select>
+                            </div>
+                            <div>
+                                <label for="ma-responsable" class="block text-xs font-bold text-slate-700 mb-1">Responsable</label>
+                                <select id="ma-responsable" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:border-roto-blue outline-none bg-white"></select>
+                            </div>
+                            <div>
+                                <label for="ma-formato" class="block text-xs font-bold text-slate-700 mb-1">Formato Intercambio</label>
+                                <select id="ma-formato" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:border-roto-blue outline-none bg-white">
+                                    <option value="PDF">PDF</option>
+                                    <option value="DWG">DWG</option>
+                                    <option value="XLSX">XLSX</option>
+                                    <option value="NWD">NWD</option>
+                                    <option value="IFC">IFC</option>
+                                    <option value="RVT">RVT</option>
+                                </select>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label for="ma-estado" class="block text-xs font-bold text-slate-700 mb-1">Estado</label>
+                                    <select id="ma-estado" class="w-full px-2.5 py-2 text-xs rounded-xl border border-slate-200 focus:border-roto-blue outline-none bg-white">
+                                        <option value="S0">S0 - Trabajo en curso</option>
+                                        <option value="S1">S1 - Revisión interna</option>
+                                        <option value="S2">S2 - Revisión cliente</option>
+                                        <option value="SP">SP - Pausado</option>
+                                        <option value="A0">A0 - Publicado / Cerrado</option>
+                                        <option value="AR">AR - Archivado</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="ma-revision" class="block text-xs font-bold text-slate-700 mb-1">Revisión</label>
+                                    <select id="ma-revision" class="w-full px-2.5 py-2 text-xs rounded-xl border border-slate-200 focus:border-roto-blue outline-none bg-white">
+                                        <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+                                        <option value="D">D</option><option value="E">E</option><option value="F">F</option>
+                                        <option value="0">0</option><option value="1">1</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="ma-fecha-asig" class="block text-xs font-bold text-slate-700 mb-1">Fecha Asignación</label>
+                                <input id="ma-fecha-asig" type="date" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:border-roto-blue outline-none">
+                            </div>
+                            <div>
+                                <label for="ma-fecha-est" class="block text-xs font-bold text-slate-700 mb-1">Fecha Estimada Entrega <span class="text-red-500">*</span></label>
+                                <input id="ma-fecha-est" type="date" required class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:border-roto-blue outline-none">
+                            </div>
+                            <div>
+                                <label for="ma-fecha-real" class="block text-xs font-bold text-slate-700 mb-1">Fecha Real Entrega</label>
+                                <input id="ma-fecha-real" type="date" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:border-roto-blue outline-none">
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label for="ma-prioridad" class="block text-xs font-bold text-slate-700 mb-1">Prioridad</label>
+                                    <select id="ma-prioridad" class="w-full px-2.5 py-2 text-xs rounded-xl border border-slate-200 focus:border-roto-blue outline-none bg-white">
+                                        <option value="Media">Media</option>
+                                        <option value="Alta">Alta</option>
+                                        <option value="Crítica">Crítica</option>
+                                        <option value="Baja">Baja</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="ma-avance" class="block text-xs font-bold text-slate-700 mb-1">Avance %</label>
+                                    <input id="ma-avance" type="number" min="0" max="100" value="0" class="w-full px-2.5 py-2 text-sm rounded-xl border border-slate-200 focus:border-roto-blue outline-none">
+                                </div>
+                            </div>
+
+                            <div class="sm:col-span-2 lg:col-span-3">
+                                <label for="ma-hipervinculo" class="block text-xs font-bold text-slate-700 mb-1">Hipervínculo (Drive / CDE opcional)</label>
+                                <input id="ma-hipervinculo" type="url" placeholder="https://drive.google.com/..." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 focus:border-roto-blue outline-none">
+                            </div>
+                            <div class="flex items-end">
+                                <button id="btn-submit-midp-act" type="submit" class="w-full px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-roto-navy hover:bg-roto-blue text-white shadow-sm transition-all cursor-pointer">
+                                    Guardar en MIDP
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Tabla de Documentos / Actividades del Proyecto -->
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                    <div class="px-5 py-3 bg-slate-50 border-b border-slate-200/80 flex items-center justify-between flex-wrap gap-2">
+                        <h4 class="text-sm font-bold text-roto-navy">Matriz Documental MIDP del Proyecto (<span id="midp-m-table-count">0</span> registros)</h4>
+                        <span class="text-[11px] text-slate-500">Puedes editar el Avance % directamente en la tabla</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50/80 text-[10px] uppercase tracking-wider text-slate-500 border-b border-slate-200">
+                                    <th class="py-2.5 px-3 font-semibold">Código Documental</th>
+                                    <th class="py-2.5 px-3 font-semibold">Descripción</th>
+                                    <th class="py-2.5 px-3 font-semibold">Disc.</th>
+                                    <th class="py-2.5 px-3 font-semibold">Responsable</th>
+                                    <th class="py-2.5 px-3 font-semibold">Rev / Est</th>
+                                    <th class="py-2.5 px-3 font-semibold">Fecha Est.</th>
+                                    <th class="py-2.5 px-3 font-semibold">Prioridad</th>
+                                    <th class="py-2.5 px-3 font-semibold">Avance %</th>
+                                    <th class="py-2.5 px-3 font-semibold">Estado Doc</th>
+                                </tr>
+                            </thead>
+                            <tbody id="midp-m-table-body" class="divide-y divide-slate-100 text-xs"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: CREAR NUEVO PROYECTO (NuevoProyecto.html / proyectos.gs) ==================== -->
+    <div id="modal-new-project" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/55 p-4">
         <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden fade-in">
             <div class="bg-roto-navy px-6 py-4 text-white flex items-center justify-between">
                 <div>
                     <h3 class="text-base sm:text-lg font-bold">Crear Nuevo Proyecto MIDP</h3>
                     <p id="np-next-id-preview" class="text-xs text-roto-cyan font-semibold mt-0.5">Siguiente registro: PRJ0021 (#21)</p>
                 </div>
-                <button id="btn-close-new-project" type="button" class="p-1.5 rounded-lg text-blue-100 hover:bg-white/15 hover:text-white transition-colors cursor-pointer" aria-label="Cerrar">
-                    ✕
+                <button id="btn-close-new-project" type="button" class="p-1.5 rounded-lg text-blue-100 hover:bg-white/15 hover:text-white cursor-pointer" aria-label="Cerrar">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
             <form id="form-new-project" class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
                 <div>
                     <label for="np-nombre" class="block text-xs font-bold text-slate-700 mb-1">Nombre del Proyecto <span class="text-red-500">*</span></label>
-                    <input id="np-nombre" type="text" required placeholder="Ej. PTAR Planta Industrial Monterrey" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:border-roto-blue focus:ring-2 focus:ring-roto-blue/20 outline-none">
+                    <input id="np-nombre" type="text" required placeholder="Ej. PTAR Planta Industrial Monterrey" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:border-roto-blue outline-none">
                 </div>
-
                 <div>
                     <label for="np-cliente" class="block text-xs font-bold text-slate-700 mb-1">Cliente <span class="text-red-500">*</span></label>
-                    <input id="np-cliente" type="text" required placeholder="Ej. Walmart, IDAAN, RSA..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:border-roto-blue focus:ring-2 focus:ring-roto-blue/20 outline-none">
+                    <input id="np-cliente" type="text" required placeholder="Ej. Walmart, IDAAN, RSA..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:border-roto-blue outline-none">
                 </div>
-
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
                         <label for="np-organizacion" class="block text-xs font-bold text-slate-700 mb-1">Organización</label>
-                        <select id="np-organizacion" class="w-full px-3 py-2.5 text-sm rounded-xl border border-slate-200 focus:border-roto-blue focus:ring-2 focus:ring-roto-blue/20 outline-none bg-white">
+                        <select id="np-organizacion" class="w-full px-3 py-2.5 text-sm rounded-xl border border-slate-200 focus:border-roto-blue outline-none bg-white">
                             <option value="RSA">RSA - Rotoplas Servicios de Agua</option>
                             <option value="CLI">CLI - Cliente</option>
                             <option value="EXT">EXT - Externo / Consultor</option>
@@ -471,177 +662,185 @@
                     </div>
                     <div>
                         <label for="np-responsable" class="block text-xs font-bold text-slate-700 mb-1">Responsable Principal</label>
-                        <select id="np-responsable" class="w-full px-3 py-2.5 text-sm rounded-xl border border-slate-200 focus:border-roto-blue focus:ring-2 focus:ring-roto-blue/20 outline-none bg-white">
-                            <!-- Poblado con responsables ACTIVOS -->
-                        </select>
+                        <select id="np-responsable" class="w-full px-3 py-2.5 text-sm rounded-xl border border-slate-200 focus:border-roto-blue outline-none bg-white"></select>
                     </div>
                 </div>
-
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
                         <label for="np-inicio" class="block text-xs font-bold text-slate-700 mb-1">Fecha de Inicio <span class="text-red-500">*</span></label>
-                        <input id="np-inicio" type="date" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:border-roto-blue focus:ring-2 focus:ring-roto-blue/20 outline-none">
+                        <input id="np-inicio" type="date" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:border-roto-blue outline-none">
                     </div>
                     <div>
                         <label for="np-fin" class="block text-xs font-bold text-slate-700 mb-1">Fecha Fin</label>
-                        <input id="np-fin" type="date" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:border-roto-blue focus:ring-2 focus:ring-roto-blue/20 outline-none">
+                        <input id="np-fin" type="date" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:border-roto-blue outline-none">
                     </div>
                 </div>
-
-                <!-- Mensaje de error de validación inline -->
                 <div id="np-error-box" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-semibold text-red-700"></div>
-
-                <!-- Resultado exitoso con enlace a MIDP -->
                 <div id="np-success-box" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 space-y-2">
                     <p id="np-success-msg" class="font-bold"></p>
-                    <a id="np-success-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold transition-colors">
-                        <span>🔗</span>
+                    <a id="np-success-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold">
                         <span>Abrir hoja MIDP en nueva pestaña</span>
                     </a>
                 </div>
-
                 <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-100">
-                    <button id="btn-cancel-new-project" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer">Cancelar</button>
-                    <button id="btn-submit-new-project" type="submit" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-roto-navy hover:bg-roto-blue text-white shadow-sm transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
-                        Crear Proyecto
-                    </button>
+                    <button id="btn-cancel-new-project" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">Cancelar</button>
+                    <button id="btn-submit-new-project" type="submit" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-roto-navy hover:bg-roto-blue text-white shadow-sm cursor-pointer">Crear Proyecto</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- ==================== MODAL: DETALLE DE PROYECTO POR DISCIPLINA ==================== -->
-    <div id="modal-project" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/55 backdrop-blur-xs p-4">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full overflow-hidden fade-in">
-            <div class="bg-roto-navy px-6 py-4 text-white flex items-start justify-between gap-4">
-                <div>
-                    <span id="modal-proj-status" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-white/20 mb-1.5"></span>
-                    <h3 id="modal-proj-title" class="text-lg font-bold leading-snug"></h3>
-                    <p id="modal-proj-subtitle" class="text-xs text-blue-100 mt-0.5"></p>
-                </div>
-                <button id="btn-close-project-modal" type="button" class="p-1.5 rounded-lg text-blue-100 hover:bg-white/15 hover:text-white transition-colors cursor-pointer" aria-label="Cerrar">✕</button>
-            </div>
-            <div class="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
-                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
-                        <span class="text-slate-400 block">Responsable</span>
-                        <strong id="modal-proj-leader" class="text-slate-800 mt-0.5 block"></strong>
-                    </div>
-                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
-                        <span class="text-slate-400 block">Periodo</span>
-                        <strong id="modal-proj-dates" class="text-slate-800 mt-0.5 block"></strong>
-                    </div>
-                    <div class="bg-roto-light/70 p-3 rounded-xl border border-roto-cyan/20 col-span-2 sm:col-span-1">
-                        <span class="text-roto-navy/70 block">Avance Global</span>
-                        <strong id="modal-proj-progress" class="text-roto-navy text-base mt-0.5 block"></strong>
-                    </div>
-                </div>
-
-                <div>
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Avance por Disciplina</h4>
-                    <div id="modal-proj-disciplines" class="space-y-3"></div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==================== MODAL: CONECTAR GOOGLE APPS SCRIPT ==================== -->
-    <div id="modal-apps-script" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/55 backdrop-blur-xs p-4">
+    <!-- ==================== MODAL: CONFIGURAR GOOGLE APPS SCRIPT ==================== -->
+    <div id="modal-apps-script" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/55 p-4">
         <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden fade-in">
             <div class="bg-roto-navy px-6 py-4 text-white flex items-center justify-between">
-                <h3 class="text-base font-bold">⚙️ Conectar Google Apps Script</h3>
-                <button id="btn-close-as-modal" type="button" class="p-1.5 rounded-lg text-blue-100 hover:bg-white/15 hover:text-white transition-colors cursor-pointer" aria-label="Cerrar">✕</button>
+                <h3 class="text-base font-bold">Configurar Web App de Google Apps Script</h3>
+                <button id="btn-close-as-modal" type="button" class="p-1.5 rounded-lg text-blue-100 hover:bg-white/15 hover:text-white cursor-pointer" aria-label="Cerrar">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
             </div>
             <div class="p-6 space-y-4">
                 <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    Pega la URL de tu <strong>Web App de Google Apps Script</strong> (<code class="bg-slate-100 px-1.5 py-0.5 rounded text-roto-navy">https://script.google.com/macros/s/.../exec</code>) para sincronizar proyectos, crear copias reales del MIDP Maestro y enviar recordatorios por correo.
+                    Ingresa la URL de despliegue de tu Web App de Google Apps Script para sincronizar proyectos, escribir actividades directamente en el Google Sheet MIDP correspondiente y enviar recordatorios.
                 </p>
                 <div>
                     <label for="input-apps-script-url" class="block text-xs font-bold text-slate-700 mb-1">URL del Web App</label>
-                    <input id="input-apps-script-url" type="url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:border-roto-blue focus:ring-2 focus:ring-roto-blue/20 outline-none">
+                    <input id="input-apps-script-url" type="url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:border-roto-blue outline-none">
                 </div>
                 <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2">
-                    <button id="btn-disconnect-as" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer">Usar Modo Local</button>
-                    <button id="btn-save-as" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-roto-blue hover:bg-roto-navy text-white shadow-sm transition-all cursor-pointer">Guardar y Sincronizar</button>
+                    <button id="btn-disconnect-as" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">Usar Modo Local</button>
+                    <button id="btn-save-as" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-roto-blue hover:bg-roto-navy text-white shadow-sm cursor-pointer">Guardar y Sincronizar</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- ==================== NOTIFICACIONES TOAST ==================== -->
+    <!-- ==================== TOASTS ==================== -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm"></div>
 
     <!-- ==================== LÓGICA JAVASCRIPT ==================== -->
     <script>
         // =========================================================================
-        // 1. UTILIDADES DE FECHAS (VENTANA -120 A +60 DÍAS)
+        // 1. UTILIDADES DE FECHAS
         // =========================================================================
-        function getTodayMidnight() {
-            const d = new Date();
-            d.setHours(0, 0, 0, 0);
-            return d;
+        function getTodayMidnight() { const d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+        function formatISODate(d) {
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
         }
-
-        function formatISODate(dateObj) {
-            const y = dateObj.getFullYear();
-            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-            const d = String(dateObj.getDate()).padStart(2, '0');
-            return `${y}-${m}-${d}`;
-        }
-
-        function dateWithOffset(daysOffset) {
+        function dateWithOffset(days) {
             const d = getTodayMidnight();
-            d.setDate(d.getDate() + daysOffset);
+            d.setDate(d.getDate() + days);
             return formatISODate(d);
         }
-
-        function calcDaysDiff(isoDateStr) {
-            if (!isoDateStr) return 0;
-            const parts = String(isoDateStr).split('-');
-            if (parts.length !== 3) return 0;
-            const target = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        function calcDaysDiff(iso) {
+            if (!iso) return 0;
+            const p = String(iso).split('-');
+            if (p.length !== 3) return 0;
+            const target = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
             target.setHours(0, 0, 0, 0);
-            const today = getTodayMidnight();
-            return Math.round((target - today) / (1000 * 60 * 60 * 24));
+            return Math.round((target - getTodayMidnight()) / 86400000);
         }
-
-        function formatShortDate(isoDateStr) {
-            if (!isoDateStr || isoDateStr === 'Pendiente' || isoDateStr === 'Por definir' || isoDateStr === 'En curso') {
-                return isoDateStr || '—';
-            }
-            const parts = String(isoDateStr).split('-');
-            if (parts.length !== 3) return isoDateStr;
-            const months = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-            const mIdx = Number(parts[1]) - 1;
-            return `${parts[2]}-${months[mIdx] || parts[1]}-${parts[0].slice(-2)}`;
+        function formatShortDate(iso) {
+            if (!iso || ['Pendiente', 'Por definir', 'En curso'].includes(iso)) return iso || '—';
+            const p = String(iso).split('-');
+            if (p.length !== 3) return iso;
+            const m = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+            return `${p[2]}-${m[Number(p[1]) - 1] || p[1]}-${p[0].slice(-2)}`;
+        }
+        function isInActiveWindow(d) { return d >= -120 && d <= 60; }
+        function getDocStatusFromProgress(pct) {
+            const n = Number(pct || 0);
+            if (n <= 0) return 'No iniciado';
+            if (n >= 100) return 'Terminado';
+            return 'En proceso';
         }
 
         // =========================================================================
-        // 2. DATOS PRECARGADOS (BD_PROYECTOS, BD_RESPONSABLES, ACTIVIDADES)
+        // 2. CATÁLOGO COMPLETO BD_CODIGO_DOCUMENTAL
         // =========================================================================
+        const BD_CODIGO_DOCUMENTAL = [
+            { code: 'AGE', type: 'Arreglo General Eléctrico', disc: 'ELE' },
+            { code: 'AGT', type: 'Arreglo General de Tuberías', disc: 'MEC' },
+            { code: 'ARQ', type: 'Plano Arquitectónico', disc: 'ARQ' },
+            { code: 'BIM', type: 'Modelo Coordinado BIM', disc: 'BIM' },
+            { code: 'EST', type: 'Plano Estructural', disc: 'EST' },
+            { code: 'CBD', type: 'Catálogo de Bases de Diseño', disc: 'PRO' },
+            { code: 'CCC', type: 'Cuadro de Cargas y Circuitos', disc: 'ELE' },
+            { code: 'CDP', type: 'Criterio de Diseño de Proceso', disc: 'PRO' },
+            { code: 'CDS', type: 'Criterio de Diseño Estructural', disc: 'EST' },
+            { code: 'CEC', type: 'Cédula de Cableado', disc: 'ELE' },
+            { code: 'CES', type: 'Catálogo de Especificaciones', disc: 'PRO' },
+            { code: 'CME', type: 'Catálogo de Materiales Eléctricos', disc: 'ELE' },
+            { code: 'COP', type: 'Catálogo de Obra y Presupuesto', disc: 'CIV' },
+            { code: 'DFP', type: 'Diagrama de Flujo de Proceso (DFP)', disc: 'PRO' },
+            { code: 'DTI', type: 'Diagrama de Tubería e Instrumentación (DTI)', disc: 'PRO' },
+            { code: 'EAS', type: 'Especificación de Automatización', disc: 'ELM' },
+            { code: 'ECC', type: 'Especificación de Obra Civil', disc: 'CIV' },
+            { code: 'ECG', type: 'Especificación de Control General', disc: 'ELM' },
+            { code: 'EDC', type: 'Especificación de Equipos de Control', disc: 'ELM' },
+            { code: 'EDF', type: 'Especificación de Fuerza Eléctrica', disc: 'ELE' },
+            { code: 'EDU', type: 'Diagrama Unifilar Eléctrico', disc: 'ELE' },
+            { code: 'EFC', type: 'Especificación de Fabricación Civil', disc: 'CIV' },
+            { code: 'ELE', type: 'Plano Eléctrico General', disc: 'ELE' },
+            { code: 'ELM', type: 'Plano Electromecánico', disc: 'ELM' },
+            { code: 'EMC', type: 'Especificación Mecánica', disc: 'MEC' },
+            { code: 'EMS', type: 'Especificación de Montaje', disc: 'MEC' },
+            { code: 'ESP', type: 'Especificación Técnica General', disc: 'PRO' },
+            { code: 'ETF', type: 'Especificación Técnica de Fabricación', disc: 'MEC' },
+            { code: 'FIP', type: 'Filosofía de Proceso', disc: 'PRO' },
+            { code: 'FOP', type: 'Filosofía de Operación y Control', disc: 'PRO' },
+            { code: 'HID', type: 'Plano Hidráulico', disc: 'PRO' },
+            { code: 'ISO', type: 'Isométrico de Tubería', disc: 'MEC' },
+            { code: 'MCC', type: 'Memoria de Cálculo Civil', disc: 'CIV' },
+            { code: 'MEC', type: 'Plano Mecánico General', disc: 'MEC' },
+            { code: 'MEM', type: 'Memoria de Cálculo General', disc: 'PRO' },
+            { code: 'MLM', type: 'Listado de Materiales Mecánicos', disc: 'MLM' },
+            { code: 'MMC', type: 'Memoria de Cálculo Mecánica', disc: 'MEC' },
+            { code: 'MSO', type: 'Manual de Operación y Mantenimiento', disc: 'PRO' },
+            { code: 'PBD', type: 'Plano de Bases de Diseño', disc: 'PRO' },
+            { code: 'PBM', type: 'Plano de Bases Mecánicas', disc: 'MEC' },
+            { code: 'PEI', type: 'Plano de Equipos e Instrumentación', disc: 'ELM' },
+            { code: 'PEQ', type: 'Plano de Equipos de Proceso', disc: 'MEC' },
+            { code: 'PHD', type: 'Perfil Hidráulico', disc: 'PRO' },
+            { code: 'PLE', type: 'Plano de Localización Eléctrica', disc: 'ELE' },
+            { code: 'PLI', type: 'Plano de Localización de Instrumentos', disc: 'ELM' },
+            { code: 'PLV', type: 'Plano de Válvulas y Accesorios', disc: 'MEC' },
+            { code: 'PMP', type: 'Plano de Montaje de Planta', disc: 'MEC' },
+            { code: 'PLM', type: 'Plano de Layout Mecánico', disc: 'MEC' },
+            { code: 'PRO', type: 'Documento de Proceso', disc: 'PRO' },
+            { code: 'RLT', type: 'Reporte de Levantamiento Técnico', disc: 'PRO' },
+            { code: 'RVT', type: 'Modelo Nativo Revit', disc: 'BIM' },
+            { code: 'STI', type: 'Sistema de Tierras y Pararrayos', disc: 'ELE' },
+            { code: 'TGD', type: 'Tabla General de Datos', disc: 'PRO' },
+            { code: 'TOP', type: 'Levantamiento Topográfico', disc: 'CIV' }
+        ];
+
         const MIDP_MAESTRO_URL = "https://docs.google.com/spreadsheets/d/137J4xNE0aOqHy8zoZsIhW0dXaR4ImRM2vfpHiE-lu_0/edit";
 
+        // =========================================================================
+        // 3. DATOS PRECARGADOS (20 PROYECTOS, EMPLEADOS ACTIVOS, ACTIVIDADES)
+        // =========================================================================
         const DEFAULT_PROJECTS = [
-            { idProyecto: "PRJ0001", numero: 1, name: "PTAP Mesa de Gallos", client: "Jerónimo Gerard", organizacion: "RSA", leader: "Andrea Santos Gomez", status: "Cerrado", start: "2026-01-30", end: "2026-03-05", progress: 100, url: MIDP_MAESTRO_URL, disciplines: { PRO: 100, BIM: 100, MEC: 100, CIV: 100 } },
-            { idProyecto: "PRJ0002", numero: 2, name: "SKID Ultrafiltración", client: "RSA", organizacion: "RSA", leader: "Roberto Marquez Martinez", status: "Pausado", start: "Pendiente", end: "Pendiente", progress: 35, url: MIDP_MAESTRO_URL, disciplines: { PRO: 60, MEC: 30, ELE: 15 } },
-            { idProyecto: "PRJ0003", numero: 3, name: "PTAR WM_Temoaya", client: "Walmart", organizacion: "RSA", leader: "Andrea Santos Gomez", status: "Cerrado", start: "2026-01-19", end: "2026-02-05", progress: 100, url: MIDP_MAESTRO_URL, disciplines: { BIM: 100, CIV: 100, MEC: 100, ELE: 100 } },
-            { idProyecto: "PRJ0004", numero: 4, name: "Dynasol", client: "Dynasol", organizacion: "RSA", leader: "Roberto Marquez Martinez", status: "Cerrado", start: "2026-01-23", end: "2026-04-01", progress: 100, url: MIDP_MAESTRO_URL, disciplines: { PRO: 100, MEC: 100, CIV: 100, ELE: 100 } },
-            { idProyecto: "PRJ0005", numero: 5, name: "PTAR Supercenter - Sams-WM-2026", client: "Walmart", organizacion: "RSA", leader: "Andrea Santos Gomez", status: "Cerrado", start: "2026-02-20", end: "2026-06-23", progress: 100, url: MIDP_MAESTRO_URL, disciplines: { BIM: 100, MEC: 100, CIV: 100, ELE: 100 } },
-            { idProyecto: "PRJ0006", numero: 6, name: "PTAR Bodega Aurrera - Walmart Express - WM (2026)", client: "Walmart", organizacion: "RSA", leader: "Andrea Santos Gomez", status: "WIP", start: "2026-03-19", end: "2026-09-25", progress: 96, url: MIDP_MAESTRO_URL, disciplines: { BIM: 100, MEC: 100, CIV: 100, ELE: 85 } },
-            { idProyecto: "PRJ0007", numero: 7, name: "PTAP DMS Firmenich", client: "Firmenich", organizacion: "RSA", leader: "Juan Alberto Rivas Argueta", status: "Cerrado", start: "2026-04-27", end: "2026-06-14", progress: 100, url: MIDP_MAESTRO_URL, disciplines: { PRO: 100, CIV: 100, MEC: 100, ELE: 100 } },
-            { idProyecto: "PRJ0008", numero: 8, name: "PTAP Colegio NorthRidge", client: "Axioma", organizacion: "RSA", leader: "Leonardo Daniel Hernandez Saldivar", status: "WIP", start: "2026-08-03", end: "2026-09-04", progress: 83, url: MIDP_MAESTRO_URL, disciplines: { PRO: 100, BIM: 100, MEC: 100, ELE: 33 } },
-            { idProyecto: "PRJ0009", numero: 9, name: "PTAR Axioma", client: "Axioma", organizacion: "RSA", leader: "Jose Luis Reyes Flores", status: "Cerrado", start: "2026-04-20", end: "2026-05-29", progress: 100, url: MIDP_MAESTRO_URL, disciplines: { PRO: 100, CIV: 100, MEC: 100 } },
-            { idProyecto: "PRJ0010", numero: 10, name: "PTAR Blue Tissue", client: "Blue Tissue", organizacion: "RSA", leader: "Juan Alberto Rivas Argueta", status: "WIP", start: "2026-06-26", end: "2026-12-18", progress: 28.91, url: MIDP_MAESTRO_URL, disciplines: { PRO: 45, CIV: 41, MEC: 38, EST: 40, ELE: 1 } },
-            { idProyecto: "PRJ0011", numero: 11, name: "PTAP Trapichito", client: "IDAAN", organizacion: "RSA", leader: "Juan Alberto Rivas Argueta", status: "WIP", start: "En curso", end: "Por definir", progress: 45, url: MIDP_MAESTRO_URL, disciplines: { CIV: 88, MEC: 13, ARQ: 33 } },
-            { idProyecto: "PRJ0012", numero: 12, name: "Sistemas Walmart CEDIS Bajío", client: "Walmart", organizacion: "RSA", leader: "Andrea Santos Gomez", status: "WIP", start: "2026-07-21", end: "2026-10-16", progress: 80, url: MIDP_MAESTRO_URL, disciplines: { BIM: 85, PRO: 90, MEC: 92, ELE: 53 } },
-            { idProyecto: "PRJ0013", numero: 13, name: "Filtro Tornillo CEDIS Chalco", client: "Walmart", organizacion: "RSA", leader: "Roberto Marquez Martinez", status: "Cerrado", start: "2026-07-06", end: "2026-08-18", progress: 100, url: MIDP_MAESTRO_URL, disciplines: { MEC: 100, CIV: 100, ELE: 100 } },
-            { idProyecto: "PRJ0014", numero: 14, name: "Desaladoras de Emergencia", client: "RSA Rotoplas", organizacion: "RSA", leader: "Andrea Santos Gomez", status: "Cerrado", start: "2026-09-25", end: "2026-10-02", progress: 100, url: MIDP_MAESTRO_URL, disciplines: { PRO: 100, MEC: 100 } },
-            { idProyecto: "PRJ0015", numero: 15, name: "Skids Pluviales", client: "RSA", organizacion: "RSA", leader: "Andrea Santos Gomez", status: "Cerrado", start: "2026-07-01", end: "2026-08-30", progress: 100, url: MIDP_MAESTRO_URL, disciplines: { BIM: 100, MEC: 100 } },
-            { idProyecto: "PRJ0016", numero: 16, name: "PTAP Toza Villarreal", client: "IDAAN", organizacion: "RSA", leader: "Roberto Marquez Martinez", status: "Cerrado", start: "2026-09-08", end: "2026-09-30", progress: 100, url: MIDP_MAESTRO_URL, disciplines: { PRO: 100, CIV: 100, MEC: 100 } },
-            { idProyecto: "PRJ0017", numero: 17, name: "Fundación Coca Cola", client: "Coca Cola", organizacion: "RSA", leader: "Andrea Santos Gomez", status: "Cerrado", start: "2026-09-11", end: "2026-09-17", progress: 100, url: MIDP_MAESTRO_URL, disciplines: { PRO: 100, BIM: 100 } },
-            { idProyecto: "PRJ0018", numero: 18, name: "SISTEMAS WALMART CEDIS HUAMANTLA", client: "Walmart", organizacion: "RSA", leader: "Andrea Santos Gomez", status: "WIP", start: "2026-10-12", end: "2026-11-24", progress: 87, url: MIDP_MAESTRO_URL, disciplines: { PRO: 89, MEC: 100, EST: 100, ELE: 60 } },
-            { idProyecto: "PRJ0019", numero: 19, name: "PTAR ROTOPLAS PACÍFICO", client: "Rotoplas", organizacion: "RSA", leader: "Andrea Santos Gomez", status: "Pausado", start: "2026-10-06", end: "2026-11-03", progress: 25, url: MIDP_MAESTRO_URL, disciplines: { PRO: 50, CIV: 20, MEC: 10 } },
-            { idProyecto: "PRJ0020", numero: 20, name: "Eléctrico Isla Mujeres", client: "Aguakán", organizacion: "RSA", leader: "Juan Alberto Rivas Argueta", status: "WIP", start: "2026-09-01", end: "2026-11-13", progress: 65, url: MIDP_MAESTRO_URL, disciplines: { ELE: 65, BIM: 70 } }
+            { idProyecto: "PRJ0001", numero: 1, name: "PTAP Mesa de Gallos", client: "Jerónimo Gerard", organizacion: "RSA", leader: "Andrea Santos Gomez", status: "Cerrado", start: "2026-01-30", end: "2026-03-05", progress: 100, docsTotal: 24, docsDone: 24, url: MIDP_MAESTRO_URL, disciplines: { PRO: 100, BIM: 100, MEC: 100, CIV: 100 } },
+            { idProyecto: "PRJ0002", numero: 2, name: "SKID Ultrafiltración", client: "RSA", organizacion: "RSA", leader: "Roberto Marquez Martinez", status: "Pausado", start: "Pendiente", end: "Pendiente", progress: 35, docsTotal: 14, docsDone: 5, url: MIDP_MAESTRO_URL, disciplines: { PRO: 60, MEC: 30, ELE: 15 } },
+            { idProyecto: "PRJ0003", numero: 3, name: "PTAR WM_Temoaya", client: "Walmart", organizacion: "RSA", leader: "Andrea Santos Gomez", status: "Cerrado", start: "2026-01-19", end: "2026-02-05", progress: 100, docsTotal: 18, docsDone: 18, url: MIDP_MAESTRO_URL, disciplines: { BIM: 100, CIV: 100, MEC: 100, ELE: 100 } },
+            { idProyecto: "PRJ0004", numero: 4, name: "Dynasol", client: "Dynasol", organizacion: "RSA", leader: "Roberto Marquez Martinez", status: "Cerrado", start: "2026-01-23", end: "2026-04-01", progress: 100, docsTotal: 22, docsDone: 22, url: MIDP_MAESTRO_URL, disciplines: { PRO: 100, MEC: 100, CIV: 100, ELE: 100 } },
+            { idProyecto: "PRJ0005", numero: 5, name: "PTAR Supercenter - Sams-WM-2026", client: "Walmart", organizacion: "RSA", leader: "Andrea Santos Gomez", status: "Cerrado", start: "2026-02-20", end: "2026-06-23", progress: 100, docsTotal: 32, docsDone: 32, url: MIDP_MAESTRO_URL, disciplines: { BIM: 100, MEC: 100, CIV: 100, ELE: 100 } },
+            { idProyecto: "PRJ0006", numero: 6, name: "PTAR Bodega Aurrera - Walmart Express - WM (2026)", client: "Walmart", organizacion: "RSA", leader: "Andrea Santos Gomez", status: "WIP", start: "2026-03-19", end: "2026-09-25", progress: 96, docsTotal: 38, docsDone: 36, url: MIDP_MAESTRO_URL, disciplines: { BIM: 100, MEC: 100, CIV: 100, ELE: 85, MLM: 100, ELM: 100 } },
+            { idProyecto: "PRJ0007", numero: 7, name: "PTAP DMS Firmenich", client: "Firmenich", organizacion: "RSA", leader: "Juan Alberto Rivas Argueta", status: "Cerrado", start: "2026-04-27", end: "2026-06-14", progress: 100, docsTotal: 20, docsDone: 20, url: MIDP_MAESTRO_URL, disciplines: { PRO: 100, CIV: 100, MEC: 100, ELE: 100 } },
+            { idProyecto: "PRJ0008", numero: 8, name: "PTAP Colegio NorthRidge", client: "Axioma", organizacion: "RSA", leader: "Leonardo Daniel Hernandez Saldivar", status: "WIP", start: "2026-08-03", end: "2026-09-04", progress: 83, docsTotal: 16, docsDone: 13, url: MIDP_MAESTRO_URL, disciplines: { PRO: 100, BIM: 100, MEC: 100, ELE: 33 } },
+            { idProyecto: "PRJ0009", numero: 9, name: "PTAR Axioma", client: "Axioma", organizacion: "RSA", leader: "Jose Luis Reyes Flores", status: "Cerrado", start: "2026-04-20", end: "2026-05-29", progress: 100, docsTotal: 19, docsDone: 19, url: MIDP_MAESTRO_URL, disciplines: { PRO: 100, CIV: 100, MEC: 100 } },
+            { idProyecto: "PRJ0010", numero: 10, name: "PTAR Blue Tissue", client: "Blue Tissue", organizacion: "RSA", leader: "Juan Alberto Rivas Argueta", status: "WIP", start: "2026-06-26", end: "2026-12-18", progress: 28.91, docsTotal: 64, docsDone: 18, url: MIDP_MAESTRO_URL, disciplines: { PRO: 45, CIV: 41, MEC: 38, EST: 40, ELE: 1 } },
+            { idProyecto: "PRJ0011", numero: 11, name: "PTAP Trapichito", client: "IDAAN", organizacion: "RSA", leader: "Juan Alberto Rivas Argueta", status: "WIP", start: "En curso", end: "Por definir", progress: 45, docsTotal: 30, docsDone: 13, url: MIDP_MAESTRO_URL, disciplines: { CIV: 88, MEC: 13, ARQ: 33 } },
+            { idProyecto: "PRJ0012", numero: 12, name: "Sistemas Walmart CEDIS Bajío", client: "Walmart", organizacion: "RSA", leader: "Andrea Santos Gomez", status: "WIP", start: "2026-07-21", end: "2026-10-16", progress: 80, docsTotal: 42, docsDone: 34, url: MIDP_MAESTRO_URL, disciplines: { BIM: 85, PRO: 90, CIV: 100, MEC: 92, ELE: 90, MLM: 90 } },
+            { idProyecto: "PRJ0013", numero: 13, name: "Filtro Tornillo CEDIS Chalco", client: "Walmart", organizacion: "RSA", leader: "Roberto Marquez Martinez", status: "Cerrado", start: "2026-07-06", end: "2026-08-18", progress: 100, docsTotal: 12, docsDone: 12, url: MIDP_MAESTRO_URL, disciplines: { MEC: 100, CIV: 100, ELE: 100 } },
+            { idProyecto: "PRJ0014", numero: 14, name: "Desaladoras de Emergencia", client: "RSA Rotoplas", organizacion: "RSA", leader: "Andrea Santos Gomez", status: "Cerrado", start: "2026-09-25", end: "2026-10-02", progress: 100, docsTotal: 10, docsDone: 10, url: MIDP_MAESTRO_URL, disciplines: { PRO: 100, MEC: 100 } },
+            { idProyecto: "PRJ0015", numero: 15, name: "Skids Pluviales", client: "RSA", organizacion: "RSA", leader: "Andrea Santos Gomez", status: "Cerrado", start: "2026-07-01", end: "2026-08-30", progress: 100, docsTotal: 14, docsDone: 14, url: MIDP_MAESTRO_URL, disciplines: { BIM: 100, MEC: 100 } },
+            { idProyecto: "PRJ0016", numero: 16, name: "PTAP Toza Villarreal", client: "IDAAN", organizacion: "RSA", leader: "Roberto Marquez Martinez", status: "Cerrado", start: "2026-09-08", end: "2026-09-30", progress: 100, docsTotal: 16, docsDone: 16, url: MIDP_MAESTRO_URL, disciplines: { PRO: 100, CIV: 100, MEC: 100 } },
+            { idProyecto: "PRJ0017", numero: 17, name: "Fundación Coca Cola", client: "Coca Cola", organizacion: "RSA", leader: "Andrea Santos Gomez", status: "Cerrado", start: "2026-09-11", end: "2026-09-17", progress: 100, docsTotal: 8, docsDone: 8, url: MIDP_MAESTRO_URL, disciplines: { PRO: 100, BIM: 100 } },
+            { idProyecto: "PRJ0018", numero: 18, name: "SISTEMAS WALMART CEDIS HUAMANTLA", client: "Walmart", organizacion: "RSA", leader: "Andrea Santos Gomez", status: "WIP", start: "2026-10-12", end: "2026-11-24", progress: 87, docsTotal: 34, docsDone: 29, url: MIDP_MAESTRO_URL, disciplines: { PRO: 89, MEC: 100, EST: 100, ELE: 60, MLM: 60 } },
+            { idProyecto: "PRJ0019", numero: 19, name: "PTAR ROTOPLAS PACÍFICO", client: "Rotoplas", organizacion: "RSA", leader: "Andrea Santos Gomez", status: "Pausado", start: "2026-10-06", end: "2026-11-03", progress: 25, docsTotal: 20, docsDone: 5, url: MIDP_MAESTRO_URL, disciplines: { PRO: 50, CIV: 20, MEC: 10 } },
+            { idProyecto: "PRJ0020", numero: 20, name: "Eléctrico Isla Mujeres", client: "Aguakán", organizacion: "RSA", leader: "Juan Alberto Rivas Argueta", status: "WIP", start: "2026-09-01", end: "2026-11-13", progress: 65, docsTotal: 18, docsDone: 12, url: MIDP_MAESTRO_URL, disciplines: { ELE: 65, BIM: 70 } }
         ];
 
         const DEFAULT_EMPLOYEES = [
@@ -657,60 +856,58 @@
             { name: "Roberto Marquez Martinez", email: "rmarquez@rotoplas.com", area: "Ingeniería de Detalle", role: "Gerente de ingeniería de detalle", status: "ACTIVO" }
         ];
 
-        // Conjunto amplio de actividades (26 registros) cubriendo -120..-1 d, 0 d, +1..+60 d y fuera de ventana
         function buildDefaultActivities() {
             return [
-                // Vencidas (-120 a -1 días)
-                { id: "ACT-01", project: "PTAR Blue Tissue", title: "Diagrama Unifilar y Cuadro de Cargas CCM", responsible: "Jose Alfredo Camacho Perez", dueDate: dateWithOffset(-95), priority: "Crítica", progress: 15, link: MIDP_MAESTRO_URL },
-                { id: "ACT-02", project: "PTAR Blue Tissue", title: "Cédula de Cableado y Canalizaciones Fuerza/Control", responsible: "Jose Alfredo Camacho Perez", dueDate: dateWithOffset(-64), priority: "Crítica", progress: 10, link: MIDP_MAESTRO_URL },
-                { id: "ACT-03", project: "PTAP Colegio NorthRidge", title: "Ingeniería de Tablero PLC y Lista de Señales I/O", responsible: "Roberto Carlos Hernandez Arenas - Externo", dueDate: dateWithOffset(-48), priority: "Crítica", progress: 35, link: MIDP_MAESTRO_URL },
-                { id: "ACT-04", project: "PTAP Trapichito", title: "Planos de Arreglo General Mecánico (Layout Planta)", responsible: "Leonardo Daniel Hernandez Saldivar", dueDate: dateWithOffset(-36), priority: "Crítica", progress: 20, link: MIDP_MAESTRO_URL },
-                { id: "ACT-05", project: "PTAR Blue Tissue", title: "Memoria de Cálculo Estructural Tanque Homogeneizador", responsible: "Juan Alberto Rivas Argueta", dueDate: dateWithOffset(-29), priority: "Crítica", progress: 40, link: MIDP_MAESTRO_URL },
-                { id: "ACT-06", project: "PTAR Blue Tissue", title: "Balance de Materia y Energía Rev. C", responsible: "Antonio Osante Leyva", dueDate: dateWithOffset(-21), priority: "Alta", progress: 55, link: MIDP_MAESTRO_URL },
-                { id: "ACT-07", project: "PTAP Trapichito", title: "Planos de Cimentación y Armado de Losas", responsible: "Ximena Giselle Lara Fuentes", dueDate: dateWithOffset(-15), priority: "Alta", progress: 60, link: MIDP_MAESTRO_URL },
-                { id: "ACT-08", project: "Sistemas Walmart CEDIS Bajío", title: "Planos de Alumbrado y Contactos Cuarto Eléctrico", responsible: "Jose Alfredo Camacho Perez", dueDate: dateWithOffset(-11), priority: "Alta", progress: 50, link: MIDP_MAESTRO_URL },
-                { id: "ACT-09", project: "PTAR Blue Tissue", title: "Detalle de Soportes Metálicos y Plataformas de Acceso", responsible: "Juan Alfonso Martinez Rodriguez", dueDate: dateWithOffset(-6), priority: "Alta", progress: 45, link: MIDP_MAESTRO_URL },
-                { id: "ACT-10", project: "Eléctrico Isla Mujeres", title: "Memoria de Cortocircuito y Coordinación de Protecciones", responsible: "Roberto Carlos Hernandez Arenas - Externo", dueDate: dateWithOffset(-2), priority: "Crítica", progress: 70, link: MIDP_MAESTRO_URL },
-
-                // Vencen Hoy (0 días)
-                { id: "ACT-11", project: "Sistemas Walmart CEDIS Bajío", title: "Actualización de Modelo BIM LOD 350", responsible: "Andrea Santos Gomez", dueDate: dateWithOffset(0), priority: "Alta", progress: 85, link: MIDP_MAESTRO_URL },
-                { id: "ACT-12", project: "PTAP Trapichito", title: "Planos de Albañilería y Caseta de Control", responsible: "Ruben Castro Garcia", dueDate: dateWithOffset(0), priority: "Media", progress: 75, link: MIDP_MAESTRO_URL },
-                { id: "ACT-13", project: "PTAR Blue Tissue", title: "Isométricos de Tubería de Proceso Zona Reactores", responsible: "Leonardo Daniel Hernandez Saldivar", dueDate: dateWithOffset(0), priority: "Crítica", progress: 65, link: MIDP_MAESTRO_URL },
-
-                // Próximas (+1 a +60 días)
-                { id: "ACT-14", project: "SISTEMAS WALMART CEDIS HUAMANTLA", title: "Planos As-Built Preliminares de Interconexión Eléctrica", responsible: "Ruben Castro Garcia", dueDate: dateWithOffset(3), priority: "Alta", progress: 60, link: MIDP_MAESTRO_URL },
-                { id: "ACT-15", project: "SISTEMAS WALMART CEDIS HUAMANTLA", title: "Filosofía de Operación y Control P&ID Rev. B", responsible: "Antonio Osante Leyva", dueDate: dateWithOffset(5), priority: "Media", progress: 80, link: MIDP_MAESTRO_URL },
-                { id: "ACT-16", project: "Eléctrico Isla Mujeres", title: "Integración de Instrumentación en Tablero de Fuerza", responsible: "Roberto Carlos Hernandez Arenas - Externo", dueDate: dateWithOffset(9), priority: "Alta", progress: 50, link: MIDP_MAESTRO_URL },
-                { id: "ACT-17", project: "PTAR Bodega Aurrera - Walmart Express - WM (2026)", title: "Revisión de Interferencias Clash Detection (Navisworks)", responsible: "Andrea Santos Gomez", dueDate: dateWithOffset(14), priority: "Media", progress: 90, link: MIDP_MAESTRO_URL },
-                { id: "ACT-18", project: "PTAR Blue Tissue", title: "Listado de Materiales (BOM) Tubería PVC Cédula 80", responsible: "Ximena Giselle Lara Fuentes", dueDate: dateWithOffset(19), priority: "Media", progress: 30, link: MIDP_MAESTRO_URL },
-                { id: "ACT-19", project: "PTAR Blue Tissue", title: "Cortes y Elevaciones de Cárcamo de Bombeo", responsible: "Juan Alfonso Martinez Rodriguez", dueDate: dateWithOffset(25), priority: "Baja", progress: 20, link: MIDP_MAESTRO_URL },
-                { id: "ACT-20", project: "PTAP Colegio NorthRidge", title: "Manual de Operación y Mantenimiento Eléctrico", responsible: "Jose Alfredo Camacho Perez", dueDate: dateWithOffset(33), priority: "Media", progress: 10, link: MIDP_MAESTRO_URL },
-                { id: "ACT-21", project: "PTAP Trapichito", title: "Planos de Detalle de Válvulas y Bombas Dosificadoras", responsible: "Leonardo Daniel Hernandez Saldivar", dueDate: dateWithOffset(42), priority: "Alta", progress: 15, link: MIDP_MAESTRO_URL },
-                { id: "ACT-22", project: "PTAR Blue Tissue", title: "Revisión Gerencial de Paquete Constructivo Fase 2", responsible: "Roberto Marquez Martinez", dueDate: dateWithOffset(50), priority: "Alta", progress: 0, link: MIDP_MAESTRO_URL },
-                { id: "ACT-23", project: "Sistemas Walmart CEDIS Bajío", title: "Dossier de Calidad y Planos Conforme a Obra", responsible: "Juan Alberto Rivas Argueta", dueDate: dateWithOffset(58), priority: "Baja", progress: 5, link: MIDP_MAESTRO_URL },
-
-                // Fuera de ventana (> +60 días o < -120 días, visibles en "Todas")
-                { id: "ACT-24", project: "PTAR Blue Tissue", title: "Pruebas FAT de Tableros de Automatización", responsible: "Roberto Carlos Hernandez Arenas - Externo", dueDate: dateWithOffset(75), priority: "Media", progress: 0, link: MIDP_MAESTRO_URL },
-                { id: "ACT-25", project: "PTAP Trapichito", title: "Cierre Documental y Entrega Final a IDAAN", responsible: "Juan Alberto Rivas Argueta", dueDate: dateWithOffset(92), priority: "Baja", progress: 0, link: MIDP_MAESTRO_URL }
+                { id: "RSA-EDU-10-26-01-A", code: "EDU", disc: "ELE", entidad: "RSA", formato: "DWG", estado: "S0", rev: "A", correlativo: "01", project: "PTAR Blue Tissue", title: "Diagrama Unifilar y Cuadro de Cargas CCM", redactor: "Jose Alfredo Camacho Perez", responsible: "Jose Alfredo Camacho Perez", assignDate: dateWithOffset(-110), dueDate: dateWithOffset(-95), realDate: "", priority: "Crítica", progress: 15, link: MIDP_MAESTRO_URL },
+                { id: "RSA-CEC-10-26-01-A", code: "CEC", disc: "ELE", entidad: "RSA", formato: "XLSX", estado: "S0", rev: "A", correlativo: "01", project: "PTAR Blue Tissue", title: "Cédula de Cableado y Canalizaciones Fuerza/Control", redactor: "Jose Alfredo Camacho Perez", responsible: "Jose Alfredo Camacho Perez", assignDate: dateWithOffset(-80), dueDate: dateWithOffset(-64), realDate: "", priority: "Crítica", progress: 10, link: MIDP_MAESTRO_URL },
+                { id: "RSA-EAS-08-26-01-B", code: "EAS", disc: "ELM", entidad: "RSA", formato: "PDF", estado: "S0", rev: "B", correlativo: "01", project: "PTAP Colegio NorthRidge", title: "Ingeniería de Tablero PLC y Lista de Señales I/O", redactor: "Roberto Carlos Hernandez Arenas - Externo", responsible: "Roberto Carlos Hernandez Arenas - Externo", assignDate: dateWithOffset(-62), dueDate: dateWithOffset(-48), realDate: "", priority: "Crítica", progress: 35, link: MIDP_MAESTRO_URL },
+                { id: "RSA-PLM-11-26-01-A", code: "PLM", disc: "MEC", entidad: "RSA", formato: "DWG", estado: "S0", rev: "A", correlativo: "01", project: "PTAP Trapichito", title: "Planos de Arreglo General Mecánico (Layout Planta)", redactor: "Leonardo Daniel Hernandez Saldivar", responsible: "Leonardo Daniel Hernandez Saldivar", assignDate: dateWithOffset(-50), dueDate: dateWithOffset(-36), realDate: "", priority: "Crítica", progress: 20, link: MIDP_MAESTRO_URL },
+                { id: "RSA-MCC-10-26-01-A", code: "MCC", disc: "EST", entidad: "RSA", formato: "PDF", estado: "S1", rev: "A", correlativo: "01", project: "PTAR Blue Tissue", title: "Memoria de Cálculo Estructural Tanque Homogeneizador", redactor: "Juan Alberto Rivas Argueta", responsible: "Juan Alberto Rivas Argueta", assignDate: dateWithOffset(-45), dueDate: dateWithOffset(-29), realDate: "", priority: "Crítica", progress: 40, link: MIDP_MAESTRO_URL },
+                { id: "RSA-DFP-10-26-01-C", code: "DFP", disc: "PRO", entidad: "RSA", formato: "PDF", estado: "S1", rev: "C", correlativo: "01", project: "PTAR Blue Tissue", title: "Balance de Materia y Energía Rev. C", redactor: "Antonio Osante Leyva", responsible: "Antonio Osante Leyva", assignDate: dateWithOffset(-38), dueDate: dateWithOffset(-21), realDate: "", priority: "Alta", progress: 55, link: MIDP_MAESTRO_URL },
+                { id: "RSA-ECC-11-26-01-A", code: "ECC", disc: "CIV", entidad: "RSA", formato: "DWG", estado: "S0", rev: "A", correlativo: "01", project: "PTAP Trapichito", title: "Planos de Cimentación y Armado de Losas", redactor: "Ximena Giselle Lara Fuentes", responsible: "Ximena Giselle Lara Fuentes", assignDate: dateWithOffset(-30), dueDate: dateWithOffset(-15), realDate: "", priority: "Alta", progress: 60, link: MIDP_MAESTRO_URL },
+                { id: "RSA-ELE-12-26-01-B", code: "ELE", disc: "ELE", entidad: "RSA", formato: "DWG", estado: "S1", rev: "B", correlativo: "01", project: "Sistemas Walmart CEDIS Bajío", title: "Planos de Alumbrado y Contactos Cuarto Eléctrico", redactor: "Jose Alfredo Camacho Perez", responsible: "Jose Alfredo Camacho Perez", assignDate: dateWithOffset(-25), dueDate: dateWithOffset(-11), realDate: "", priority: "Alta", progress: 50, link: MIDP_MAESTRO_URL },
+                { id: "RSA-EST-10-26-01-A", code: "EST", disc: "EST", entidad: "RSA", formato: "DWG", estado: "S0", rev: "A", correlativo: "01", project: "PTAR Blue Tissue", title: "Detalle de Soportes Metálicos y Plataformas de Acceso", redactor: "Juan Alfonso Martinez Rodriguez", responsible: "Juan Alfonso Martinez Rodriguez", assignDate: dateWithOffset(-20), dueDate: dateWithOffset(-6), realDate: "", priority: "Alta", progress: 45, link: MIDP_MAESTRO_URL },
+                { id: "RSA-MEM-20-26-01-A", code: "MEM", disc: "ELE", entidad: "RSA", formato: "PDF", estado: "S1", rev: "A", correlativo: "01", project: "Eléctrico Isla Mujeres", title: "Memoria de Cortocircuito y Coordinación de Protecciones", redactor: "Roberto Carlos Hernandez Arenas - Externo", responsible: "Roberto Carlos Hernandez Arenas - Externo", assignDate: dateWithOffset(-18), dueDate: dateWithOffset(-2), realDate: "", priority: "Crítica", progress: 70, link: MIDP_MAESTRO_URL },
+                { id: "RSA-BIM-12-26-01-B", code: "BIM", disc: "BIM", entidad: "RSA", formato: "NWD", estado: "S1", rev: "B", correlativo: "01", project: "Sistemas Walmart CEDIS Bajío", title: "Actualización de Modelo BIM LOD 350", redactor: "Andrea Santos Gomez", responsible: "Andrea Santos Gomez", assignDate: dateWithOffset(-15), dueDate: dateWithOffset(0), realDate: "", priority: "Alta", progress: 85, link: MIDP_MAESTRO_URL },
+                { id: "RSA-ARQ-11-26-01-A", code: "ARQ", disc: "ARQ", entidad: "RSA", formato: "DWG", estado: "S0", rev: "A", correlativo: "01", project: "PTAP Trapichito", title: "Planos de Albañilería y Caseta de Control", redactor: "Ruben Castro Garcia", responsible: "Ruben Castro Garcia", assignDate: dateWithOffset(-14), dueDate: dateWithOffset(0), realDate: "", priority: "Media", progress: 75, link: MIDP_MAESTRO_URL },
+                { id: "RSA-ISO-10-26-01-A", code: "ISO", disc: "MEC", entidad: "RSA", formato: "DWG", estado: "S0", rev: "A", correlativo: "01", project: "PTAR Blue Tissue", title: "Isométricos de Tubería de Proceso Zona Reactores", redactor: "Leonardo Daniel Hernandez Saldivar", responsible: "Leonardo Daniel Hernandez Saldivar", assignDate: dateWithOffset(-12), dueDate: dateWithOffset(0), realDate: "", priority: "Crítica", progress: 65, link: MIDP_MAESTRO_URL },
+                { id: "RSA-ELE-18-26-01-A", code: "ELE", disc: "ELE", entidad: "RSA", formato: "DWG", estado: "S0", rev: "A", correlativo: "01", project: "SISTEMAS WALMART CEDIS HUAMANTLA", title: "Planos As-Built Preliminares de Interconexión Eléctrica", redactor: "Ruben Castro Garcia", responsible: "Ruben Castro Garcia", assignDate: dateWithOffset(-10), dueDate: dateWithOffset(3), realDate: "", priority: "Alta", progress: 60, link: MIDP_MAESTRO_URL },
+                { id: "RSA-FOP-18-26-01-B", code: "FOP", disc: "PRO", entidad: "RSA", formato: "PDF", estado: "S1", rev: "B", correlativo: "01", project: "SISTEMAS WALMART CEDIS HUAMANTLA", title: "Filosofía de Operación y Control P&ID Rev. B", redactor: "Antonio Osante Leyva", responsible: "Antonio Osante Leyva", assignDate: dateWithOffset(-9), dueDate: dateWithOffset(5), realDate: "", priority: "Media", progress: 80, link: MIDP_MAESTRO_URL },
+                { id: "RSA-ELM-20-26-01-A", code: "ELM", disc: "ELM", entidad: "RSA", formato: "DWG", estado: "S0", rev: "A", correlativo: "01", project: "Eléctrico Isla Mujeres", title: "Integración de Instrumentación en Tablero de Fuerza", redactor: "Roberto Carlos Hernandez Arenas - Externo", responsible: "Roberto Carlos Hernandez Arenas - Externo", assignDate: dateWithOffset(-7), dueDate: dateWithOffset(9), realDate: "", priority: "Alta", progress: 50, link: MIDP_MAESTRO_URL },
+                { id: "RSA-BIM-06-26-01-B", code: "BIM", disc: "BIM", entidad: "RSA", formato: "NWD", estado: "S2", rev: "B", correlativo: "01", project: "PTAR Bodega Aurrera - Walmart Express - WM (2026)", title: "Revisión de Interferencias Clash Detection (Navisworks)", redactor: "Andrea Santos Gomez", responsible: "Andrea Santos Gomez", assignDate: dateWithOffset(-5), dueDate: dateWithOffset(14), realDate: "", priority: "Media", progress: 90, link: MIDP_MAESTRO_URL },
+                { id: "RSA-MLM-10-26-01-A", code: "MLM", disc: "MLM", entidad: "RSA", formato: "XLSX", estado: "S0", rev: "A", correlativo: "01", project: "PTAR Blue Tissue", title: "Listado de Materiales (BOM) Tubería PVC Cédula 80", redactor: "Ximena Giselle Lara Fuentes", responsible: "Ximena Giselle Lara Fuentes", assignDate: dateWithOffset(-4), dueDate: dateWithOffset(19), realDate: "", priority: "Media", progress: 30, link: MIDP_MAESTRO_URL },
+                { id: "RSA-CIV-10-26-02-A", code: "COP", disc: "CIV", entidad: "RSA", formato: "DWG", estado: "S0", rev: "A", correlativo: "02", project: "PTAR Blue Tissue", title: "Cortes y Elevaciones de Cárcamo de Bombeo", redactor: "Juan Alfonso Martinez Rodriguez", responsible: "Juan Alfonso Martinez Rodriguez", assignDate: dateWithOffset(-3), dueDate: dateWithOffset(25), realDate: "", priority: "Baja", progress: 20, link: MIDP_MAESTRO_URL },
+                { id: "RSA-MSO-08-26-01-A", code: "MSO", disc: "ELE", entidad: "RSA", formato: "PDF", estado: "S0", rev: "A", correlativo: "01", project: "PTAP Colegio NorthRidge", title: "Manual de Operación y Mantenimiento Eléctrico", redactor: "Jose Alfredo Camacho Perez", responsible: "Jose Alfredo Camacho Perez", assignDate: dateWithOffset(-2), dueDate: dateWithOffset(33), realDate: "", priority: "Media", progress: 10, link: MIDP_MAESTRO_URL },
+                { id: "RSA-PLV-11-26-01-A", code: "PLV", disc: "MEC", entidad: "RSA", formato: "DWG", estado: "S0", rev: "A", correlativo: "01", project: "PTAP Trapichito", title: "Planos de Detalle de Válvulas y Bombas Dosificadoras", redactor: "Leonardo Daniel Hernandez Saldivar", responsible: "Leonardo Daniel Hernandez Saldivar", assignDate: dateWithOffset(-1), dueDate: dateWithOffset(42), realDate: "", priority: "Alta", progress: 15, link: MIDP_MAESTRO_URL },
+                { id: "RSA-PRO-10-26-02-A", code: "PRO", disc: "PRO", entidad: "RSA", formato: "PDF", estado: "S0", rev: "A", correlativo: "02", project: "PTAR Blue Tissue", title: "Revisión Gerencial de Paquete Constructivo Fase 2", redactor: "Roberto Marquez Martinez", responsible: "Roberto Marquez Martinez", assignDate: dateWithOffset(0), dueDate: dateWithOffset(50), realDate: "", priority: "Alta", progress: 0, link: MIDP_MAESTRO_URL },
+                { id: "RSA-MSO-12-26-01-A", code: "MSO", disc: "PRO", entidad: "RSA", formato: "PDF", estado: "S0", rev: "A", correlativo: "01", project: "Sistemas Walmart CEDIS Bajío", title: "Dossier de Calidad y Planos Conforme a Obra", redactor: "Juan Alberto Rivas Argueta", responsible: "Juan Alberto Rivas Argueta", assignDate: dateWithOffset(0), dueDate: dateWithOffset(58), realDate: "", priority: "Baja", progress: 5, link: MIDP_MAESTRO_URL },
+                { id: "RSA-EAS-10-26-01-A", code: "EAS", disc: "ELM", entidad: "RSA", formato: "PDF", estado: "S0", rev: "A", correlativo: "01", project: "PTAR Blue Tissue", title: "Pruebas FAT de Tableros de Automatización", redactor: "Roberto Carlos Hernandez Arenas - Externo", responsible: "Roberto Carlos Hernandez Arenas - Externo", assignDate: dateWithOffset(5), dueDate: dateWithOffset(75), realDate: "", priority: "Media", progress: 0, link: MIDP_MAESTRO_URL }
             ];
         }
 
-        // Estado global con persistencia en localStorage
-        const savedLocalProjects = JSON.parse(localStorage.getItem('roto_midp_local_projects') || 'null');
+        const savedProjects = JSON.parse(localStorage.getItem('roto_midp_local_projects') || 'null');
+        const savedActivities = JSON.parse(localStorage.getItem('roto_midp_local_activities') || 'null');
+
         const appState = {
             appsScriptUrl: localStorage.getItem('roto_midp_apps_script_url') || '',
-            projects: Array.isArray(savedLocalProjects) && savedLocalProjects.length ? savedLocalProjects : [...DEFAULT_PROJECTS],
+            projects: Array.isArray(savedProjects) && savedProjects.length ? savedProjects : [...DEFAULT_PROJECTS],
             employees: [...DEFAULT_EMPLOYEES],
-            activities: buildDefaultActivities(),
+            activities: Array.isArray(savedActivities) && savedActivities.length ? savedActivities : buildDefaultActivities(),
             reminderHistory: JSON.parse(localStorage.getItem('roto_midp_reminder_history') || '[]'),
-            activeWindowFilter: 'ventana' // 'ventana' (-120..+60), 'vencidas', 'hoy', 'proximas', 'todas'
+            activeWindowFilter: 'ventana',
+            selectedProjectId: null
         };
 
         let donutChartInstance = null;
         let barChartInstance = null;
 
+        function persistLocalState() {
+            localStorage.setItem('roto_midp_local_projects', JSON.stringify(appState.projects));
+            localStorage.setItem('roto_midp_local_activities', JSON.stringify(appState.activities));
+        }
+
         // =========================================================================
-        // 3. UTILIDADES UI (TOASTS, PORTAPAPELES, BADGES)
+        // 4. UTILIDADES UI (TOASTS, PORTAPAPELES, BADGES)
         // =========================================================================
         function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
@@ -718,7 +915,7 @@
                 success: 'bg-emerald-600 text-white',
                 error: 'bg-red-600 text-white',
                 info: 'bg-roto-navy text-white',
-                warning: 'bg-amber-500 text-white'
+                warning: 'bg-amber-600 text-white'
             };
             const toast = document.createElement('div');
             toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium fade-in ${styles[type] || styles.info}`;
@@ -726,9 +923,9 @@
             container.appendChild(toast);
             setTimeout(() => {
                 toast.style.opacity = '0';
-                toast.style.transition = 'opacity 0.3s ease';
-                setTimeout(() => toast.remove(), 300);
-            }, 3800);
+                toast.style.transition = 'opacity 0.25s ease';
+                setTimeout(() => toast.remove(), 250);
+            }, 3600);
         }
 
         function copyTextToClipboard(text) {
@@ -742,7 +939,7 @@
                 const ok = document.execCommand('copy');
                 document.body.removeChild(ta);
                 showToast(ok ? 'Resumen ejecutivo copiado al portapapeles.' : 'No se pudo copiar el texto.', ok ? 'success' : 'warning');
-            } catch (err) {
+            } catch (e) {
                 showToast('Error al copiar al portapapeles.', 'error');
             }
         }
@@ -756,49 +953,34 @@
             return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold ${map[status] || 'bg-slate-100 text-slate-700'}">${status}</span>`;
         }
 
-        function getActivityWindowState(daysDiff) {
-            if (daysDiff < 0) return { label: 'VENCIDA', cls: 'bg-red-100 text-red-700 border border-red-200' };
-            if (daysDiff === 0) return { label: 'VENCE HOY', cls: 'bg-amber-100 text-amber-800 border border-amber-200' };
+        function getActivityWindowState(d) {
+            if (d < 0) return { label: 'VENCIDA', cls: 'bg-red-100 text-red-700 border border-red-200' };
+            if (d === 0) return { label: 'VENCE HOY', cls: 'bg-amber-100 text-amber-800 border border-amber-200' };
             return { label: 'PRÓXIMA', cls: 'bg-sky-100 text-roto-navy border border-sky-200' };
         }
 
-        function getDaysBadge(daysDiff) {
-            if (daysDiff < 0) {
-                return `<span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-red-600 text-white">${daysDiff} d</span>`;
-            }
-            if (daysDiff === 0) {
-                return `<span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-amber-500 text-white">0 d (Hoy)</span>`;
-            }
-            if (daysDiff <= 60) {
-                return `<span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-roto-blue text-white">+${daysDiff} d</span>`;
-            }
-            return `<span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[11px] font-bold bg-slate-200 text-slate-700">+${daysDiff} d</span>`;
+        function getDaysBadge(d) {
+            if (d < 0) return `<span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-red-600 text-white">${d} d</span>`;
+            if (d === 0) return `<span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-amber-500 text-white">0 d</span>`;
+            if (d <= 60) return `<span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-roto-blue text-white">+${d} d</span>`;
+            return `<span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[11px] font-bold bg-slate-200 text-slate-700">+${d} d</span>`;
         }
 
         function getPriorityBadge(prio) {
-            const map = {
-                'Crítica': 'bg-red-600 text-white',
-                'Alta': 'bg-orange-500 text-white',
-                'Media': 'bg-roto-blue text-white',
-                'Baja': 'bg-slate-400 text-white'
-            };
+            const map = { 'Crítica': 'bg-red-600 text-white', 'Alta': 'bg-orange-500 text-white', 'Media': 'bg-roto-blue text-white', 'Baja': 'bg-slate-400 text-white' };
             return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold ${map[prio] || 'bg-slate-200 text-slate-700'}">${prio}</span>`;
         }
 
-        // Enriquecer actividades con daysDiff
-        function getEnrichedActivities() {
-            return appState.activities.map(a => {
-                const daysDiff = calcDaysDiff(a.dueDate);
-                return { ...a, daysDiff };
-            }).sort((a, b) => a.daysDiff - b.daysDiff);
-        }
-
-        function isInActiveWindow(daysDiff) {
-            return daysDiff >= -120 && daysDiff <= 60;
+        // Actividades pendientes (<100%) enriquecidas con daysDiff
+        function getPendingActivities() {
+            return appState.activities
+                .filter(a => Number(a.progress || 0) < 100)
+                .map(a => ({ ...a, daysDiff: calcDaysDiff(a.dueDate) }))
+                .sort((a, b) => a.daysDiff - b.daysDiff);
         }
 
         // =========================================================================
-        // 4. PESTAÑA 1: RESUMEN GENERAL, KPIS Y GRÁFICAS
+        // 5. PESTAÑA 1: RESUMEN GENERAL Y GRÁFICAS
         // =========================================================================
         function renderDashboardSummary() {
             const totalProj = appState.projects.length;
@@ -807,14 +989,13 @@
             const wipProj = wipList.length;
             const pausedProj = appState.projects.filter(p => p.status === 'Pausado').length;
 
-            const enrichedActs = getEnrichedActivities();
-            const windowActs = enrichedActs.filter(a => isInActiveWindow(a.daysDiff));
+            const pendingActs = getPendingActivities();
+            const windowActs = pendingActs.filter(a => isInActiveWindow(a.daysDiff));
             const overdueActs = windowActs.filter(a => a.daysDiff < 0);
             const todayActs = windowActs.filter(a => a.daysDiff === 0);
             const upcomingActs = windowActs.filter(a => a.daysDiff > 0);
-            const criticalOrOverdue = windowActs.filter(a => a.daysDiff < 0 || a.priority === 'Crítica').length;
+            const criticalOverdue = windowActs.filter(a => a.daysDiff < 0 && (a.priority === 'Crítica' || a.priority === 'Alta')).length;
 
-            // Actualizar KPIs
             document.getElementById('kpi-total').textContent = totalProj;
             document.getElementById('kpi-terminados').textContent = closedProj;
             document.getElementById('kpi-terminados-pct').textContent = `${totalProj ? Math.round((closedProj / totalProj) * 100) : 0}% cerrados`;
@@ -823,114 +1004,141 @@
             document.getElementById('kpi-pausa').textContent = pausedProj;
             document.getElementById('kpi-pausa-pct').textContent = `${totalProj ? Math.round((pausedProj / totalProj) * 100) : 0}% en pausa`;
             document.getElementById('kpi-ventana').textContent = windowActs.length;
-            document.getElementById('kpi-criticas').textContent = criticalOrOverdue;
+            document.getElementById('kpi-criticas').textContent = criticalOverdue;
 
-            // Badges de navegación
             document.getElementById('nav-proj-badge').textContent = totalProj;
             document.getElementById('nav-act-badge').textContent = windowActs.length;
 
-            // Avance promedio WIP
             const avgWip = wipProj ? (wipList.reduce((acc, p) => acc + Number(p.progress || 0), 0) / wipProj).toFixed(1) : '0.0';
             document.getElementById('avg-wip-badge').textContent = `${avgWip}%`;
 
-            // Top responsables en ventana
             const loadByResp = {};
-            windowActs.forEach(a => {
-                loadByResp[a.responsible] = (loadByResp[a.responsible] || 0) + 1;
-            });
+            windowActs.forEach(a => { loadByResp[a.responsible] = (loadByResp[a.responsible] || 0) + 1; });
             const sortedResp = Object.entries(loadByResp).sort((a, b) => b[1] - a[1]);
-            const topRespText = sortedResp.slice(0, 3).map(([name, cnt]) => `${name} (${cnt})`).join(', ') || 'Sin carga pendiente';
+            const topRespText = sortedResp.slice(0, 3).map(([n, c]) => `${n} (${c})`).join(', ') || 'Sin carga pendiente';
             document.getElementById('summary-top-resp-badge').textContent = `Mayor carga: ${sortedResp[0] ? `${sortedResp[0][0]} (${sortedResp[0][1]})` : 'N/A'}`;
 
-            // Texto estructurado del Resumen Ejecutivo Automático
             const activeNames = wipList.map(p => `${p.name} (${p.progress}%)`).join('; ');
             const summaryText =
-                `REPORTE EJECUTIVO MIDP — ROTOPLAS SERVICIOS DE AGUA (RSA)\n` +
-                `• Cartera Total: ${totalProj} proyectos registrados (${closedProj} Cerrados, ${wipProj} En Curso/WIP con avance promedio de ${avgWip}%, y ${pausedProj} Pausados).\n` +
-                `• Proyectos Activos (WIP): ${activeNames || 'Ninguno'}.\n` +
-                `• Ventana de Control (-120 a +60 días): Se detectan ${windowActs.length} actividades pendientes — ${overdueActs.length} Vencidas (-120 a -1 d), ${todayActs.length} Vencen Hoy (0 d) y ${upcomingActs.length} Próximas (+1 a +60 d).\n` +
-                `• Responsables con Mayor Carga en Ventana: ${topRespText}.`;
+                `REPORTE EJECUTIVO MIDP - ROTOPLAS SERVICIOS DE AGUA (RSA)\n` +
+                `- Cartera Total: ${totalProj} proyectos registrados (${closedProj} Cerrados, ${wipProj} En Curso/WIP con avance promedio de ${avgWip}%, y ${pausedProj} Pausados).\n` +
+                `- Proyectos Activos (WIP): ${activeNames || 'Ninguno'}.\n` +
+                `- Ventana de Control (-120 a +60 días): ${windowActs.length} actividades pendientes (${overdueActs.length} Vencidas, ${todayActs.length} Vencen Hoy, ${upcomingActs.length} Próximas).\n` +
+                `- Responsables con Mayor Carga: ${topRespText}.`;
 
             document.getElementById('executive-summary-text').textContent = summaryText;
-
-            // Renderizar Gráficas
             renderCharts(closedProj, wipProj, pausedProj, sortedResp);
         }
 
         function renderCharts(closedCount, wipCount, pausedCount, sortedResp) {
-            // Dona: Distribución por Estado
             const ctxDonut = document.getElementById('chart-status-donut').getContext('2d');
             if (donutChartInstance) donutChartInstance.destroy();
             donutChartInstance = new Chart(ctxDonut, {
                 type: 'doughnut',
                 data: {
                     labels: ['Terminados (Cerrado)', 'En Curso (WIP)', 'Pausados'],
-                    datasets: [{
-                        data: [closedCount, wipCount, pausedCount],
-                        backgroundColor: ['#10B981', '#0085CA', '#F59E0B'],
-                        borderColor: '#FFFFFF',
-                        borderWidth: 3,
-                        hoverOffset: 6
-                    }]
+                    datasets: [{ data: [closedCount, wipCount, pausedCount], backgroundColor: ['#10B981', '#0085CA', '#F59E0B'], borderColor: '#FFFFFF', borderWidth: 3 }]
                 },
                 options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    cutout: '64%',
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                            labels: { usePointStyle: true, padding: 16, font: { family: 'Inter', size: 12, weight: '500' } }
-                        }
-                    }
+                    responsive: true, maintainAspectRatio: false, cutout: '64%',
+                    plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, padding: 16, font: { family: 'Inter', size: 12 } } } }
                 }
             });
 
-            // Barras Horizontales: Top Responsables en Ventana
             const ctxBar = document.getElementById('chart-responsibles-bar').getContext('2d');
             if (barChartInstance) barChartInstance.destroy();
             const topEntries = sortedResp.slice(0, 8);
             barChartInstance = new Chart(ctxBar, {
                 type: 'bar',
                 data: {
-                    labels: topEntries.map(([name]) => name.split(' ').slice(0, 2).join(' ')),
-                    datasets: [{
-                        label: 'Pendientes (-120 a +60 d)',
-                        data: topEntries.map(([, cnt]) => cnt),
-                        backgroundColor: '#002B7F',
-                        hoverBackgroundColor: '#00A3E0',
-                        borderRadius: 6,
-                        barThickness: 18
-                    }]
+                    labels: topEntries.map(([n]) => n.split(' ').slice(0, 2).join(' ')),
+                    datasets: [{ label: 'Pendientes (-120 a +60 d)', data: topEntries.map(([, c]) => c), backgroundColor: '#002B7F', hoverBackgroundColor: '#00A3E0', borderRadius: 6, barThickness: 18 }]
                 },
                 options: {
-                    indexAxis: 'y',
-                    responsive: true,
-                    maintainAspectRatio: false,
+                    indexAxis: 'y', responsive: true, maintainAspectRatio: false,
                     plugins: { legend: { display: false } },
                     scales: {
                         x: { beginAtZero: true, ticks: { stepSize: 1, font: { family: 'Inter', size: 11 } }, grid: { color: '#F1F5F9' } },
-                        y: { ticks: { font: { family: 'Inter', size: 11, weight: '500' } }, grid: { display: false } }
+                        y: { ticks: { font: { family: 'Inter', size: 11 } }, grid: { display: false } }
                     }
                 }
             });
         }
 
         // =========================================================================
-        // 5. PESTAÑA 2: PROYECTOS MIDP + CREAR NUEVO PROYECTO
+        // 6. PESTAÑA 2: PROYECTOS MIDP + VISTA PREVIA HOVER + MODAL MIDP MAESTRO
         // =========================================================================
         function populateProjectFilters() {
             const leaderSelect = document.getElementById('filter-proj-leader');
-            const currentVal = leaderSelect.value;
+            const cur = leaderSelect.value;
             const leaders = [...new Set(appState.projects.map(p => p.leader))].sort();
             leaderSelect.innerHTML = '<option value="Todos">Todos los líderes</option>';
             leaders.forEach(l => {
-                const opt = document.createElement('option');
-                opt.value = l;
-                opt.textContent = l;
-                leaderSelect.appendChild(opt);
+                const o = document.createElement('option');
+                o.value = l; o.textContent = l;
+                leaderSelect.appendChild(o);
             });
-            if (leaders.includes(currentVal)) leaderSelect.value = currentVal;
+            if (leaders.includes(cur)) leaderSelect.value = cur;
+        }
+
+        function showProjectHoverPopover(project, mouseEvent) {
+            const pop = document.getElementById('project-hover-popover');
+            const total = project.docsTotal || 0;
+            const done = project.docsDone || 0;
+            const pend = Math.max(total - done, 0);
+
+            document.getElementById('hp-id').textContent = `${project.idProyecto} • #${String(project.numero).padStart(2, '0')}`;
+            document.getElementById('hp-name').textContent = project.name;
+            document.getElementById('hp-meta').textContent = `${project.client} • Líder: ${project.leader}`;
+            document.getElementById('hp-status').textContent = project.status;
+            document.getElementById('hp-docs-total').textContent = total;
+            document.getElementById('hp-docs-done').textContent = done;
+            document.getElementById('hp-docs-pend').textContent = pend;
+            document.getElementById('hp-progress').textContent = `${project.progress}%`;
+
+            const discEl = document.getElementById('hp-disciplines');
+            discEl.innerHTML = '';
+            const entries = Object.entries(project.disciplines || {});
+            if (!entries.length) {
+                discEl.innerHTML = '<p class="text-[11px] text-slate-400">Sin disciplinas registradas.</p>';
+            } else {
+                entries.forEach(([d, pct]) => {
+                    const barColor = pct >= 90 ? 'bg-emerald-500' : pct >= 50 ? 'bg-roto-blue' : 'bg-red-500';
+                    const row = document.createElement('div');
+                    row.innerHTML = `
+                        <div class="flex items-center justify-between text-[11px] mb-0.5">
+                            <span class="font-bold text-slate-700">${d}</span>
+                            <span class="font-bold text-roto-navy">${pct}%</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full rounded-full ${barColor}" style="width:${Math.min(pct, 100)}%"></div>
+                        </div>
+                    `;
+                    discEl.appendChild(row);
+                });
+            }
+
+            pop.classList.remove('hidden');
+            positionHoverPopover(mouseEvent);
+        }
+
+        function positionHoverPopover(e) {
+            const pop = document.getElementById('project-hover-popover');
+            if (pop.classList.contains('hidden')) return;
+            const pad = 16;
+            const rect = pop.getBoundingClientRect();
+            let left = e.clientX + 18;
+            let top = e.clientY + 14;
+            if (left + rect.width > window.innerWidth - pad) left = e.clientX - rect.width - 18;
+            if (top + rect.height > window.innerHeight - pad) top = window.innerHeight - rect.height - pad;
+            if (left < pad) left = pad;
+            if (top < pad) top = pad;
+            pop.style.left = `${left}px`;
+            pop.style.top = `${top}px`;
+        }
+
+        function hideProjectHoverPopover() {
+            document.getElementById('project-hover-popover').classList.add('hidden');
         }
 
         function renderProjectsTable() {
@@ -939,10 +1147,10 @@
             const leader = document.getElementById('filter-proj-leader').value;
 
             const filtered = appState.projects.filter(p => {
-                const matchSearch = !search || p.name.toLowerCase().includes(search) || p.client.toLowerCase().includes(search) || (p.idProyecto || '').toLowerCase().includes(search);
-                const matchStatus = status === 'Todos' || p.status === status;
-                const matchLeader = leader === 'Todos' || p.leader === leader;
-                return matchSearch && matchStatus && matchLeader;
+                const ms = !search || p.name.toLowerCase().includes(search) || p.client.toLowerCase().includes(search) || (p.idProyecto || '').toLowerCase().includes(search);
+                const mst = status === 'Todos' || p.status === status;
+                const ml = leader === 'Todos' || p.leader === leader;
+                return ms && mst && ml;
             });
 
             document.getElementById('proj-count-label').textContent = filtered.length;
@@ -950,19 +1158,20 @@
             tbody.innerHTML = '';
 
             if (!filtered.length) {
-                tbody.innerHTML = `<tr><td colspan="7" class="py-10 text-center text-slate-400">No se encontraron proyectos con los filtros seleccionados.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-slate-400">No se encontraron proyectos con los filtros seleccionados.</td></tr>`;
                 return;
             }
 
             filtered.forEach(p => {
                 const tr = document.createElement('tr');
-                tr.className = 'hover:bg-roto-light/35 transition-colors';
+                tr.className = 'hover:bg-roto-light/40 transition-colors cursor-pointer';
                 const barColor = p.progress >= 90 ? 'bg-emerald-500' : p.progress >= 50 ? 'bg-roto-blue' : 'bg-red-500';
-                const midpHref = p.url || MIDP_MAESTRO_URL;
+                const docsTotal = p.docsTotal || 0;
+                const docsDone = p.docsDone || 0;
 
                 tr.innerHTML = `
                     <td class="py-3.5 px-4 whitespace-nowrap">
-                        <div class="text-xs font-extrabold text-roto-navy">${p.idProyecto || ('PRJ' + String(p.numero).padStart(4, '0'))}</div>
+                        <div class="text-xs font-extrabold text-roto-navy">${p.idProyecto}</div>
                         <div class="text-[11px] text-slate-400">#${String(p.numero).padStart(2, '0')}</div>
                     </td>
                     <td class="py-3.5 px-4">
@@ -971,76 +1180,298 @@
                     </td>
                     <td class="py-3.5 px-4 text-xs sm:text-sm text-slate-700">${p.leader}</td>
                     <td class="py-3.5 px-4 text-xs text-slate-500 whitespace-nowrap">${formatShortDate(p.start)} &rarr; ${formatShortDate(p.end)}</td>
+                    <td class="py-3.5 px-4 text-xs whitespace-nowrap">
+                        <span class="font-bold text-roto-navy">${docsDone}/${docsTotal}</span>
+                    </td>
                     <td class="py-3.5 px-4 whitespace-nowrap">${getProjectStatusBadge(p.status)}</td>
-                    <td class="py-3.5 px-4 min-w-[125px]">
-                        <div class="flex items-center justify-between text-xs font-bold mb-1">
-                            <span class="text-slate-700">${p.progress}%</span>
-                        </div>
+                    <td class="py-3.5 px-4 min-w-[120px]">
+                        <div class="text-xs font-bold text-slate-700 mb-1">${p.progress}%</div>
                         <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
                             <div class="h-full rounded-full ${barColor}" style="width: ${Math.min(p.progress, 100)}%"></div>
                         </div>
                     </td>
-                    <td class="py-3.5 px-4 text-right whitespace-nowrap space-x-1.5">
-                        <button type="button" class="btn-view-disc px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-roto-light text-roto-navy transition-colors cursor-pointer">
-                            Disciplinas
+                    <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                        <button type="button" class="btn-open-midp px-3 py-1.5 rounded-lg text-xs font-semibold bg-roto-blue hover:bg-roto-navy text-white transition-colors cursor-pointer">
+                            Registro MIDP
                         </button>
-                        <a href="${midpHref}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-roto-blue hover:bg-roto-navy text-white transition-colors">
-                            <span>📊</span>
-                            <span>Abrir MIDP</span>
-                        </a>
                     </td>
                 `;
 
-                tr.querySelector('.btn-view-disc').addEventListener('click', () => openProjectModal(p));
+                tr.addEventListener('mouseenter', (ev) => showProjectHoverPopover(p, ev));
+                tr.addEventListener('mousemove', positionHoverPopover);
+                tr.addEventListener('mouseleave', hideProjectHoverPopover);
+                tr.addEventListener('click', () => {
+                    hideProjectHoverPopover();
+                    openMidpSheetModal(p.idProyecto);
+                });
+
                 tbody.appendChild(tr);
             });
         }
 
-        function openProjectModal(project) {
-            document.getElementById('modal-proj-status').textContent = project.status;
-            document.getElementById('modal-proj-title').textContent = project.name;
-            document.getElementById('modal-proj-subtitle').textContent = `${project.idProyecto || ''} • Cliente: ${project.client} (${project.organizacion || 'RSA'})`;
-            document.getElementById('modal-proj-leader').textContent = project.leader;
-            document.getElementById('modal-proj-dates').textContent = `${formatShortDate(project.start)} a ${formatShortDate(project.end)}`;
-            document.getElementById('modal-proj-progress').textContent = `${project.progress}%`;
-
-            const discContainer = document.getElementById('modal-proj-disciplines');
-            discContainer.innerHTML = '';
-            const discLabels = {
-                PRO: 'Procesos (PRO)', BIM: 'Modelado BIM (BIM)', MEC: 'Mecánica (MEC)',
-                CIV: 'Civil (CIV)', EST: 'Estructural (EST)', ELE: 'Eléctrica y Control (ELE)', ARQ: 'Arquitectura (ARQ)'
-            };
-
-            const entries = Object.entries(project.disciplines || {});
-            if (!entries.length) {
-                discContainer.innerHTML = `<p class="text-xs text-slate-400">Proyecto recién creado. Aún sin entregables registrados por disciplina.</p>`;
-            } else {
-                entries.forEach(([code, pct]) => {
-                    const barColor = pct >= 90 ? 'bg-emerald-500' : pct >= 50 ? 'bg-roto-blue' : 'bg-red-500';
-                    const row = document.createElement('div');
-                    row.innerHTML = `
-                        <div class="flex items-center justify-between text-xs mb-1">
-                            <span class="font-semibold text-slate-700">${discLabels[code] || code}</span>
-                            <span class="font-bold text-roto-navy">${pct}%</span>
-                        </div>
-                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                            <div class="h-full rounded-full ${barColor}" style="width: ${pct}%"></div>
-                        </div>
-                    `;
-                    discContainer.appendChild(row);
+        // ==================== MODAL REGISTRO DE ACTIVIDADES MIDP ====================
+        function populateMidpFormSelects() {
+            const codeSel = document.getElementById('ma-codigo');
+            if (!codeSel.options.length) {
+                BD_CODIGO_DOCUMENTAL.forEach(item => {
+                    const o = document.createElement('option');
+                    o.value = item.code;
+                    o.textContent = `${item.code} - ${item.type} (${item.disc})`;
+                    codeSel.appendChild(o);
                 });
             }
+            const activeEmps = appState.employees.filter(e => e.status === 'ACTIVO');
+            ['ma-redactor', 'ma-responsable'].forEach(id => {
+                const sel = document.getElementById(id);
+                sel.innerHTML = '';
+                activeEmps.forEach(emp => {
+                    const o = document.createElement('option');
+                    o.value = emp.name;
+                    o.textContent = emp.name;
+                    sel.appendChild(o);
+                });
+            });
+        }
 
-            const modal = document.getElementById('modal-project');
+        function computeNextCorrelativo(projectName, code) {
+            const matching = appState.activities.filter(a => a.project === projectName && a.code === code);
+            let maxC = 0;
+            matching.forEach(a => {
+                const n = Number(a.correlativo || 0);
+                if (n > maxC) maxC = n;
+            });
+            return String(maxC + 1).padStart(2, '0');
+        }
+
+        function updateAutoDocCodePreview() {
+            const proj = appState.projects.find(p => p.idProyecto === appState.selectedProjectId);
+            if (!proj) return;
+            const sigla = document.getElementById('ma-entidad').value || 'RSA';
+            const code = document.getElementById('ma-codigo').value || 'PRO';
+            const rev = document.getElementById('ma-revision').value || 'A';
+            const desc = document.getElementById('ma-descripcion').value.trim().toUpperCase();
+
+            const meta = BD_CODIGO_DOCUMENTAL.find(c => c.code === code) || { type: 'Documento', disc: 'PRO' };
+            const correlativo = computeNextCorrelativo(proj.name, code);
+            const numProy = String(proj.numero).padStart(2, '0');
+            const anio = String(proj.start && proj.start.length >= 4 && !isNaN(Number(proj.start.slice(0, 4))) ? proj.start.slice(0, 4) : new Date().getFullYear()).slice(-2);
+
+            document.getElementById('ma-tipo-preview').textContent = meta.type;
+            document.getElementById('ma-disc-preview').textContent = meta.disc;
+            document.getElementById('ma-correlativo-preview').textContent = correlativo;
+
+            const fullCode = `${sigla}-${code}-${numProy}-${anio}-${correlativo}-${rev}${desc ? '-' + desc : ''}`;
+            document.getElementById('ma-codigo-generado').value = fullCode;
+        }
+
+        function openMidpSheetModal(projectId) {
+            appState.selectedProjectId = projectId;
+            const proj = appState.projects.find(p => p.idProyecto === projectId);
+            if (!proj) return;
+
+            populateMidpFormSelects();
+            document.getElementById('form-midp-activity').reset();
+            document.getElementById('ma-fecha-asig').value = formatISODate(getTodayMidnight());
+            document.getElementById('ma-fecha-est').value = dateWithOffset(15);
+            document.getElementById('ma-avance').value = 0;
+
+            renderMidpModalContent(proj);
+            updateAutoDocCodePreview();
+
+            const modal = document.getElementById('modal-midp-sheet');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
         }
 
+        function renderMidpModalContent(proj) {
+            const anio = (proj.start && proj.start.length >= 4 && !isNaN(Number(proj.start.slice(0, 4)))) ? proj.start.slice(0, 4) : '2026';
+            const projActs = appState.activities.filter(a => a.project === proj.name);
+            const totalDocs = Math.max(proj.docsTotal || 0, projActs.length);
+            const doneDocs = proj.docsDone || projActs.filter(a => Number(a.progress) >= 100).length;
+            const pendDocs = Math.max(totalDocs - doneDocs, 0);
+
+            document.getElementById('midp-m-id').textContent = `${proj.idProyecto} (#${String(proj.numero).padStart(2, '0')})`;
+            document.getElementById('midp-m-status').textContent = proj.status;
+            document.getElementById('midp-m-year').textContent = `Año ${anio}`;
+            document.getElementById('midp-m-title').textContent = proj.name;
+            document.getElementById('midp-m-meta').textContent = `Cliente: ${proj.client} • Organización: ${proj.organizacion || 'RSA'} • Líder: ${proj.leader}`;
+            document.getElementById('midp-m-sheet-link').href = proj.url || MIDP_MAESTRO_URL;
+            document.getElementById('midp-m-dates').textContent = `${formatShortDate(proj.start)} a ${formatShortDate(proj.end)}`;
+            document.getElementById('midp-m-total').textContent = totalDocs;
+            document.getElementById('midp-m-done').textContent = doneDocs;
+            document.getElementById('midp-m-pend').textContent = pendDocs;
+            document.getElementById('midp-m-progress').textContent = `${proj.progress}%`;
+            document.getElementById('midp-m-table-count').textContent = projActs.length;
+
+            const tbody = document.getElementById('midp-m-table-body');
+            tbody.innerHTML = '';
+
+            if (!projActs.length) {
+                tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-400">Aún no hay documentos registrados en esta vista para ${proj.name}. Usa el formulario superior para registrar el primero.</td></tr>`;
+                return;
+            }
+
+            projActs.forEach(act => {
+                const docStatus = getDocStatusFromProgress(act.progress);
+                const stCls = docStatus === 'Terminado' ? 'bg-emerald-100 text-emerald-800' : docStatus === 'En proceso' ? 'bg-sky-100 text-roto-navy' : 'bg-slate-100 text-slate-600';
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50';
+                tr.innerHTML = `
+                    <td class="py-2.5 px-3 font-mono text-[11px] font-bold text-roto-navy max-w-[200px] truncate" title="${act.id}">${act.id}</td>
+                    <td class="py-2.5 px-3 font-medium text-slate-800 max-w-[240px]">${act.title}</td>
+                    <td class="py-2.5 px-3 font-bold text-slate-600">${act.disc || 'PRO'}</td>
+                    <td class="py-2.5 px-3 text-slate-700">${act.responsible}</td>
+                    <td class="py-2.5 px-3 whitespace-nowrap"><span class="font-bold">${act.rev || 'A'}</span> / ${act.estado || 'S0'}</td>
+                    <td class="py-2.5 px-3 whitespace-nowrap text-slate-600">${formatShortDate(act.dueDate)}</td>
+                    <td class="py-2.5 px-3 whitespace-nowrap">${getPriorityBadge(act.priority || 'Media')}</td>
+                    <td class="py-2.5 px-3 whitespace-nowrap">
+                        <input type="number" min="0" max="100" value="${act.progress}" data-act-id="${act.id}" class="inline-progress-input w-16 px-2 py-1 text-xs font-bold rounded-lg border border-slate-200 focus:border-roto-blue outline-none text-center">
+                    </td>
+                    <td class="py-2.5 px-3 whitespace-nowrap">
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${stCls}">${docStatus}</span>
+                    </td>
+                `;
+                tr.querySelector('.inline-progress-input').addEventListener('change', (ev) => {
+                    const val = Math.max(0, Math.min(100, Number(ev.target.value || 0)));
+                    ev.target.value = val;
+                    handleInlineProgressUpdate(proj, act, val);
+                });
+                tbody.appendChild(tr);
+            });
+        }
+
+        function recalculateProjectMetrics(proj) {
+            const projActs = appState.activities.filter(a => a.project === proj.name);
+            if (!projActs.length) return;
+
+            const doneCount = projActs.filter(a => Number(a.progress) >= 100).length;
+            proj.docsTotal = Math.max(proj.docsTotal || 0, projActs.length);
+            proj.docsDone = Math.max(doneCount, proj.docsDone || 0);
+
+            // Recalcular disciplinas presentes en actividades
+            const discMap = {};
+            projActs.forEach(a => {
+                const d = a.disc || 'PRO';
+                if (!discMap[d]) discMap[d] = { sum: 0, cnt: 0 };
+                discMap[d].sum += Number(a.progress || 0);
+                discMap[d].cnt++;
+            });
+            Object.keys(discMap).forEach(d => {
+                proj.disciplines[d] = Math.round(discMap[d].sum / discMap[d].cnt);
+            });
+
+            const discVals = Object.values(proj.disciplines || {});
+            if (discVals.length) {
+                proj.progress = Number((discVals.reduce((s, v) => s + v, 0) / discVals.length).toFixed(1));
+            }
+        }
+
+        async function handleInlineProgressUpdate(proj, act, newVal) {
+            act.progress = newVal;
+            if (newVal >= 100 && !act.realDate) {
+                act.realDate = formatISODate(getTodayMidnight());
+            }
+            recalculateProjectMetrics(proj);
+            persistLocalState();
+            renderMidpModalContent(proj);
+            refreshAllViews();
+
+            if (appState.appsScriptUrl) {
+                try {
+                    await fetch(appState.appsScriptUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            action: 'actualizarAvanceMIDP',
+                            urlMidp: proj.url || MIDP_MAESTRO_URL,
+                            proyecto: proj.name,
+                            codigoDocumental: act.id,
+                            avance: newVal,
+                            estadoDocumento: getDocStatusFromProgress(newVal)
+                        })
+                    });
+                    showToast(`Avance actualizado a ${newVal}% y sincronizado con Sheets.`, 'success');
+                } catch (err) {
+                    showToast(`Avance actualizado localmente (${newVal}%). Error al sincronizar con Sheets.`, 'warning');
+                }
+            } else {
+                showToast(`Avance actualizado a ${newVal}% en Modo Local.`, 'info');
+            }
+        }
+
+        async function handleRegisterMidpActivity(e) {
+            e.preventDefault();
+            const proj = appState.projects.find(p => p.idProyecto === appState.selectedProjectId);
+            if (!proj) return;
+
+            const code = document.getElementById('ma-codigo').value;
+            const meta = BD_CODIGO_DOCUMENTAL.find(c => c.code === code) || { type: 'Documento', disc: 'PRO' };
+            const correlativo = computeNextCorrelativo(proj.name, code);
+            const fullCode = document.getElementById('ma-codigo-generado').value;
+            const progress = Math.max(0, Math.min(100, Number(document.getElementById('ma-avance').value || 0)));
+
+            const newAct = {
+                id: fullCode,
+                code,
+                tipoDocumento: meta.type,
+                disc: meta.disc,
+                correlativo,
+                entidad: document.getElementById('ma-entidad').value,
+                formato: document.getElementById('ma-formato').value,
+                estado: document.getElementById('ma-estado').value,
+                rev: document.getElementById('ma-revision').value,
+                project: proj.name,
+                title: document.getElementById('ma-descripcion').value.trim(),
+                redactor: document.getElementById('ma-redactor').value,
+                responsible: document.getElementById('ma-responsable').value,
+                assignDate: document.getElementById('ma-fecha-asig').value,
+                dueDate: document.getElementById('ma-fecha-est').value,
+                realDate: document.getElementById('ma-fecha-real').value,
+                priority: document.getElementById('ma-prioridad').value,
+                progress,
+                estadoDocumento: getDocStatusFromProgress(progress),
+                link: document.getElementById('ma-hipervinculo').value.trim() || proj.url || MIDP_MAESTRO_URL
+            };
+
+            appState.activities.unshift(newAct);
+            proj.docsTotal = (proj.docsTotal || 0) + 1;
+            if (progress >= 100) proj.docsDone = (proj.docsDone || 0) + 1;
+            recalculateProjectMetrics(proj);
+            persistLocalState();
+
+            if (appState.appsScriptUrl) {
+                try {
+                    await fetch(appState.appsScriptUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            action: 'registrarActividadMIDP',
+                            urlMidp: proj.url || MIDP_MAESTRO_URL,
+                            idProyecto: proj.idProyecto,
+                            actividad: newAct
+                        })
+                    });
+                    showToast(`Documento ${fullCode} registrado y enviado a Google Sheets.`, 'success');
+                } catch (err) {
+                    showToast(`Documento guardado localmente. Error al enviar a Sheets.`, 'warning');
+                }
+            } else {
+                showToast(`Documento ${fullCode} registrado en Modo Local.`, 'success');
+            }
+
+            document.getElementById('ma-descripcion').value = '';
+            document.getElementById('ma-hipervinculo').value = '';
+            document.getElementById('ma-avance').value = 0;
+            renderMidpModalContent(proj);
+            updateAutoDocCodePreview();
+            refreshAllViews();
+        }
+
+        // ==================== MODAL CREAR NUEVO PROYECTO ====================
         function getNextProjectNumbers() {
-            const maxNum = appState.projects.reduce((max, p) => Math.max(max, Number(p.numero || 0)), 0);
+            const maxNum = appState.projects.reduce((m, p) => Math.max(m, Number(p.numero || 0)), 0);
             const nextNum = maxNum + 1;
-            const nextId = 'PRJ' + String(nextNum).padStart(4, '0');
-            return { nextNum, nextId };
+            return { nextNum, nextId: 'PRJ' + String(nextNum).padStart(4, '0') };
         }
 
         function openNewProjectModal() {
@@ -1051,13 +1482,12 @@
             document.getElementById('np-error-box').classList.add('hidden');
             document.getElementById('np-success-box').classList.add('hidden');
 
-            const respSelect = document.getElementById('np-responsable');
-            respSelect.innerHTML = '';
+            const sel = document.getElementById('np-responsable');
+            sel.innerHTML = '';
             appState.employees.filter(e => e.status === 'ACTIVO').forEach(emp => {
-                const opt = document.createElement('option');
-                opt.value = emp.name;
-                opt.textContent = emp.name;
-                respSelect.appendChild(opt);
+                const o = document.createElement('option');
+                o.value = emp.name; o.textContent = emp.name;
+                sel.appendChild(o);
             });
 
             const modal = document.getElementById('modal-new-project');
@@ -1082,26 +1512,12 @@
                 fin: document.getElementById('np-fin').value || 'Por definir'
             };
 
-            // Validaciones idénticas a proyectos.gs
-            if (!datos.nombre) {
-                errBox.textContent = 'Debe indicar el nombre del proyecto.';
+            if (!datos.nombre || !datos.cliente || !datos.inicio) {
+                errBox.textContent = 'Completa los campos obligatorios: Nombre, Cliente y Fecha de Inicio.';
                 errBox.classList.remove('hidden');
                 return;
             }
-            if (!datos.cliente) {
-                errBox.textContent = 'Debe indicar el cliente.';
-                errBox.classList.remove('hidden');
-                return;
-            }
-            if (!datos.inicio) {
-                errBox.textContent = 'Debe indicar la fecha de inicio.';
-                errBox.classList.remove('hidden');
-                return;
-            }
-
-            // Validación de duplicados
-            const exists = appState.projects.some(p => p.name.trim().toUpperCase() === datos.nombre.toUpperCase());
-            if (exists) {
+            if (appState.projects.some(p => p.name.trim().toUpperCase() === datos.nombre.toUpperCase())) {
                 errBox.textContent = 'Ya existe un proyecto con ese nombre en BD_PROYECTOS.';
                 errBox.classList.remove('hidden');
                 return;
@@ -1109,117 +1525,77 @@
 
             const { nextNum, nextId } = getNextProjectNumbers();
             submitBtn.disabled = true;
-            submitBtn.textContent = 'Creando proyecto y copia MIDP...';
+            submitBtn.textContent = 'Creando proyecto...';
 
             let midpUrl = MIDP_MAESTRO_URL;
             let createdInCloud = false;
 
             if (appState.appsScriptUrl) {
                 try {
-                    const response = await fetch(appState.appsScriptUrl, {
+                    const res = await fetch(appState.appsScriptUrl, {
                         method: 'POST',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify({ action: 'crearProyecto', datos })
                     });
-                    const resJson = await response.json();
-                    if (resJson && resJson.error) {
-                        throw new Error(resJson.error);
-                    }
-                    if (resJson && resJson.url) {
-                        midpUrl = resJson.url;
-                        createdInCloud = true;
-                    }
+                    const json = await res.json();
+                    if (json && json.error) throw new Error(json.error);
+                    if (json && json.url) { midpUrl = json.url; createdInCloud = true; }
                 } catch (err) {
-                    showToast(`Aviso Apps Script: ${err.message}. Se guardó en modo local.`, 'warning');
+                    showToast(`Aviso Apps Script: ${err.message}. Guardado en modo local.`, 'warning');
                 }
             }
 
-            const newProject = {
-                idProyecto: nextId,
-                numero: nextNum,
-                name: datos.nombre,
-                client: datos.cliente,
-                organizacion: datos.organizacion,
-                leader: datos.responsable,
-                status: 'WIP',
-                start: datos.inicio,
-                end: datos.fin,
-                progress: 0,
-                url: midpUrl,
-                disciplines: { PRO: 0, BIM: 0, MEC: 0, CIV: 0, ELE: 0 }
-            };
-
-            appState.projects.push(newProject);
-            localStorage.setItem('roto_midp_local_projects', JSON.stringify(appState.projects));
+            appState.projects.push({
+                idProyecto: nextId, numero: nextNum, name: datos.nombre, client: datos.cliente,
+                organizacion: datos.organizacion, leader: datos.responsable, status: 'WIP',
+                start: datos.inicio, end: datos.fin, progress: 0, docsTotal: 0, docsDone: 0,
+                url: midpUrl, disciplines: { PRO: 0, BIM: 0, MEC: 0, CIV: 0, ELE: 0 }
+            });
+            persistLocalState();
             refreshAllViews();
 
             submitBtn.disabled = false;
             submitBtn.textContent = 'Crear Proyecto';
-
             document.getElementById('np-success-msg').textContent = createdInCloud
-                ? `🎉 Proyecto ${nextId} creado en BD_PROYECTOS y copia MIDP generada en Drive.`
-                : `✅ Proyecto ${nextId} guardado en Modo Local (conecta tu Apps Script para crear la copia real en Drive).`;
+                ? `Proyecto ${nextId} creado en BD_PROYECTOS y copia MIDP generada en Drive.`
+                : `Proyecto ${nextId} guardado en Modo Local. Conecta tu Apps Script para generar la copia en Drive.`;
             document.getElementById('np-success-link').href = midpUrl;
             okBox.classList.remove('hidden');
-            showToast(`Proyecto ${nextId} (${datos.nombre}) agregado.`, 'success');
+            showToast(`Proyecto ${nextId} agregado correctamente.`, 'success');
         }
 
         // =========================================================================
-        // 6. PESTAÑA 3: ACTIVIDADES PENDIENTES (VENTANA -120 A +60 DÍAS)
+        // 7. PESTAÑA 3: ACTIVIDADES PENDIENTES (-120 A +60 DÍAS)
         // =========================================================================
         function populateActivityFilters() {
-            const respSelect = document.getElementById('filter-act-resp');
-            const projSelect = document.getElementById('filter-act-proj');
-            const curResp = respSelect.value;
-            const curProj = projSelect.value;
-
+            const respSel = document.getElementById('filter-act-resp');
+            const projSel = document.getElementById('filter-act-proj');
+            const cr = respSel.value, cp = projSel.value;
             const resps = [...new Set(appState.activities.map(a => a.responsible))].sort();
             const projs = [...new Set(appState.activities.map(a => a.project))].sort();
 
-            respSelect.innerHTML = '<option value="Todos">Todos los responsables</option>';
-            resps.forEach(r => {
-                const opt = document.createElement('option');
-                opt.value = r;
-                opt.textContent = r;
-                respSelect.appendChild(opt);
-            });
-            if (resps.includes(curResp)) respSelect.value = curResp;
+            respSel.innerHTML = '<option value="Todos">Todos los responsables</option>';
+            resps.forEach(r => { const o = document.createElement('option'); o.value = r; o.textContent = r; respSel.appendChild(o); });
+            if (resps.includes(cr)) respSel.value = cr;
 
-            projSelect.innerHTML = '<option value="Todos">Todos los proyectos</option>';
-            projs.forEach(p => {
-                const opt = document.createElement('option');
-                opt.value = p;
-                opt.textContent = p;
-                projSelect.appendChild(opt);
-            });
-            if (projs.includes(curProj)) projSelect.value = curProj;
-        }
-
-        function updateWindowPillsUI(enriched) {
-            const cVentana = enriched.filter(a => isInActiveWindow(a.daysDiff)).length;
-            const cVencidas = enriched.filter(a => a.daysDiff >= -120 && a.daysDiff <= -1).length;
-            const cHoy = enriched.filter(a => a.daysDiff === 0).length;
-            const cProximas = enriched.filter(a => a.daysDiff >= 1 && a.daysDiff <= 60).length;
-            const cTodas = enriched.length;
-
-            document.getElementById('pill-count-ventana').textContent = cVentana;
-            document.getElementById('pill-count-vencidas').textContent = cVencidas;
-            document.getElementById('pill-count-hoy').textContent = cHoy;
-            document.getElementById('pill-count-proximas').textContent = cProximas;
-            document.getElementById('pill-count-todas').textContent = cTodas;
-
-            document.querySelectorAll('.window-pill').forEach(btn => {
-                const w = btn.dataset.window;
-                const active = w === appState.activeWindowFilter;
-                btn.classList.toggle('ring-2', active);
-                btn.classList.toggle('ring-roto-navy', active);
-                btn.classList.toggle('scale-[1.02]', active);
-            });
+            projSel.innerHTML = '<option value="Todos">Todos los proyectos</option>';
+            projs.forEach(p => { const o = document.createElement('option'); o.value = p; o.textContent = p; projSel.appendChild(o); });
+            if (projs.includes(cp)) projSel.value = cp;
         }
 
         function renderActivitiesTable() {
-            const enriched = getEnrichedActivities();
-            updateWindowPillsUI(enriched);
+            const enriched = getPendingActivities();
+            document.getElementById('pill-count-ventana').textContent = enriched.filter(a => isInActiveWindow(a.daysDiff)).length;
+            document.getElementById('pill-count-vencidas').textContent = enriched.filter(a => a.daysDiff >= -120 && a.daysDiff <= -1).length;
+            document.getElementById('pill-count-hoy').textContent = enriched.filter(a => a.daysDiff === 0).length;
+            document.getElementById('pill-count-proximas').textContent = enriched.filter(a => a.daysDiff >= 1 && a.daysDiff <= 60).length;
+            document.getElementById('pill-count-todas').textContent = enriched.length;
+
+            document.querySelectorAll('.window-pill').forEach(btn => {
+                const active = btn.dataset.window === appState.activeWindowFilter;
+                btn.classList.toggle('ring-2', active);
+                btn.classList.toggle('ring-roto-navy', active);
+            });
 
             const search = document.getElementById('filter-act-search').value.toLowerCase().trim();
             const resp = document.getElementById('filter-act-resp').value;
@@ -1232,8 +1608,7 @@
                 if (win === 'vencidas' && !(a.daysDiff >= -120 && a.daysDiff <= -1)) return false;
                 if (win === 'hoy' && a.daysDiff !== 0) return false;
                 if (win === 'proximas' && !(a.daysDiff >= 1 && a.daysDiff <= 60)) return false;
-
-                if (search && !a.title.toLowerCase().includes(search) && !a.project.toLowerCase().includes(search)) return false;
+                if (search && !a.title.toLowerCase().includes(search) && !a.project.toLowerCase().includes(search) && !a.id.toLowerCase().includes(search)) return false;
                 if (resp !== 'Todos' && a.responsible !== resp) return false;
                 if (proj !== 'Todos' && a.project !== proj) return false;
                 if (prio !== 'Todos' && a.priority !== prio) return false;
@@ -1245,7 +1620,7 @@
             tbody.innerHTML = '';
 
             if (!filtered.length) {
-                tbody.innerHTML = `<tr><td colspan="9" class="py-10 text-center text-slate-400">No hay actividades pendientes que coincidan con los filtros seleccionados.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="9" class="py-10 text-center text-slate-400">No hay actividades pendientes que coincidan con los filtros.</td></tr>`;
                 return;
             }
 
@@ -1255,27 +1630,23 @@
                 const tr = document.createElement('tr');
                 tr.className = 'hover:bg-slate-50/90 transition-colors';
                 tr.innerHTML = `
-                    <td class="py-3 px-3.5 whitespace-nowrap">
-                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold ${st.cls}">${st.label}</span>
-                    </td>
+                    <td class="py-3 px-3.5 whitespace-nowrap"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold ${st.cls}">${st.label}</span></td>
                     <td class="py-3 px-3.5 whitespace-nowrap">${getPriorityBadge(a.priority)}</td>
                     <td class="py-3 px-3.5 text-xs font-semibold text-roto-navy">${a.project}</td>
                     <td class="py-3 px-3.5">
                         <div class="text-xs sm:text-sm font-semibold text-slate-800">${a.title}</div>
-                        <div class="text-[10px] text-slate-400">${a.id}</div>
+                        <div class="text-[10px] font-mono text-slate-400">${a.id}</div>
                     </td>
                     <td class="py-3 px-3.5 text-xs text-slate-700">${a.responsible}</td>
                     <td class="py-3 px-3.5 text-xs font-medium text-slate-600 whitespace-nowrap">${formatShortDate(a.dueDate)}</td>
                     <td class="py-3 px-3.5 whitespace-nowrap">${getDaysBadge(a.daysDiff)}</td>
-                    <td class="py-3 px-3.5 min-w-[100px]">
+                    <td class="py-3 px-3.5 min-w-[95px]">
                         <div class="text-[11px] font-bold text-slate-700 mb-0.5">${a.progress}%</div>
-                        <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                            <div class="h-full rounded-full ${barColor}" style="width: ${a.progress}%"></div>
-                        </div>
+                        <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full rounded-full ${barColor}" style="width:${a.progress}%"></div></div>
                     </td>
                     <td class="py-3 px-3.5 text-right whitespace-nowrap">
                         <a href="${a.link || MIDP_MAESTRO_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-roto-light hover:bg-roto-blue hover:text-white text-roto-navy transition-colors">
-                            🔗 Abrir
+                            Abrir
                         </a>
                     </td>
                 `;
@@ -1284,13 +1655,12 @@
         }
 
         // =========================================================================
-        // 7. PESTAÑA 4: RECORDATORIOS A EMPLEADOS
+        // 8. PESTAÑA 4: RECORDATORIOS A EMPLEADOS (CERO EMOJIS)
         // =========================================================================
         function renderEmployeesDirectory() {
             const grid = document.getElementById('employees-directory-grid');
             grid.innerHTML = '';
-
-            const windowActs = getEnrichedActivities().filter(a => isInActiveWindow(a.daysDiff));
+            const windowActs = getPendingActivities().filter(a => isInActiveWindow(a.daysDiff));
 
             appState.employees.filter(e => e.status === 'ACTIVO').forEach(emp => {
                 const empTasks = windowActs.filter(a => a.responsible === emp.name);
@@ -1300,20 +1670,17 @@
                 const initials = emp.name.split(' ').slice(0, 2).map(n => n[0]).join('').toUpperCase();
 
                 const card = document.createElement('div');
-                card.className = 'bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 hover:shadow-md transition-shadow flex flex-col justify-between gap-4';
+                card.className = 'bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex flex-col justify-between gap-4';
                 card.innerHTML = `
                     <div class="space-y-3">
                         <div class="flex items-start gap-3">
-                            <div class="w-10 h-10 rounded-full bg-roto-navy text-white flex items-center justify-center text-xs font-extrabold flex-shrink-0">
-                                ${initials}
-                            </div>
+                            <div class="w-10 h-10 rounded-full bg-roto-navy text-white flex items-center justify-center text-xs font-extrabold flex-shrink-0">${initials}</div>
                             <div class="min-w-0">
                                 <h3 class="text-sm font-bold text-slate-800 leading-snug truncate">${emp.name}</h3>
                                 <p class="text-xs text-roto-blue truncate">${emp.email}</p>
                                 <p class="text-[11px] text-slate-500 truncate">${emp.area} &bull; ${emp.role}</p>
                             </div>
                         </div>
-
                         <div class="grid grid-cols-3 gap-2 text-center">
                             <div class="rounded-xl p-2 bg-red-50 border border-red-100">
                                 <span class="block text-[10px] font-bold uppercase text-red-600">Vencidas</span>
@@ -1329,19 +1696,17 @@
                             </div>
                         </div>
                     </div>
-
                     <div class="flex flex-col gap-2 pt-2 border-t border-slate-100">
                         <button type="button" class="btn-send-as w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-roto-navy hover:bg-roto-blue text-white transition-all cursor-pointer">
-                            <span>📧</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
                             <span>Enviar Recordatorio (Apps Script)</span>
                         </button>
                         <button type="button" class="btn-send-mailto w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-white hover:bg-slate-50 text-roto-navy border border-roto-navy/30 transition-all cursor-pointer">
-                            <span>✉️</span>
-                            <span>Abrir en Correo (mailto:)</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            <span>Abrir en Correo</span>
                         </button>
                     </div>
                 `;
-
                 card.querySelector('.btn-send-as').addEventListener('click', () => sendReminderAppsScript(emp, empTasks));
                 card.querySelector('.btn-send-mailto').addEventListener('click', () => openReminderMailto(emp, empTasks));
                 grid.appendChild(card);
@@ -1353,69 +1718,40 @@
                 action: 'enviarRecordatorio',
                 correo: emp.email,
                 nombre: emp.name,
-                tareas: tasks.map(t => ({
-                    proyecto: t.project,
-                    descripcion: t.title,
-                    fechaFin: t.dueDate,
-                    dias: t.daysDiff,
-                    prioridad: t.priority,
-                    avance: t.progress
-                }))
+                tareas: tasks.map(t => ({ codigo: t.id, proyecto: t.project, descripcion: t.title, fechaFin: t.dueDate, dias: t.daysDiff, prioridad: t.priority, avance: t.progress }))
             };
-
             if (appState.appsScriptUrl) {
                 try {
-                    await fetch(appState.appsScriptUrl, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify(payload)
-                    });
+                    await fetch(appState.appsScriptUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
                     showToast(`Recordatorio enviado vía Apps Script a ${emp.name}.`, 'success');
-                } catch (err) {
-                    showToast(`Error al conectar con Apps Script. Usa el botón mailto:.`, 'error');
+                } catch (e) {
+                    showToast('Error al conectar con Apps Script. Utiliza el botón Abrir en Correo.', 'error');
                 }
             } else {
-                showToast(`Modo Local: Recordatorio simulado para ${emp.name} (${tasks.length} tareas).`, 'info');
+                showToast(`Modo Local: Recordatorio registrado para ${emp.name} (${tasks.length} tareas).`, 'info');
             }
-
-            saveReminderHistory({
-                employeeName: emp.name,
-                email: emp.email,
-                count: tasks.length,
-                channel: appState.appsScriptUrl ? 'Apps Script' : 'Modo Local',
-                timestamp: new Date().toLocaleString('es-MX')
-            });
+            saveReminderHistory({ employeeName: emp.name, email: emp.email, count: tasks.length, channel: appState.appsScriptUrl ? 'Apps Script' : 'Modo Local', timestamp: new Date().toLocaleString('es-MX') });
         }
 
         function openReminderMailto(emp, tasks) {
             const subject = encodeURIComponent(`[Rotoplas RSA - MIDP] Recordatorio de Pendientes (-120/+60 d) - ${emp.name}`);
             const lines = [
-                `Hola ${emp.name},`,
+                `Estimado/a ${emp.name},`,
                 ``,
-                `Te compartimos el listado de tus actividades pendientes en la ventana activa (-120 a +60 días) del Control General de Proyectos MIDP de Rotoplas Servicios de Agua (RSA):`,
+                `Compartimos el listado de sus actividades pendientes en la ventana activa (-120 a +60 días) del Control General de Proyectos MIDP de Rotoplas Servicios de Agua (RSA):`,
                 ``
             ];
-
             if (!tasks.length) {
-                lines.push(`- Actualmente no registras tareas pendientes en la ventana de -120 a +60 días.`);
+                lines.push(`- Actualmente no registra tareas pendientes en la ventana de -120 a +60 días.`);
             } else {
-                tasks.forEach((t, idx) => {
-                    const tag = t.daysDiff < 0 ? `VENCIDA ${t.daysDiff}d` : t.daysDiff === 0 ? `VENCE HOY` : `PRÓXIMA +${t.daysDiff}d`;
-                    lines.push(`${idx + 1}. [${tag}] ${t.title} | Proyecto: ${t.project} | Prioridad: ${t.priority} | Fecha Fin: ${formatShortDate(t.dueDate)} | Avance: ${t.progress}%`);
+                tasks.forEach((t, i) => {
+                    const tag = t.daysDiff < 0 ? `VENCIDA ${t.daysDiff}d` : t.daysDiff === 0 ? `VENCE HOY` : `PROXIMA +${t.daysDiff}d`;
+                    lines.push(`${i + 1}. [${tag}] ${t.title} (${t.id}) | Proyecto: ${t.project} | Prioridad: ${t.priority} | Fecha Fin: ${formatShortDate(t.dueDate)} | Avance: ${t.progress}%`);
                 });
             }
-
-            lines.push(``, `Por favor actualiza tus avances en el MIDP correspondiente.`, ``, `Saludos cordiales,`, `Ingeniería — Rotoplas Servicios de Agua (RSA)`);
-
+            lines.push(``, `Favor de actualizar sus avances en el MIDP correspondiente.`, ``, `Saludos cordiales,`, `Ingeniería de Detalle - Rotoplas Servicios de Agua (RSA)`);
             window.location.href = `mailto:${emp.email}?subject=${subject}&body=${encodeURIComponent(lines.join('\n'))}`;
-
-            saveReminderHistory({
-                employeeName: emp.name,
-                email: emp.email,
-                count: tasks.length,
-                channel: 'Correo (mailto:)',
-                timestamp: new Date().toLocaleString('es-MX')
-            });
+            saveReminderHistory({ employeeName: emp.name, email: emp.email, count: tasks.length, channel: 'Correo (mailto)', timestamp: new Date().toLocaleString('es-MX') });
         }
 
         function saveReminderHistory(entry) {
@@ -1425,10 +1761,10 @@
         }
 
         function renderReminderHistory() {
-            const container = document.getElementById('reminder-history-list');
-            container.innerHTML = '';
+            const c = document.getElementById('reminder-history-list');
+            c.innerHTML = '';
             if (!appState.reminderHistory.length) {
-                container.innerHTML = `<p class="text-slate-400 text-center py-6">Aún no se han enviado recordatorios.</p>`;
+                c.innerHTML = `<p class="text-slate-400 text-center py-6">Sin recordatorios registrados.</p>`;
                 return;
             }
             appState.reminderHistory.slice().reverse().forEach(h => {
@@ -1442,46 +1778,44 @@
                     <p class="text-slate-600">${h.count} tarea(s) incluidas</p>
                     <p class="text-[10px] text-slate-400">${h.timestamp}</p>
                 `;
-                container.appendChild(div);
+                c.appendChild(div);
             });
         }
 
         // =========================================================================
-        // 8. CONEXIÓN Y SINCRONIZACIÓN CON GOOGLE APPS SCRIPT
+        // 9. SINCRONIZACIÓN E INICIALIZACIÓN
         // =========================================================================
         function updateConnectionUI() {
             const dot = document.getElementById('connection-dot');
             const text = document.getElementById('connection-text');
             if (appState.appsScriptUrl) {
-                dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
-                text.textContent = 'Conectado a Apps Script';
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+                text.textContent = 'Conectado a Sheets';
             } else {
-                dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse';
+                dot.className = 'w-2 h-2 rounded-full bg-amber-400';
                 text.textContent = 'Modo Local';
             }
         }
 
         async function syncWithAppsScript() {
             if (!appState.appsScriptUrl) {
-                showToast('Configura primero la URL de tu Web App en "Conectar Apps Script".', 'warning');
+                showToast('Configura primero la URL de tu Web App en "Configurar Apps Script".', 'warning');
                 return;
             }
             const icon = document.getElementById('sync-icon');
-            icon.classList.add('animate-spin', 'inline-block');
+            icon.classList.add('animate-spin');
             try {
                 const res = await fetch(appState.appsScriptUrl, { method: 'GET' });
                 if (!res.ok) throw new Error('Respuesta no válida');
                 const data = await res.json();
-                if (Array.isArray(data.projects) && data.projects.length) {
-                    appState.projects = data.projects;
-                    localStorage.setItem('roto_midp_local_projects', JSON.stringify(appState.projects));
-                }
+                if (Array.isArray(data.projects) && data.projects.length) appState.projects = data.projects;
                 if (Array.isArray(data.activities) && data.activities.length) appState.activities = data.activities;
                 if (Array.isArray(data.employees) && data.employees.length) appState.employees = data.employees;
+                persistLocalState();
                 refreshAllViews();
-                showToast('Datos sincronizados correctamente desde Google Apps Script.', 'success');
-            } catch (err) {
-                showToast('No se pudo leer JSON del Web App (verifica publicación y permisos). Se mantienen los datos actuales.', 'warning');
+                showToast('Datos sincronizados correctamente desde Google Sheets.', 'success');
+            } catch (e) {
+                showToast('No se pudo leer JSON del Web App. Se mantienen los datos locales.', 'warning');
             } finally {
                 icon.classList.remove('animate-spin');
             }
@@ -1498,9 +1832,6 @@
             updateConnectionUI();
         }
 
-        // =========================================================================
-        // 9. EVENTOS E INICIALIZACIÓN
-        // =========================================================================
         document.addEventListener('DOMContentLoaded', () => {
             // Navegación por pestañas
             document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -1509,52 +1840,49 @@
                     document.querySelectorAll('.tab-btn').forEach(b => {
                         b.className = 'tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-blue-100 hover:bg-white/10 hover:text-white transition-all duration-150 flex items-center gap-2 cursor-pointer';
                     });
-                    btn.className = 'tab-btn active-tab whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-150 flex items-center gap-2 bg-white text-roto-navy shadow-sm cursor-pointer';
-
+                    btn.className = 'tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-150 flex items-center gap-2 bg-white text-roto-navy shadow-sm cursor-pointer';
                     document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
                     document.getElementById(`tab-${target}`).classList.remove('hidden');
                 });
             });
 
-            // Copiar Resumen Ejecutivo
             document.getElementById('btn-copy-summary').addEventListener('click', () => {
                 copyTextToClipboard(document.getElementById('executive-summary-text').textContent);
             });
 
-            // Filtros Proyectos
             ['filter-proj-search', 'filter-proj-status', 'filter-proj-leader'].forEach(id => {
                 document.getElementById(id).addEventListener('input', renderProjectsTable);
                 document.getElementById(id).addEventListener('change', renderProjectsTable);
             });
 
             // Modal Crear Nuevo Proyecto
-            const modalNewProj = document.getElementById('modal-new-project');
+            const modalNP = document.getElementById('modal-new-project');
             document.getElementById('btn-open-new-project').addEventListener('click', openNewProjectModal);
-            document.getElementById('btn-close-new-project').addEventListener('click', () => {
-                modalNewProj.classList.add('hidden');
-                modalNewProj.classList.remove('flex');
-            });
-            document.getElementById('btn-cancel-new-project').addEventListener('click', () => {
-                modalNewProj.classList.add('hidden');
-                modalNewProj.classList.remove('flex');
+            ['btn-close-new-project', 'btn-cancel-new-project'].forEach(id => {
+                document.getElementById(id).addEventListener('click', () => { modalNP.classList.add('hidden'); modalNP.classList.remove('flex'); });
             });
             document.getElementById('form-new-project').addEventListener('submit', handleCreateNewProject);
 
-            // Píldoras de Ventana de Tiempo (-120 a +60 d)
-            document.querySelectorAll('.window-pill').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    appState.activeWindowFilter = btn.dataset.window;
-                    renderActivitiesTable();
-                });
+            // Modal Registro de Actividades MIDP
+            const modalMidp = document.getElementById('modal-midp-sheet');
+            document.getElementById('btn-close-midp-modal').addEventListener('click', () => { modalMidp.classList.add('hidden'); modalMidp.classList.remove('flex'); });
+            modalMidp.addEventListener('click', (e) => { if (e.target === modalMidp) { modalMidp.classList.add('hidden'); modalMidp.classList.remove('flex'); } });
+            ['ma-entidad', 'ma-codigo', 'ma-revision', 'ma-descripcion'].forEach(id => {
+                document.getElementById(id).addEventListener('input', updateAutoDocCodePreview);
+                document.getElementById(id).addEventListener('change', updateAutoDocCodePreview);
             });
+            document.getElementById('form-midp-activity').addEventListener('submit', handleRegisterMidpActivity);
 
-            // Filtros Actividades
+            // Píldoras y filtros de Actividades Pendientes
+            document.querySelectorAll('.window-pill').forEach(btn => {
+                btn.addEventListener('click', () => { appState.activeWindowFilter = btn.dataset.window; renderActivitiesTable(); });
+            });
             ['filter-act-search', 'filter-act-resp', 'filter-act-proj', 'filter-act-prio'].forEach(id => {
                 document.getElementById(id).addEventListener('input', renderActivitiesTable);
                 document.getElementById(id).addEventListener('change', renderActivitiesTable);
             });
 
-            // Limpiar Historial Recordatorios
+            // Historial Recordatorios
             document.getElementById('btn-clear-history').addEventListener('click', () => {
                 appState.reminderHistory = [];
                 localStorage.removeItem('roto_midp_reminder_history');
@@ -1562,55 +1890,32 @@
                 showToast('Historial de recordatorios limpiado.', 'info');
             });
 
-            // Modal Detalle de Proyecto
-            const modalProj = document.getElementById('modal-project');
-            document.getElementById('btn-close-project-modal').addEventListener('click', () => {
-                modalProj.classList.add('hidden');
-                modalProj.classList.remove('flex');
-            });
-            modalProj.addEventListener('click', (e) => {
-                if (e.target === modalProj) {
-                    modalProj.classList.add('hidden');
-                    modalProj.classList.remove('flex');
-                }
-            });
-
-            // Modal Apps Script y Botón Sincronizar
+            // Modal Apps Script
             const modalAS = document.getElementById('modal-apps-script');
             const inputAS = document.getElementById('input-apps-script-url');
             document.getElementById('btn-open-apps-script').addEventListener('click', () => {
                 inputAS.value = appState.appsScriptUrl;
-                modalAS.classList.remove('hidden');
-                modalAS.classList.add('flex');
+                modalAS.classList.remove('hidden'); modalAS.classList.add('flex');
             });
-            document.getElementById('btn-close-as-modal').addEventListener('click', () => {
-                modalAS.classList.add('hidden');
-                modalAS.classList.remove('flex');
-            });
+            document.getElementById('btn-close-as-modal').addEventListener('click', () => { modalAS.classList.add('hidden'); modalAS.classList.remove('flex'); });
             document.getElementById('btn-save-as').addEventListener('click', () => {
                 const url = inputAS.value.trim();
-                if (!url) {
-                    showToast('Ingresa una URL válida de Google Apps Script.', 'warning');
-                    return;
-                }
+                if (!url) { showToast('Ingresa una URL válida de Google Apps Script.', 'warning'); return; }
                 appState.appsScriptUrl = url;
                 localStorage.setItem('roto_midp_apps_script_url', url);
                 updateConnectionUI();
-                modalAS.classList.add('hidden');
-                modalAS.classList.remove('flex');
+                modalAS.classList.add('hidden'); modalAS.classList.remove('flex');
                 syncWithAppsScript();
             });
             document.getElementById('btn-disconnect-as').addEventListener('click', () => {
                 appState.appsScriptUrl = '';
                 localStorage.removeItem('roto_midp_apps_script_url');
                 updateConnectionUI();
-                modalAS.classList.add('hidden');
-                modalAS.classList.remove('flex');
+                modalAS.classList.add('hidden'); modalAS.classList.remove('flex');
                 showToast('Cambiado a Modo Local.', 'info');
             });
             document.getElementById('btn-sync-now').addEventListener('click', syncWithAppsScript);
 
-            // Render inicial
             refreshAllViews();
         });
     </script>
