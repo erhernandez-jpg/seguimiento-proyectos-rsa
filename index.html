@@ -3,19 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Control General de Proyectos — RSA Ingeniería | Rotoplas</title>
+<title>Control General de Proyectos MIDP — Rotoplas RSA</title>
 <style>
   /* =========================================================================
-     DESIGN TOKENS & RESET — ROTOPLAS SERVICIOS DE AGUA (RSA)
+     DESIGN TOKENS — ROTOPLAS SERVICIOS DE AGUA (RSA)
      100% AUTÓNOMO (SIN DEPENDENCIAS EXTERNAS)
      ========================================================================= */
   :root {
     --navy: #002B7F;
     --navy-dark: #001F5C;
+    --rotoplas: #005596;
     --blue: #0085CA;
     --cyan: #00A3E0;
     --cyan-soft: #E6F4FA;
-    --bg: #F4F7FA;
+    --bg: #F4F7FB;
     --surface: #FFFFFF;
     --border: #E2E8F0;
     --border-strong: #CBD5E1;
@@ -35,8 +36,8 @@
     --radius-md: 12px;
     --radius-lg: 16px;
     --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-    --shadow-md: 0 4px 14px rgba(0, 43, 127, 0.08);
-    --shadow-lg: 0 12px 32px rgba(0, 43, 127, 0.14);
+    --shadow-md: 0 6px 18px rgba(0, 43, 127, 0.09);
+    --shadow-lg: 0 14px 36px rgba(0, 43, 127, 0.16);
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -56,32 +57,50 @@
     color: inherit;
   }
 
-  a { color: var(--blue); text-decoration: none; }
+  a { color: var(--rotoplas); text-decoration: none; }
   a:hover { text-decoration: underline; }
 
   .hidden { display: none !important; }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
 
   /* =========================================================================
-     HEADER CORPORATIVO FIJO
+     ANIMACIONES Y TRANSICIONES SUAVES
+     ========================================================================= */
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .ui-animate {
+    animation: fadeSlideIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes pulseLive {
+    0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.75); }
+    70% { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+  }
+
+  /* =========================================================================
+     ENCABEZADO CORPORATIVO FIJO
      ========================================================================= */
   .topbar {
     position: sticky;
     top: 0;
     z-index: 40;
-    background: linear-gradient(90deg, var(--navy) 0%, #003A9E 60%, var(--blue) 100%);
+    background: linear-gradient(90deg, var(--navy) 0%, var(--rotoplas) 55%, var(--blue) 100%);
     color: #FFFFFF;
-    box-shadow: 0 2px 10px rgba(0, 43, 127, 0.18);
+    box-shadow: 0 2px 12px rgba(0, 43, 127, 0.2);
   }
 
   .topbar-inner {
-    max-width: 1440px;
+    max-width: 1560px;
+    width: 96%;
     margin: 0 auto;
-    padding: 12px 20px;
+    padding: 12px 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 14px;
     flex-wrap: wrap;
   }
 
@@ -96,7 +115,7 @@
     height: 40px;
     border-radius: 10px;
     background: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.26);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -112,7 +131,7 @@
 
   .brand-sub {
     font-size: 11px;
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(255, 255, 255, 0.84);
     font-weight: 500;
   }
 
@@ -123,13 +142,40 @@
     flex-wrap: wrap;
   }
 
+  .live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: #FFFFFF;
+    white-space: nowrap;
+  }
+
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #94A3B8;
+    flex-shrink: 0;
+  }
+
+  .live-dot.online {
+    background: #34D399;
+    animation: pulseLive 1.8s infinite;
+  }
+
   .cutoff-box {
     display: flex;
     align-items: center;
     gap: 6px;
     background: rgba(255, 255, 255, 0.12);
     border: 1px solid rgba(255, 255, 255, 0.22);
-    padding: 5px 10px;
+    padding: 4px 10px;
     border-radius: var(--radius-sm);
     font-size: 12px;
   }
@@ -137,12 +183,12 @@
   .cutoff-box label {
     font-size: 11px;
     font-weight: 600;
-    color: rgba(255, 255, 255, 0.88);
+    color: rgba(255, 255, 255, 0.9);
     white-space: nowrap;
   }
 
   .cutoff-box input[type="date"] {
-    background: rgba(255, 255, 255, 0.95);
+    background: #FFFFFF;
     color: var(--navy);
     border: none;
     border-radius: 6px;
@@ -152,6 +198,9 @@
     cursor: pointer;
   }
 
+  /* =========================================================================
+     BOTONES
+     ========================================================================= */
   .btn {
     display: inline-flex;
     align-items: center;
@@ -170,7 +219,7 @@
   .btn-glass {
     background: rgba(255, 255, 255, 0.14);
     color: #FFFFFF;
-    border-color: rgba(255, 255, 255, 0.26);
+    border-color: rgba(255, 255, 255, 0.28);
   }
   .btn-glass:hover { background: rgba(255, 255, 255, 0.24); }
 
@@ -181,16 +230,10 @@
   }
   .btn-cyan:hover { background: #008EC4; }
 
-  .btn-primary {
-    background: var(--navy);
-    color: #FFFFFF;
-  }
+  .btn-primary { background: var(--navy); color: #FFFFFF; }
   .btn-primary:hover { background: var(--navy-dark); }
 
-  .btn-blue {
-    background: var(--blue);
-    color: #FFFFFF;
-  }
+  .btn-blue { background: var(--rotoplas); color: #FFFFFF; }
   .btn-blue:hover { background: var(--navy); }
 
   .btn-outline {
@@ -200,7 +243,7 @@
   }
   .btn-outline:hover { background: var(--cyan-soft); border-color: var(--blue); }
 
-  .btn-sm { padding: 5px 10px; font-size: 11px; border-radius: 6px; }
+  .btn-sm { padding: 5px 9px; font-size: 11px; border-radius: 6px; }
 
   /* =========================================================================
      NAVEGACIÓN PRINCIPAL (5 PESTAÑAS)
@@ -214,9 +257,9 @@
   }
 
   .nav-inner {
-    max-width: 1440px;
+    max-width: 1560px;
+    width: 96%;
     margin: 0 auto;
-    padding: 0 20px;
     display: flex;
     align-items: center;
     gap: 4px;
@@ -236,7 +279,7 @@
     color: var(--text-muted);
     cursor: pointer;
     white-space: nowrap;
-    transition: all 0.15s ease;
+    transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease;
   }
 
   .nav-tab:hover { color: var(--navy); background: #F8FAFC; }
@@ -259,12 +302,13 @@
   }
 
   /* =========================================================================
-     CONTENEDOR PRINCIPAL Y TARJETAS
+     CONTENEDOR PRINCIPAL AMPLIO (1560px) Y TARJETAS
      ========================================================================= */
   .main-container {
-    max-width: 1440px;
+    max-width: 1560px;
+    width: 96%;
     margin: 0 auto;
-    padding: 20px;
+    padding: 20px 0 32px;
   }
 
   .section-stack { display: flex; flex-direction: column; gap: 20px; }
@@ -288,46 +332,18 @@
     flex-wrap: wrap;
   }
 
-  .section-title {
-    font-size: 15px;
-    font-weight: 800;
-    color: var(--navy);
-  }
-
-  .section-sub {
-    font-size: 12px;
-    color: var(--text-light);
-    margin-top: 2px;
-  }
+  .section-title { font-size: 15px; font-weight: 800; color: var(--navy); }
+  .section-sub { font-size: 12px; color: var(--text-light); margin-top: 2px; }
 
   /* =========================================================================
      GRIDS RESPONSIVOS
      ========================================================================= */
-  .kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 14px;
-  }
+  .kpi-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 
-  .grid-2 {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
-
-  .grid-3 {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-  }
-
-  .grid-5 {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  @media (max-width: 1180px) {
+  @media (max-width: 1200px) {
     .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -336,10 +352,9 @@
   @media (max-width: 760px) {
     .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .grid-2, .grid-3, .grid-5 { grid-template-columns: 1fr; }
-    .nav-bar { top: 0; position: static; }
+    .nav-bar { position: static; }
   }
 
-  /* KPI Card */
   .kpi-card {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -349,7 +364,7 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 8px;
+    gap: 6px;
     border-top: 3px solid var(--blue);
   }
   .kpi-card.navy { border-top-color: var(--navy); }
@@ -357,28 +372,12 @@
   .kpi-card.amber { border-top-color: var(--amber); }
   .kpi-card.cyan { border-top-color: var(--cyan); }
 
-  .kpi-label {
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    color: var(--text-light);
-  }
-
-  .kpi-value {
-    font-size: 26px;
-    font-weight: 800;
-    color: var(--navy);
-    line-height: 1.1;
-  }
-
-  .kpi-foot {
-    font-size: 11px;
-    color: var(--text-muted);
-  }
+  .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-light); }
+  .kpi-value { font-size: 26px; font-weight: 800; color: var(--navy); line-height: 1.1; }
+  .kpi-foot { font-size: 11px; color: var(--text-muted); }
 
   /* =========================================================================
-     TARJETAS DE ÁREAS CONSOLIDADAS E INTERACTIVAS
+     TARJETAS DE ÁREAS INTERACTIVAS
      ========================================================================= */
   .area-card {
     text-align: left;
@@ -389,29 +388,15 @@
     padding: 18px 20px;
     box-shadow: var(--shadow-sm);
     cursor: pointer;
-    transition: all 0.16s ease;
+    transition: all 0.18s ease;
     display: flex;
     flex-direction: column;
     gap: 12px;
   }
-  .area-card:hover {
-    border-color: var(--blue);
-    box-shadow: var(--shadow-md);
-    transform: translateY(-1px);
-  }
-  .area-card.active {
-    border: 2px solid var(--navy);
-    background: #F8FBFF;
-    box-shadow: var(--shadow-md);
-  }
+  .area-card:hover { border-color: var(--blue); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .area-card.active { border: 2px solid var(--navy); background: #F8FBFF; box-shadow: var(--shadow-md); }
 
-  .area-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-
+  .area-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .area-tag {
     display: inline-flex;
     align-items: center;
@@ -424,63 +409,23 @@
   }
   .area-tag.blue { background: var(--blue); }
   .area-tag.cyan { background: var(--cyan); }
-
-  .area-pct {
-    font-size: 24px;
-    font-weight: 800;
-    color: var(--navy);
-  }
-
-  .area-meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    font-size: 12px;
-    color: var(--text-muted);
-    flex-wrap: wrap;
-  }
+  .area-pct { font-size: 24px; font-weight: 800; color: var(--navy); }
+  .area-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--text-muted); flex-wrap: wrap; }
 
   /* =========================================================================
-     BARRAS DE PROGRESO Y BADGES
+     BARRAS DE PROGRESO, BADGES Y ENLACES
      ========================================================================= */
-  .progress-wrap {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 105px;
-  }
-
-  .progress-track {
-    flex: 1;
-    height: 8px;
-    background: #E2E8F0;
-    border-radius: 999px;
-    overflow: hidden;
-  }
-
-  .progress-fill {
-    height: 100%;
-    border-radius: 999px;
-    background: var(--blue);
-    transition: width 0.25s ease;
-  }
+  .progress-wrap { display: flex; align-items: center; gap: 6px; min-width: 86px; }
+  .progress-track { flex: 1; height: 7px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 999px; background: var(--blue); transition: width 0.35s ease; }
   .progress-fill.done { background: var(--green); }
   .progress-fill.warn { background: var(--amber); }
-  .progress-fill.navy { background: var(--navy); }
-
-  .progress-num {
-    font-size: 11px;
-    font-weight: 800;
-    color: var(--navy);
-    min-width: 34px;
-    text-align: right;
-  }
+  .progress-num { font-size: 11px; font-weight: 800; color: var(--navy); min-width: 30px; text-align: right; }
 
   .badge {
     display: inline-flex;
     align-items: center;
-    padding: 3px 9px;
+    padding: 2px 8px;
     border-radius: 999px;
     font-size: 11px;
     font-weight: 700;
@@ -496,8 +441,8 @@
   .link-btn {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    padding: 4px 9px;
+    gap: 4px;
+    padding: 4px 8px;
     border-radius: 6px;
     font-size: 11px;
     font-weight: 700;
@@ -507,94 +452,63 @@
     white-space: nowrap;
     transition: all 0.15s ease;
   }
-  .link-btn:hover {
-    background: var(--blue);
-    color: #FFFFFF;
-    text-decoration: none;
-  }
+  .link-btn:hover { background: var(--blue); color: #FFFFFF; text-decoration: none; }
+  .empty-link { font-size: 11px; font-style: italic; color: #94A3B8; }
 
-  .empty-link {
-    font-size: 11px;
-    font-style: italic;
-    color: #94A3B8;
+  /* Botón interactivo de Proyecto dentro de Áreas de Ingeniería */
+  .proj-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: transparent;
+    border: none;
+    padding: 3px 5px;
+    margin: -3px -5px;
+    border-radius: 6px;
+    color: var(--rotoplas);
+    font-weight: 700;
+    font-size: 11.5px;
+    cursor: pointer;
+    text-align: left;
+    max-width: 175px;
+    transition: background-color 0.16s ease, color 0.16s ease;
   }
+  .proj-link-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .proj-link-btn svg { flex-shrink: 0; opacity: 0.45; transform: translateX(-2px); transition: opacity 0.16s ease, transform 0.16s ease; }
+  .proj-link-btn:hover { background: var(--cyan-soft); color: var(--navy); }
+  .proj-link-btn:hover svg { opacity: 1; transform: translateX(2px); }
 
   /* =========================================================================
-     GRÁFICAS NATIVAS SVG / CSS
+     GRÁFICAS NATIVAS SVG / CSS CON RE-ANIMACIÓN
      ========================================================================= */
   .donut-wrap {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 24px;
-    padding: 12px 0;
+    padding: 14px 0;
     flex-wrap: wrap;
   }
 
-  .donut-legend {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    min-width: 130px;
+  .donut-seg {
+    transition: stroke-dasharray 0.85s cubic-bezier(0.16, 1, 0.3, 1), stroke-dashoffset 0.85s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .legend-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    font-size: 12px;
-  }
+  .donut-legend { display: flex; flex-direction: column; gap: 10px; min-width: 130px; }
+  .legend-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; }
+  .legend-left { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--text-muted); }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
 
-  .legend-left {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-weight: 600;
-    color: var(--text-muted);
-  }
-
-  .legend-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-
-  .bar-chart-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 8px 0;
-  }
-
-  .bar-row {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .bar-row-head {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--text);
-  }
-
-  .bar-row-track {
-    width: 100%;
-    height: 12px;
-    background: #F1F5F9;
-    border-radius: 6px;
-    overflow: hidden;
-  }
-
+  .bar-chart-list { display: flex; flex-direction: column; gap: 12px; padding: 8px 0; }
+  .bar-row { display: flex; flex-direction: column; gap: 4px; }
+  .bar-row-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--text); }
+  .bar-row-track { width: 100%; height: 12px; background: #F1F5F9; border-radius: 6px; overflow: hidden; }
   .bar-row-fill {
     height: 100%;
     border-radius: 6px;
     background: var(--blue);
-    transition: width 0.3s ease;
+    width: 0%;
+    transition: width 0.78s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   /* =========================================================================
@@ -625,13 +539,7 @@
     box-shadow: 0 0 0 3px rgba(0, 133, 202, 0.12);
   }
 
-  .pill-group {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
+  .pill-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .pill-btn {
     display: inline-flex;
     align-items: center;
@@ -647,23 +555,10 @@
     transition: all 0.15s ease;
   }
   .pill-btn:hover { border-color: var(--blue); color: var(--navy); }
-  .pill-btn.active {
-    background: var(--navy);
-    color: #FFFFFF;
-    border-color: var(--navy);
-  }
-  .pill-count {
-    padding: 1px 6px;
-    border-radius: 999px;
-    font-size: 10px;
-    background: rgba(15, 23, 42, 0.08);
-  }
-  .pill-btn.active .pill-count {
-    background: rgba(255, 255, 255, 0.22);
-    color: #FFFFFF;
-  }
+  .pill-btn.active { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+  .pill-count { padding: 1px 6px; border-radius: 999px; font-size: 10px; background: rgba(15, 23, 42, 0.08); }
+  .pill-btn.active .pill-count { background: rgba(255, 255, 255, 0.22); color: #FFFFFF; }
 
-  /* Switch Lista / Cuadros */
   .view-switch {
     display: inline-flex;
     align-items: center;
@@ -673,7 +568,6 @@
     border-radius: 10px;
     gap: 2px;
   }
-
   .view-switch-btn {
     display: inline-flex;
     align-items: center;
@@ -688,47 +582,40 @@
     cursor: pointer;
     transition: all 0.15s ease;
   }
-  .view-switch-btn.active {
-    background: #FFFFFF;
-    color: var(--navy);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-  }
+  .view-switch-btn.active { background: #FFFFFF; color: var(--navy); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
 
   /* =========================================================================
-     TABLAS CORPORATIVAS
+     TABLAS CORPORATIVAS Y COMPACTAS (SIN SCROLL HORIZONTAL EN DESKTOP)
      ========================================================================= */
-  .table-wrap {
-    width: 100%;
-    overflow-x: auto;
-  }
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: left;
-    font-size: 12px;
-  }
+  .table-wrap { width: 100%; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; text-align: left; font-size: 12px; }
 
   thead th {
     background: #F8FAFC;
     color: var(--text-light);
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.03em;
-    padding: 11px 12px;
+    padding: 10px 10px;
     border-bottom: 1px solid var(--border);
     white-space: nowrap;
   }
 
   tbody td {
-    padding: 11px 12px;
+    padding: 9px 10px;
     border-bottom: 1px solid #F1F5F9;
     vertical-align: middle;
   }
 
   tbody tr:hover { background: #F8FBFF; }
   tbody tr.clickable { cursor: pointer; }
+
+  .table-compact th, .table-compact td { padding: 8px 8px; font-size: 11.5px; }
+  .col-code { max-width: 138px; }
+  .col-desc { max-width: 205px; }
+  .col-resp { max-width: 132px; }
+  .col-notes { max-width: 130px; }
 
   .mono {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -738,14 +625,13 @@
   }
 
   .truncate {
-    max-width: 190px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
   /* =========================================================================
-     TARJETAS DE PROYECTOS (VISTA EN CUADROS)
+     TARJETAS DE PROYECTOS (VISTA CUADROS)
      ========================================================================= */
   .projects-grid {
     display: grid;
@@ -770,14 +656,10 @@
     transition: all 0.16s ease;
     box-shadow: var(--shadow-sm);
   }
-  .proj-card:hover {
-    border-color: var(--blue);
-    box-shadow: var(--shadow-md);
-    transform: translateY(-2px);
-  }
+  .proj-card:hover { border-color: var(--blue); box-shadow: var(--shadow-md); transform: translateY(-2px); }
 
   /* =========================================================================
-     VISTA PREVIA FLOTANTE (HOVER POPOVER)
+     VISTA PREVIA FLOTANTE (HOVER PREVIEW)
      ========================================================================= */
   #hover-popover {
     position: fixed;
@@ -795,65 +677,28 @@
   #hover-popover.visible { opacity: 1; }
 
   /* =========================================================================
-     VISTA DEDICADA DE PROYECTO (CON TRANSICIÓN SUAVE)
+     VISTA DEDICADA DE PROYECTO
      ========================================================================= */
-  @keyframes fadeSlideIn {
-    from { opacity: 0; transform: translateY(14px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .project-view-animate {
-    animation: fadeSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-
   .pv-hero {
-    background: linear-gradient(120deg, var(--navy) 0%, #0043A8 65%, var(--blue) 100%);
+    background: linear-gradient(120deg, var(--navy) 0%, var(--rotoplas) 60%, var(--blue) 100%);
     color: #FFFFFF;
     border-radius: var(--radius-lg);
     padding: 24px 26px;
     box-shadow: var(--shadow-md);
     display: flex;
     flex-direction: column;
-    gap: 16px;
-  }
-
-  .pv-title {
-    font-size: 26px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.18;
-  }
-
-  .pv-meta-row {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    flex-wrap: wrap;
-    font-size: 12px;
-    color: rgba(255, 255, 255, 0.88);
-  }
-
-  .macro-flow {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
     gap: 14px;
-    align-items: center;
   }
+  .pv-title { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.18; }
+  .pv-meta-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 12px; color: rgba(255, 255, 255, 0.9); }
+
+  .macro-flow { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: center; }
   @media (max-width: 760px) {
     .macro-flow { grid-template-columns: 1fr; }
     .macro-arrow { transform: rotate(90deg); justify-self: center; }
   }
-
-  .macro-box {
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: 14px 16px;
-    background: #F8FAFC;
-  }
-  .macro-box.current {
-    border: 2px solid var(--blue);
-    background: #F0F9FF;
-  }
+  .macro-box { border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px 16px; background: #F8FAFC; }
+  .macro-box.current { border: 2px solid var(--blue); background: #F0F9FF; }
 
   .stage-card {
     text-align: left;
@@ -868,13 +713,10 @@
     gap: 8px;
   }
   .stage-card:hover { border-color: var(--blue); }
-  .stage-card.active {
-    border: 2px solid var(--navy);
-    background: #F0F9FF;
-  }
+  .stage-card.active { border: 2px solid var(--navy); background: #F0F9FF; }
 
   /* =========================================================================
-     MODAL Y TOAST CORPORATIVOS
+     MODAL Y TOAST
      ========================================================================= */
   .modal-backdrop {
     position: fixed;
@@ -886,7 +728,6 @@
     justify-content: center;
     padding: 16px;
   }
-
   .modal-box {
     background: #FFFFFF;
     border-radius: var(--radius-lg);
@@ -895,7 +736,6 @@
     box-shadow: var(--shadow-lg);
     overflow: hidden;
   }
-
   .toast {
     position: fixed;
     bottom: 20px;
@@ -908,10 +748,7 @@
     font-size: 12px;
     font-weight: 700;
     box-shadow: var(--shadow-lg);
-    max-width: 380px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    max-width: 390px;
   }
   .toast.error { background: var(--red); }
   .toast.success { background: var(--green); }
@@ -932,12 +769,16 @@
         </svg>
       </div>
       <div>
-        <div class="brand-title">Control General de Proyectos — RSA Ingeniería</div>
-        <div class="brand-sub">Rotoplas Servicios de Agua &middot; Seguimiento MIDP y Áreas de Ingeniería</div>
+        <div class="brand-title">Control General de Proyectos MIDP</div>
+        <div class="brand-sub">Rotoplas Servicios de Agua (RSA) &middot; Ingeniería y Control Documental</div>
       </div>
     </div>
 
     <div class="topbar-controls">
+      <div class="live-pill" title="Sincronización automática cada 15 segundos cuando Apps Script está conectado">
+        <span id="live-status-dot" class="live-dot"></span>
+        <span id="live-status-text">Modo local</span>
+      </div>
       <div class="cutoff-box">
         <label for="cutoff-date">Fecha de corte:</label>
         <input type="date" id="cutoff-date" value="2026-12-15">
@@ -948,7 +789,7 @@
       </button>
       <button type="button" id="btn-sync-now" class="btn btn-cyan">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-        <span>Sincronizar Ahora</span>
+        <span>Sincronizar ahora</span>
       </button>
     </div>
   </div>
@@ -989,22 +830,17 @@
   <!-- =======================================================================
        PESTAÑA 1: RESUMEN GENERAL
        ======================================================================= -->
-  <section id="tab-resumen" class="section-stack">
-    <!-- 6 KPIs -->
+  <section id="tab-resumen" class="section-stack ui-animate">
     <div class="kpi-grid" id="resumen-kpis"></div>
 
-    <!-- Áreas de Ingeniería (SOLO 2 TARJETAS CONSOLIDADAS: Procesos e Ingeniería de Detalle) -->
     <div>
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
-        <div>
-          <h2 class="section-title">Áreas de Ingeniería</h2>
-          <p class="section-sub">Consolidado de Procesos (IL + IP) e Ingeniería de Detalle (ID). Haz clic para explorar sus actividades por etapa.</p>
-        </div>
+      <div style="margin-bottom:10px;">
+        <h2 class="section-title">Áreas de Ingeniería</h2>
+        <p class="section-sub">Consolidado de Procesos (Industria Ligera IL + Industria Pesada IP) e Ingeniería de Detalle (ID). Haz clic para explorar sus actividades.</p>
       </div>
       <div class="grid-2" id="resumen-areas-grid"></div>
     </div>
 
-    <!-- 3 Gráficas 100% SVG/CSS Nativas -->
     <div class="grid-3">
       <div class="card card-pad">
         <h3 class="section-title">Estado de Proyectos</h3>
@@ -1013,7 +849,7 @@
       </div>
       <div class="card card-pad">
         <h3 class="section-title">Procesos vs. Ingeniería de Detalle</h3>
-        <p class="section-sub">Documentos totales y avance promedio por bloque</p>
+        <p class="section-sub">Documentos y avance promedio por bloque</p>
         <div id="chart-eng-compare" class="bar-chart-list"></div>
       </div>
       <div class="card card-pad">
@@ -1031,20 +867,18 @@
     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
       <div>
         <h2 class="section-title">Selección de Área de Ingeniería</h2>
-        <p class="section-sub">Consulta las actividades cargadas desde Google Sheets agrupadas por área y etapa principal.</p>
+        <p class="section-sub">Consulta las actividades agrupadas por área y etapa principal. Haz clic en cualquier proyecto para abrir su vista detallada.</p>
       </div>
       <button type="button" id="btn-area-all" class="btn btn-outline">Ver todas las áreas</button>
     </div>
 
-    <!-- 3 Recuadros Superiores Interactivos -->
     <div class="grid-3" id="areas-top-cards"></div>
 
-    <!-- Recuadro Inferior con 5 Etapas + Tabla -->
-    <div class="card">
+    <div id="areas-detail-card" class="card">
       <div class="card-header">
         <div>
           <h3 id="areas-detail-title" class="section-title">Áreas de Ingeniería</h3>
-          <p id="areas-detail-sub" class="section-sub">Desglose por las 5 etapas principales de proyecto</p>
+          <p class="section-sub">Desglose por las 5 etapas principales de proyecto</p>
         </div>
         <span id="areas-detail-count" class="badge badge-blue">0 actividades</span>
       </div>
@@ -1054,18 +888,18 @@
       </div>
 
       <div class="table-wrap">
-        <table>
+        <table class="table-compact">
           <thead>
             <tr>
-              <th>Código Documento</th>
+              <th>Código Doc.</th>
               <th>Proyecto</th>
               <th>Descripción</th>
               <th>Área</th>
               <th>Responsable</th>
-              <th>Disciplina</th>
-              <th>Fecha Estimada</th>
+              <th>Disc.</th>
+              <th>Fecha Est.</th>
               <th>Estado</th>
-              <th>Avance %</th>
+              <th>Avance</th>
               <th>Notas</th>
               <th>Hipervínculo</th>
             </tr>
@@ -1077,10 +911,9 @@
   </section>
 
   <!-- =======================================================================
-       PESTAÑA 3: PROYECTOS (CATÁLOGO + VISTA DEDICADA CON TRANSICIÓN)
+       PESTAÑA 3: PROYECTOS (CATÁLOGO + VISTA DEDICADA)
        ======================================================================= -->
   <section id="tab-proyectos" class="section-stack hidden">
-    <!-- Vista Catálogo -->
     <div id="projects-catalog-view" class="section-stack">
       <div class="filter-bar">
         <input type="text" id="filter-proj-search" class="input-ctrl" placeholder="Buscar por proyecto, cliente o ID..." style="flex:1;min-width:210px;">
@@ -1102,7 +935,6 @@
               <h2 class="section-title">Catálogo Proyectos</h2>
               <span id="proj-count-pill" class="badge badge-blue">20</span>
             </div>
-            <!-- Switch elegante Lista / Cuadros -->
             <div class="view-switch" role="group" aria-label="Tipo de vista">
               <button type="button" id="btn-view-list" class="view-switch-btn active">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
@@ -1117,7 +949,6 @@
           <span class="section-sub">Pasa el cursor para vista previa &middot; Haz clic en un proyecto para abrir su detalle</span>
         </div>
 
-        <!-- Vista Lista -->
         <div id="projects-list-wrapper" class="table-wrap">
           <table>
             <thead>
@@ -1136,32 +967,30 @@
           </table>
         </div>
 
-        <!-- Vista Cuadros -->
         <div id="projects-grid-wrapper" class="projects-grid hidden"></div>
       </div>
     </div>
 
-    <!-- Vista Dedicada de Proyecto (con transición suave) -->
+    <!-- Vista Dedicada de Proyecto -->
     <div id="project-dedicated-view" class="section-stack hidden">
       <div>
         <button type="button" id="btn-back-catalog" class="btn btn-outline">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-          <span>Volver a Catálogo Proyectos</span>
+          <span id="btn-back-label">Volver a Catálogo Proyectos</span>
         </button>
       </div>
 
-      <!-- Encabezado Grande del Proyecto -->
       <div class="pv-hero">
         <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;">
           <div>
-            <div id="pv-id-label" style="font-size:12px;font-weight:700;opacity:0.85;margin-bottom:4px;">PRJ0000</div>
+            <div id="pv-id-label" style="font-size:12px;font-weight:700;opacity:0.86;margin-bottom:4px;">PRJ0000</div>
             <h1 id="pv-title" class="pv-title">Nombre del Proyecto</h1>
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <span id="pv-status-badge" class="badge badge-blue" style="background:rgba(255,255,255,0.18);color:#fff;border-color:rgba(255,255,255,0.3);">WIP</span>
             <a id="pv-midp-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-glass hidden">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              <span>Abrir MIDP en Sheets</span>
+              <span>Abrir MIDP en Drive</span>
             </a>
             <button type="button" id="btn-toggle-obs" class="btn btn-cyan">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
@@ -1177,7 +1006,7 @@
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
           <div>
             <h3 class="section-title">Registrar Observación en Google Sheets</h3>
-            <p class="section-sub">La nota se guardará en la columna Notas del Sheet maestro (1TOWN8VdOJJs6VKly4s3gmyIFyUCSU6IvNwxz86my89o).</p>
+            <p class="section-sub">La nota se enviará a la columna de notas del Sheet maestro (1TOWN8VdOJJs6VKly4s3gmyIFyUCSU6IvNwxz86my89o).</p>
           </div>
           <button type="button" id="btn-close-obs" class="btn btn-outline btn-sm">Cerrar</button>
         </div>
@@ -1196,12 +1025,12 @@
         </form>
       </div>
 
-      <!-- Panel Estatus de Ingeniería del Proyecto (Macro + 5 Pasos de Detalle) -->
+      <!-- Panel Estatus de Ingeniería -->
       <div class="card card-pad">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
           <div>
             <h3 class="section-title">Estatus de Ingeniería del Proyecto</h3>
-            <p class="section-sub">Seguimiento del flujo macro (Procesos IL/IP hacia Ingeniería de Detalle ID) y los 5 pasos específicos de Ingeniería de Detalle.</p>
+            <p class="section-sub">Flujo Macro (Ingeniería de Procesos IL/IP hacia Ingeniería de Detalle ID) y desglose de los 5 pasos de Ingeniería de Detalle.</p>
           </div>
           <span id="pv-macro-status-badge" class="badge badge-blue">En curso</span>
         </div>
@@ -1209,12 +1038,12 @@
         <div class="macro-flow" id="pv-macro-flow"></div>
 
         <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border);">
-          <div style="font-size:12px;font-weight:800;color:var(--navy);margin-bottom:10px;">Desglose Específico — 5 Pasos de Ingeniería de Detalle (ID)</div>
+          <div style="font-size:12px;font-weight:800;color:var(--navy);margin-bottom:10px;">5 Pasos de Ingeniería de Detalle (ID)</div>
           <div class="grid-5" id="pv-detail-steps"></div>
         </div>
       </div>
 
-      <!-- 5 Tarjetas Interactivas de Etapas Principales del Proyecto -->
+      <!-- 5 Tarjetas de Etapas Principales -->
       <div>
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
           <h3 class="section-title">Avance por Etapa Principal</h3>
@@ -1223,27 +1052,27 @@
         <div class="grid-5" id="pv-stage-cards"></div>
       </div>
 
-      <!-- Tabla Completa de Actividades del Proyecto -->
+      <!-- Tabla de Actividades del Proyecto -->
       <div class="card">
         <div class="card-header">
           <div>
             <h3 class="section-title">Actividades y Documentos del Proyecto</h3>
-            <p id="pv-table-sub" class="section-sub">Listado completo sincronizado desde Google Sheets</p>
+            <p class="section-sub">Listado completo sincronizado desde Google Sheets</p>
           </div>
           <span id="pv-table-count" class="badge badge-blue">0 documentos</span>
         </div>
         <div class="table-wrap">
-          <table>
+          <table class="table-compact">
             <thead>
               <tr>
-                <th>Código Documento</th>
+                <th>Código Doc.</th>
                 <th>Descripción</th>
                 <th>Ingeniería / Fase Actual</th>
                 <th>Etapa</th>
                 <th>Responsable</th>
-                <th>Disciplina</th>
-                <th>Fecha Estimada</th>
-                <th>Avance %</th>
+                <th>Disc.</th>
+                <th>Fecha Est.</th>
+                <th>Avance</th>
                 <th>Notas</th>
                 <th>Hipervínculo</th>
               </tr>
@@ -1282,10 +1111,7 @@
           <option value="Media">Media</option>
           <option value="Baja">Baja</option>
         </select>
-        <select id="filter-pend-project" class="select-ctrl" style="max-width:240px;">
-          <option value="Todos">Proyecto: Todos</option>
-        </select>
-        <select id="filter-pend-resp" class="select-ctrl" style="max-width:220px;">
+        <select id="filter-pend-resp" class="select-ctrl" style="max-width:240px;">
           <option value="Todos">Responsable: Todos</option>
         </select>
       </div>
@@ -1297,19 +1123,18 @@
         <span id="pend-table-count" class="badge badge-blue">0 registros</span>
       </div>
       <div class="table-wrap">
-        <table>
+        <table class="table-compact">
           <thead>
             <tr>
               <th>Días</th>
-              <th>Código Documento</th>
+              <th>Estado</th>
+              <th>Prioridad</th>
               <th>Proyecto</th>
-              <th>Descripción</th>
+              <th>Actividad / Código</th>
               <th>Área / Etapa</th>
               <th>Responsable</th>
-              <th>Fecha Estimada</th>
-              <th>Prioridad</th>
-              <th>Avance %</th>
-              <th>Hipervínculo</th>
+              <th>Fecha Est.</th>
+              <th>Avance</th>
             </tr>
           </thead>
           <tbody id="pend-table-body"></tbody>
@@ -1333,7 +1158,7 @@
       <div class="card-header">
         <div>
           <h3 class="section-title">Historial de Recordatorios Enviados</h3>
-          <p class="section-sub">Registro local de notificaciones enviadas por correo o Apps Script</p>
+          <p class="section-sub">Registro guardado en el navegador de notificaciones enviadas por correo o Apps Script</p>
         </div>
         <button type="button" id="btn-clear-history" class="btn btn-outline btn-sm">Limpiar historial</button>
       </div>
@@ -1356,14 +1181,10 @@
 
 </main>
 
-<!-- =========================================================================
-     VISTA PREVIA FLOTANTE (HOVER PREVIEW)
-     ========================================================================= -->
+<!-- VISTA PREVIA FLOTANTE (HOVER PREVIEW) -->
 <div id="hover-popover" role="tooltip"></div>
 
-<!-- =========================================================================
-     MODAL CONFIGURAR GOOGLE APPS SCRIPT
-     ========================================================================= -->
+<!-- MODAL CONFIGURAR GOOGLE APPS SCRIPT -->
 <div id="modal-config" class="modal-backdrop hidden">
   <div class="modal-box">
     <div class="card-header">
@@ -1375,7 +1196,7 @@
     </div>
     <div class="card-pad" style="display:flex;flex-direction:column;gap:12px;">
       <p style="font-size:12px;color:var(--text-muted);">
-        Pega la URL de tu Web App publicada en Google Apps Script para sincronizar en vivo los proyectos, actividades, hipervínculos, observaciones y envío automático de recordatorios.
+        Pega la URL de tu Web App publicada en Google Apps Script para activar la actualización en vivo cada 15 segundos, cargar el 100% de tus filas de Sheets y habilitar el guardado directo de observaciones y recordatorios.
       </p>
       <div>
         <label for="input-script-url" style="display:block;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:4px;">URL de la Web App (exec)</label>
@@ -1401,15 +1222,15 @@
   const MASTER_SHEET_ID = '1TOWN8VdOJJs6VKly4s3gmyIFyUCSU6IvNwxz86my89o';
   const STAGES = ['Inicio', 'Planificación', 'Ejecución', 'Seguimiento y Control', 'Cierre'];
   const DETAIL_STEPS = [
-    { key: 'BIM', label: '1. Modelado 3D / BIM', discs: ['BIM', 'ARQ'] },
-    { key: 'CIV', label: '2. Civil / Estructural', discs: ['CIV', 'EST'] },
-    { key: 'MEC', label: '3. Mecánica / Tuberías', discs: ['MEC', 'MLM', 'PRO'] },
-    { key: 'ELE', label: '4. Eléctrica / Control', discs: ['ELE', 'ELM'] },
-    { key: 'CDE', label: '5. Emisión y Validación CDE', discs: [] }
+    { key: 'BIM', label: '1. Modelado 3D / BIM', short: 'Modelado 3D/BIM', discs: ['BIM', 'ARQ'] },
+    { key: 'CIV', label: '2. Civil / Estructural', short: 'Civil/Estructural', discs: ['CIV', 'EST'] },
+    { key: 'MEC', label: '3. Mecánica / Tuberías', short: 'Mecánica/Tuberías', discs: ['MEC', 'MLM', 'PRO'] },
+    { key: 'ELE', label: '4. Eléctrica / Control', short: 'Eléctrica/Control', discs: ['ELE', 'ELM'] },
+    { key: 'CDE', label: '5. Emisión CDE', short: 'Emisión CDE', discs: [] }
   ];
 
   // ===========================================================================
-  // 2. DATOS REALES PRECARGADOS (20 PROYECTOS, RESPONSABLES Y ACTIVIDADES)
+  // 2. DATOS REALES PRECARGADOS (20 PROYECTOS, RESPONSABLES Y 46 ACTIVIDADES)
   // ===========================================================================
   const DEFAULT_PROJECTS = [
     { idProyecto: 'PRJ0001', numero: '1', name: 'PTAP Mesa de Gallos', client: 'Jerónimo Gerard', leader: 'Andrea Santos Gomez', status: 'Cerrado', start: '2026-01-30', end: '2026-03-05', baseProgress: 100, midpUrl: '', refDisciplines: { PRO: 100, MEC: 100, CIV: 100 } },
@@ -1425,7 +1246,7 @@
     { idProyecto: 'PRJ0011', numero: '11', name: 'PTAP Trapichito', client: 'IDAAN', leader: 'Juan Alberto Rivas Argueta', status: 'WIP', start: '2026-07-10', end: '2026-12-30', baseProgress: 28, midpUrl: 'https://docs.google.com/spreadsheets/d/1uRFO6EQrHo1AYNPLUfB5yvS3URR7Yq1EUKjpg2pL9W0/edit?usp=drivesdk', refDisciplines: { CIV: 88, MEC: 13, ARQ: 33 } },
     { idProyecto: 'PRJ0012', numero: '12', name: 'Sistemas Walmart CEDIS Bajío', client: 'Walmart', leader: 'Andrea Santos Gomez', status: 'WIP', start: '2026-07-21', end: '2026-10-16', baseProgress: 84, midpUrl: 'https://docs.google.com/spreadsheets/d/1UhoNTrL0zTG4ub3QnhSVjz0srLT-7k9Z2Ujs76fVv_s/edit?usp=sharing', refDisciplines: { BIM: 85, PRO: 90, MEC: 92, ELE: 90, MLM: 90 } },
     { idProyecto: 'PRJ0013', numero: '13', name: 'Filtro Tornillo CEDIS Chalco', client: 'Walmart', leader: 'Roberto Marquez Martinez', status: 'Cerrado', start: '2026-07-06', end: '2026-08-18', baseProgress: 89, midpUrl: 'https://docs.google.com/spreadsheets/d/1u3pr73XIrx9xXuTGnw1iKt1rCJAH_EwWLJbdHglFZuA/edit?usp=drivesdk', refDisciplines: { PRO: 100, MEC: 84, CIV: 100 } },
-    { idProyecto: 'PRJ0014', numero: '14', name: 'Desaladoras de Emergencia', client: 'RSA Rotoplas', leader: 'Andrea Santos Gomez', status: 'Cerrado', start: '2026-09-25', end: '2026-10-02', baseProgress: 91, midpUrl: 'https://docs.google.com/spreadsheets/d/12s3IhkctFj8UI4yItt96_8hYo2Xcqn2pZTZjJpcPNtQ/edit?usp=drivesdk', refDisciplines: { MEC: 100, MLM: 100, CIV: 80, ELE: 63 } },
+    { idProyecto: 'PRJ0014', numero: '14', name: 'Desaladoras Emergencias', client: 'RSA Rotoplas', leader: 'Andrea Santos Gomez', status: 'Cerrado', start: '2026-09-25', end: '2026-10-02', baseProgress: 91, midpUrl: 'https://docs.google.com/spreadsheets/d/12s3IhkctFj8UI4yItt96_8hYo2Xcqn2pZTZjJpcPNtQ/edit?usp=drivesdk', refDisciplines: { MEC: 100, MLM: 100, CIV: 80, ELE: 63 } },
     { idProyecto: 'PRJ0015', numero: '15', name: 'Skids Pluviales', client: 'RSA', leader: 'Andrea Santos Gomez', status: 'Cerrado', start: '2026-07-01', end: '2026-08-30', baseProgress: 100, midpUrl: 'https://docs.google.com/spreadsheets/d/183F8NmFM2llcWFu-Xosa99NQtL1LJ7ctemKtrP6aW1I/edit?usp=drivesdk', refDisciplines: { PRO: 100, MEC: 100, CIV: 100 } },
     { idProyecto: 'PRJ0016', numero: '-', name: 'PTAP Toza Villarreal', client: 'IDAAN', leader: 'Roberto Marquez Martinez', status: 'Cerrado', start: '2026-09-08', end: '2026-09-30', baseProgress: 90, midpUrl: 'https://docs.google.com/spreadsheets/d/1AL_J5KhWcuOLRo-8gTnJNPzTmdViZrfUVQUIbwgtx3M/edit?usp=drivesdk', refDisciplines: { BIM: 100, MEC: 100, EST: 100 } },
     { idProyecto: 'PRJ0017', numero: '16', name: 'Fundación Coca Cola', client: 'Coca cola', leader: 'Andrea Santos Gomez', status: 'Cerrado', start: '2026-09-11', end: '2026-09-17', baseProgress: 78, midpUrl: 'https://docs.google.com/spreadsheets/d/10PSH2Au07721dY47WwTyvLR8XO13zAFqr4N4IBXgy6s/edit?usp=drivesdk', refDisciplines: { BIM: 100, MEC: 55, EST: 100 } },
@@ -1446,55 +1267,75 @@
   ];
 
   const DEFAULT_ACTIVITIES = [
-    // PTAR Blue Tissue
+    // PTAR Blue Tissue (10)
     { id: 'RSA-IP-DTI-10-26-01', project: 'PTAR Blue Tissue', area: 'IP', disc: 'PRO', title: 'DIAGRAMA DE TUBERÍAS E INSTRUMENTACIÓN', responsible: 'Antonio Osante Leyva', dueDate: '2026-11-20', progress: 50, stage: 'Planificación', priority: 'Alta', notes: 'En revisión de instrumentación', hipervinculo: 'https://drive.google.com/drive/folders/1LugRBIKAdWzH_yaAT5MOrxlab9LnllBd?usp=drive_link' },
-    { id: 'RSA-IP-LEQ-10-26-01', project: 'PTAR Blue Tissue', area: 'IP', disc: 'PRO', title: 'LISTADO DE EQUIPOS', responsible: 'Antonio Osante Leyva', dueDate: '2026-11-25', progress: 50, stage: 'Planificación', priority: 'Alta', notes: '', hipervinculo: 'https://drive.google.com/file/d/1fTRNqgfPdr0jvlyOB1TEpJZXGI7mRhwx/view?usp=sharing' },
-    { id: 'RSA-IP-LIN-10-26-01', project: 'PTAR Blue Tissue', area: 'IP', disc: 'PRO', title: 'LISTADO DE INSTRUMENTOS', responsible: 'Antonio Osante Leyva', dueDate: '2026-12-01', progress: 20, stage: 'Planificación', priority: 'Alta', notes: '', hipervinculo: '' },
-    { id: 'RSA-IP-LVV-10-26-01', project: 'PTAR Blue Tissue', area: 'IP', disc: 'PRO', title: 'LISTADO DE VÁLVULAS', responsible: 'Antonio Osante Leyva', dueDate: '2026-12-05', progress: 0, stage: 'Inicio', priority: 'Alta', notes: '', hipervinculo: '' },
+    { id: 'RSA-IP-LEQ-10-26-01', project: 'PTAR Blue Tissue', area: 'IP', disc: 'PRO', title: 'LISTADO DE EQUIPOS PRINCIPALES', responsible: 'Antonio Osante Leyva', dueDate: '2026-11-25', progress: 50, stage: 'Planificación', priority: 'Alta', notes: '', hipervinculo: 'https://drive.google.com/file/d/1fTRNqgfPdr0jvlyOB1TEpJZXGI7mRhwx/view?usp=sharing' },
+    { id: 'RSA-IP-LIN-10-26-01', project: 'PTAR Blue Tissue', area: 'IP', disc: 'PRO', title: 'LISTADO DE INSTRUMENTOS DE CAMPO', responsible: 'Antonio Osante Leyva', dueDate: '2026-12-01', progress: 20, stage: 'Planificación', priority: 'Alta', notes: '', hipervinculo: '' },
+    { id: 'RSA-IP-LVV-10-26-01', project: 'PTAR Blue Tissue', area: 'IP', disc: 'PRO', title: 'LISTADO DE VÁLVULAS DE PROCESO', responsible: 'Antonio Osante Leyva', dueDate: '2026-12-05', progress: 0, stage: 'Inicio', priority: 'Alta', notes: 'Por iniciar con proveedor', hipervinculo: '' },
     { id: 'RSA-IP-FTE-10-26-01', project: 'PTAR Blue Tissue', area: 'IP', disc: 'PRO', title: 'FICHAS TÉCNICAS DE EQUIPOS', responsible: 'Antonio Osante Leyva', dueDate: '2026-12-15', progress: 50, stage: 'Ejecución', priority: 'Media', notes: '', hipervinculo: 'https://drive.google.com/drive/folders/1TB8igxhihK9S17Bu5JImMkxTE9O2SOhB?usp=drive_link' },
+    { id: 'RSA-ID-BIM-10-26-01', project: 'PTAR Blue Tissue', area: 'ID', disc: 'BIM', title: 'MODELO 3D BIM REACTOR Y PRETRATAMIENTO', responsible: 'Leonardo Daniel Hernandez Saldivar', dueDate: '2026-12-18', progress: 60, stage: 'Ejecución', priority: 'Alta', notes: '', hipervinculo: 'https://docs.google.com/spreadsheets/d/134fJiOEQ26Y30WdbnmkKZvedGp0u_-SD3qTjdfgrrC4/edit?usp=drivesdk' },
     { id: 'RSA-ID-CIV-10-26-01', project: 'PTAR Blue Tissue', area: 'ID', disc: 'CIV', title: 'PLANO DE CIMENTACIÓN Y LOSA REACTOR', responsible: 'Juan Alberto Rivas Argueta', dueDate: '2026-12-22', progress: 45, stage: 'Ejecución', priority: 'Alta', notes: 'Pendiente memoria de cálculo', hipervinculo: '' },
     { id: 'RSA-ID-MEC-10-26-01', project: 'PTAR Blue Tissue', area: 'ID', disc: 'MEC', title: 'ARREGLO GENERAL DE TUBERÍAS PTAR', responsible: 'Jose Luis Reyes Flores', dueDate: '2027-01-10', progress: 35, stage: 'Ejecución', priority: 'Alta', notes: '', hipervinculo: '' },
     { id: 'RSA-ID-ELE-10-26-01', project: 'PTAR Blue Tissue', area: 'ID', disc: 'ELE', title: 'DIAGRAMA UNIFILAR Y CUADRO DE CARGAS', responsible: 'Jose Alfredo Camacho Perez', dueDate: '2027-01-18', progress: 10, stage: 'Seguimiento y Control', priority: 'Alta', notes: '', hipervinculo: '' },
+    { id: 'RSA-ID-MLM-10-26-01', project: 'PTAR Blue Tissue', area: 'ID', disc: 'MLM', title: 'LISTADO DE MATERIALES MECÁNICOS', responsible: 'Jose Luis Reyes Flores', dueDate: '2027-01-25', progress: 25, stage: 'Planificación', priority: 'Media', notes: '', hipervinculo: '' },
 
-    // PTAR Bodega Aurrera - Walmart Express - WM (2026)
+    // PTAR Bodega Aurrera - Walmart Express - WM (2026) (6)
     { id: 'RSA-IL-DTI-06-26-01', project: 'PTAR Bodega Aurrera - Walmart Express - WM (2026)', area: 'IL', disc: 'PRO', title: 'DTI PROTOTIPO BODEGA AURRERA', responsible: 'Andrea Santos Gomez', dueDate: '2026-09-10', progress: 100, stage: 'Cierre', priority: 'Media', notes: 'Aprobado por Walmart', hipervinculo: 'https://docs.google.com/spreadsheets/d/19xh4GhlXNr7fhbF9ND3JJ6056PtUWFsuFejf2v-7kqg/edit?usp=drivesdk' },
-    { id: 'RSA-ID-BIM-06-26-01', project: 'PTAR Bodega Aurrera - Walmart Express - WM (2026)', area: 'ID', disc: 'BIM', title: 'MODELO 3D REVIT PTAR PROTOTIPO', responsible: 'Leonardo Daniel Hernandez Saldivar', dueDate: '2026-09-18', progress: 100, stage: 'Cierre', priority: 'Alta', notes: '', hipervinculo: '' },
+    { id: 'RSA-ID-BIM-06-26-01', project: 'PTAR Bodega Aurrera - Walmart Express - WM (2026)', area: 'ID', disc: 'BIM', title: 'MODELO 3D REVIT PTAR PROTOTIPO', responsible: 'Leonardo Daniel Hernandez Saldivar', dueDate: '2026-09-18', progress: 100, stage: 'Cierre', priority: 'Alta', notes: '', hipervinculo: 'https://docs.google.com/spreadsheets/d/19xh4GhlXNr7fhbF9ND3JJ6056PtUWFsuFejf2v-7kqg/edit?usp=drivesdk' },
+    { id: 'RSA-ID-CIV-06-26-01', project: 'PTAR Bodega Aurrera - Walmart Express - WM (2026)', area: 'ID', disc: 'CIV', title: 'PLANO OBRA CIVIL Y CARCAMO', responsible: 'Juan Alberto Rivas Argueta', dueDate: '2026-09-20', progress: 100, stage: 'Cierre', priority: 'Media', notes: '', hipervinculo: '' },
+    { id: 'RSA-ID-MEC-06-26-01', project: 'PTAR Bodega Aurrera - Walmart Express - WM (2026)', area: 'ID', disc: 'MEC', title: 'ISOMÉTRICOS DE INTERCONEXIÓN', responsible: 'Jose Luis Reyes Flores', dueDate: '2026-09-22', progress: 100, stage: 'Cierre', priority: 'Media', notes: '', hipervinculo: '' },
     { id: 'RSA-ID-ELE-06-26-02', project: 'PTAR Bodega Aurrera - Walmart Express - WM (2026)', area: 'ID', disc: 'ELE', title: 'PLANOS DE CANALIZACIÓN Y TABLERO', responsible: 'Jose Alfredo Camacho Perez', dueDate: '2026-12-15', progress: 85, stage: 'Seguimiento y Control', priority: 'Alta', notes: 'Ajuste final de protecciones', hipervinculo: '' },
+    { id: 'RSA-ID-MLM-06-26-01', project: 'PTAR Bodega Aurrera - Walmart Express - WM (2026)', area: 'ID', disc: 'MLM', title: 'CATÁLOGO DE CONCEPTOS Y BOM', responsible: 'Andrea Santos Gomez', dueDate: '2026-12-19', progress: 90, stage: 'Seguimiento y Control', priority: 'Media', notes: '', hipervinculo: '' },
 
-    // PTAP Trapichito
-    { id: 'RSA-IP-PRO-11-26-01', project: 'PTAP Trapichito', area: 'IP', disc: 'PRO', title: 'BASES DE DISEÑO Y MEMORIA DE PROCESO', responsible: 'Roberto Marquez Martinez', dueDate: '2026-11-15', progress: 70, stage: 'Planificación', priority: 'Alta', notes: '', hipervinculo: '' },
-    { id: 'RSA-ID-CIV-11-26-01', project: 'PTAP Trapichito', area: 'ID', disc: 'CIV', title: 'PLANOS ESTRUCTURALES TANQUE CONTACTO', responsible: 'Juan Alberto Rivas Argueta', dueDate: '2026-12-28', progress: 85, stage: 'Ejecución', priority: 'Alta', notes: '', hipervinculo: '' },
+    // PTAP Trapichito (6)
+    { id: 'RSA-IP-PRO-11-26-01', project: 'PTAP Trapichito', area: 'IP', disc: 'PRO', title: 'BASES DE DISEÑO Y MEMORIA DE PROCESO', responsible: 'Roberto Marquez Martinez', dueDate: '2026-11-15', progress: 70, stage: 'Planificación', priority: 'Alta', notes: '', hipervinculo: 'https://docs.google.com/spreadsheets/d/1uRFO6EQrHo1AYNPLUfB5yvS3URR7Yq1EUKjpg2pL9W0/edit?usp=drivesdk' },
+    { id: 'RSA-IP-DTI-11-26-01', project: 'PTAP Trapichito', area: 'IP', disc: 'PRO', title: 'DIAGRAMA DE FLUJO GENERAL PTAP', responsible: 'Antonio Osante Leyva', dueDate: '2026-11-28', progress: 40, stage: 'Planificación', priority: 'Alta', notes: '', hipervinculo: '' },
+    { id: 'RSA-ID-CIV-11-26-01', project: 'PTAP Trapichito', area: 'ID', disc: 'CIV', title: 'PLANOS ESTRUCTURALES TANQUE CONTACTO', responsible: 'Juan Alberto Rivas Argueta', dueDate: '2026-12-28', progress: 85, stage: 'Ejecución', priority: 'Alta', notes: '', hipervinculo: 'https://docs.google.com/spreadsheets/d/1uRFO6EQrHo1AYNPLUfB5yvS3URR7Yq1EUKjpg2pL9W0/edit?usp=drivesdk' },
     { id: 'RSA-ID-MEC-11-26-02', project: 'PTAP Trapichito', area: 'ID', disc: 'MEC', title: 'ISOMÉTRICOS DE INTERCONEXIÓN', responsible: 'Jose Luis Reyes Flores', dueDate: '2027-01-20', progress: 15, stage: 'Inicio', priority: 'Media', notes: '', hipervinculo: '' },
+    { id: 'RSA-ID-BIM-11-26-01', project: 'PTAP Trapichito', area: 'ID', disc: 'BIM', title: 'MODELADO ARQUITECTÓNICO CASETA', responsible: 'Leonardo Daniel Hernandez Saldivar', dueDate: '2027-01-12', progress: 35, stage: 'Ejecución', priority: 'Media', notes: '', hipervinculo: '' },
+    { id: 'RSA-ID-ELE-11-26-01', project: 'PTAP Trapichito', area: 'ID', disc: 'ELE', title: 'ALIMENTACIÓN SUBESTACIÓN Y CCM', responsible: 'Jose Alfredo Camacho Perez', dueDate: '2027-02-02', progress: 10, stage: 'Inicio', priority: 'Alta', notes: '', hipervinculo: '' },
 
-    // Sistemas Walmart CEDIS Bajío
-    { id: 'RSA-IL-PRO-12-26-01', project: 'Sistemas Walmart CEDIS Bajío', area: 'IL', disc: 'PRO', title: 'DIAGRAMA DE FLUJO Y BALANCE HÍDRICO', responsible: 'Andrea Santos Gomez', dueDate: '2026-10-05', progress: 90, stage: 'Seguimiento y Control', priority: 'Alta', notes: '', hipervinculo: '' },
+    // Sistemas Walmart CEDIS Bajío (5)
+    { id: 'RSA-IL-PRO-12-26-01', project: 'Sistemas Walmart CEDIS Bajío', area: 'IL', disc: 'PRO', title: 'DIAGRAMA DE FLUJO Y BALANCE HÍDRICO', responsible: 'Andrea Santos Gomez', dueDate: '2026-10-05', progress: 90, stage: 'Seguimiento y Control', priority: 'Alta', notes: '', hipervinculo: 'https://docs.google.com/spreadsheets/d/1UhoNTrL0zTG4ub3QnhSVjz0srLT-7k9Z2Ujs76fVv_s/edit?usp=sharing' },
     { id: 'RSA-ID-BIM-12-26-01', project: 'Sistemas Walmart CEDIS Bajío', area: 'ID', disc: 'BIM', title: 'COORDINACIÓN BIM CLASH DETECTION', responsible: 'Leonardo Daniel Hernandez Saldivar', dueDate: '2026-12-18', progress: 85, stage: 'Seguimiento y Control', priority: 'Alta', notes: '', hipervinculo: '' },
-    { id: 'RSA-ID-MLM-12-26-01', project: 'Sistemas Walmart CEDIS Bajío', area: 'ID', disc: 'MLM', title: 'LISTADO DE MATERIALES Y CATÁLOGO', responsible: 'Andrea Santos Gomez', dueDate: '2026-12-20', progress: 90, stage: 'Cierre', priority: 'Media', notes: '', hipervinculo: '' },
+    { id: 'RSA-ID-MEC-12-26-01', project: 'Sistemas Walmart CEDIS Bajío', area: 'ID', disc: 'MEC', title: 'PLANO DE RED HIDRÁULICA GENERAL', responsible: 'Jose Luis Reyes Flores', dueDate: '2026-12-15', progress: 90, stage: 'Seguimiento y Control', priority: 'Alta', notes: 'Última revisión', hipervinculo: '' },
+    { id: 'RSA-ID-ELE-12-26-01', project: 'Sistemas Walmart CEDIS Bajío', area: 'ID', disc: 'ELE', title: 'DIAGRAMA DE CONTROL DE BOMBAS', responsible: 'Jose Alfredo Camacho Perez', dueDate: '2026-12-22', progress: 85, stage: 'Ejecución', priority: 'Media', notes: '', hipervinculo: '' },
+    { id: 'RSA-ID-MLM-12-26-01', project: 'Sistemas Walmart CEDIS Bajío', area: 'ID', disc: 'MLM', title: 'LISTADO DE MATERIALES Y CATÁLOGO', responsible: 'Andrea Santos Gomez', dueDate: '2026-12-20', progress: 90, stage: 'Cierre', priority: 'Media', notes: '', hipervinculo: 'https://docs.google.com/spreadsheets/d/1UhoNTrL0zTG4ub3QnhSVjz0srLT-7k9Z2Ujs76fVv_s/edit?usp=sharing' },
 
-    // Desaladoras de Emergencia
-    { id: 'RSA-ID-AGT-14-26-01', project: 'Desaladoras de Emergencia', area: 'ID', disc: 'MEC', title: 'ARREGLO GENERAL DE TUBERÍAS', responsible: 'Andrea Santos Gomez', dueDate: '2026-10-02', progress: 100, stage: 'Cierre', priority: 'Alta', notes: 'Entregado', hipervinculo: '' },
-    { id: 'RSA-ID-ELE-14-26-02', project: 'Desaladoras de Emergencia', area: 'ID', disc: 'ELE', title: 'DISEÑO DE TABLERO Y UNIFILAR', responsible: 'Jose Alfredo Camacho Perez', dueDate: '2026-10-02', progress: 65, stage: 'Ejecución', priority: 'Alta', notes: 'Pendiente revisión en sitio', hipervinculo: '' },
+    // Desaladoras Emergencias (4)
+    { id: 'RSA-IP-PRO-14-26-01', project: 'Desaladoras Emergencias', area: 'IP', disc: 'PRO', title: 'MEMORIA DE CÁLCULO ÓSMOSIS INVERSA', responsible: 'Roberto Marquez Martinez', dueDate: '2026-09-28', progress: 100, stage: 'Cierre', priority: 'Alta', notes: 'Validado', hipervinculo: 'https://docs.google.com/spreadsheets/d/12s3IhkctFj8UI4yItt96_8hYo2Xcqn2pZTZjJpcPNtQ/edit?usp=drivesdk' },
+    { id: 'RSA-ID-AGT-14-26-01', project: 'Desaladoras Emergencias', area: 'ID', disc: 'MEC', title: 'ARREGLO GENERAL DE TUBERÍAS', responsible: 'Andrea Santos Gomez', dueDate: '2026-10-02', progress: 100, stage: 'Cierre', priority: 'Alta', notes: 'Entregado', hipervinculo: '' },
+    { id: 'RSA-ID-CIV-14-26-01', project: 'Desaladoras Emergencias', area: 'ID', disc: 'CIV', title: 'PLATAFORMA Y BASES DE CONTENEDOR', responsible: 'Juan Alberto Rivas Argueta', dueDate: '2026-10-02', progress: 80, stage: 'Seguimiento y Control', priority: 'Media', notes: '', hipervinculo: '' },
+    { id: 'RSA-ID-ELE-14-26-02', project: 'Desaladoras Emergencias', area: 'ID', disc: 'ELE', title: 'DISEÑO DE TABLERO Y UNIFILAR', responsible: 'Jose Alfredo Camacho Perez', dueDate: '2026-10-02', progress: 65, stage: 'Ejecución', priority: 'Alta', notes: 'Pendiente revisión en sitio', hipervinculo: '' },
 
-    // SISTEMAS WALMART CEDIS HUAMANTLA
-    { id: 'RSA-IL-PRO-17-26-01', project: 'SISTEMAS WALMART CEDIS HUAMANTLA', area: 'IL', disc: 'PRO', title: 'DTI SISTEMAS HIDROSANITARIOS HUAMANTLA', responsible: 'Andrea Santos Gomez', dueDate: '2026-11-24', progress: 90, stage: 'Seguimiento y Control', priority: 'Alta', notes: '', hipervinculo: '' },
+    // SISTEMAS WALMART CEDIS HUAMANTLA (4)
+    { id: 'RSA-IL-PRO-17-26-01', project: 'SISTEMAS WALMART CEDIS HUAMANTLA', area: 'IL', disc: 'PRO', title: 'DTI SISTEMAS HIDROSANITARIOS HUAMANTLA', responsible: 'Andrea Santos Gomez', dueDate: '2026-11-24', progress: 90, stage: 'Seguimiento y Control', priority: 'Alta', notes: '', hipervinculo: 'https://docs.google.com/spreadsheets/d/1fnvemF9Iz30H3-IkW75OvTBOnNEUVstNQiTZuAS3YoY/edit?usp=drivesdk' },
+    { id: 'RSA-ID-MEC-17-26-01', project: 'SISTEMAS WALMART CEDIS HUAMANTLA', area: 'ID', disc: 'MEC', title: 'PLANO DE CUARTO DE MÁQUINAS', responsible: 'Jose Luis Reyes Flores', dueDate: '2026-11-20', progress: 100, stage: 'Cierre', priority: 'Alta', notes: '', hipervinculo: '' },
     { id: 'RSA-ID-ELE-17-26-01', project: 'SISTEMAS WALMART CEDIS HUAMANTLA', area: 'ID', disc: 'ELE', title: 'PLANO ELÉCTRICO CUARTO DE BOMBAS', responsible: 'Jose Alfredo Camacho Perez', dueDate: '2026-12-26', progress: 60, stage: 'Ejecución', priority: 'Alta', notes: '', hipervinculo: '' },
+    { id: 'RSA-ID-MLM-17-26-01', project: 'SISTEMAS WALMART CEDIS HUAMANTLA', area: 'ID', disc: 'MLM', title: 'LISTADO DE TUBERÍA Y ACCESORIOS', responsible: 'Roberto Carlos Hernandez Arenas', dueDate: '2026-12-30', progress: 75, stage: 'Seguimiento y Control', priority: 'Baja', notes: '', hipervinculo: '' },
 
-    // PTAR ROTOPLAS PACÍFICO
-    { id: 'RSA-IL-PRO-18-26-01', project: 'PTAR ROTOPLAS PACÍFICO', area: 'IL', disc: 'PRO', title: 'DOSSIER FINAL DE INGENIERÍA', responsible: 'Andrea Santos Gomez', dueDate: '2026-11-03', progress: 100, stage: 'Cierre', priority: 'Media', notes: 'Cierre documental completo', hipervinculo: '' },
-
-    // PTAP Colegio NorthRidge
+    // PTAP Colegio NorthRidge (4)
+    { id: 'RSA-IL-PRO-08-26-01', project: 'PTAP Colegio NorthRidge', area: 'IL', disc: 'PRO', title: 'INGENIERÍA BÁSICA Y DTI PTAP', responsible: 'Leonardo Daniel Hernandez Saldivar', dueDate: '2026-08-20', progress: 100, stage: 'Cierre', priority: 'Alta', notes: '', hipervinculo: 'https://docs.google.com/spreadsheets/d/1WkmS3mV0kl_E5Y-mMm-ukPwFqS-KeoGHLzi6R7JzRsA/edit?usp=drivesdk' },
+    { id: 'RSA-ID-BIM-08-26-01', project: 'PTAP Colegio NorthRidge', area: 'ID', disc: 'BIM', title: 'MODELO 3D INTEGRADO COLEGIO', responsible: 'Leonardo Daniel Hernandez Saldivar', dueDate: '2026-08-28', progress: 100, stage: 'Cierre', priority: 'Media', notes: '', hipervinculo: '' },
+    { id: 'RSA-ID-CIV-08-26-01', project: 'PTAP Colegio NorthRidge', area: 'ID', disc: 'CIV', title: 'PLANO DE CISTERNA Y CIMENTACIÓN', responsible: 'Juan Alberto Rivas Argueta', dueDate: '2026-11-05', progress: 90, stage: 'Seguimiento y Control', priority: 'Media', notes: '', hipervinculo: '' },
     { id: 'RSA-ID-ELE-08-26-01', project: 'PTAP Colegio NorthRidge', area: 'ID', disc: 'ELE', title: 'DIAGRAMA DE CONTROL Y ALIMENTADORES', responsible: 'Jose Alfredo Camacho Perez', dueDate: '2026-11-10', progress: 35, stage: 'Ejecución', priority: 'Alta', notes: '', hipervinculo: '' },
 
-    // Eléctrico Isla Mujeres
-    { id: 'RSA-IL-PRO-19-26-01', project: 'Eléctrico Isla Mujeres', area: 'IL', disc: 'PRO', title: 'MEMORIA DESCRIPTIVA ELÉCTRICA', responsible: 'Juan Alberto Rivas Argueta', dueDate: '2026-11-13', progress: 100, stage: 'Cierre', priority: 'Alta', notes: '', hipervinculo: '' },
-    { id: 'RSA-ID-ELE-19-26-02', project: 'Eléctrico Isla Mujeres', area: 'ID', disc: 'ELE', title: 'PLANOS AS-BUILT SUBESTACIÓN Y CCM', responsible: 'Jose Alfredo Camacho Perez', dueDate: '2026-12-19', progress: 45, stage: 'Ejecución', priority: 'Alta', notes: 'Validar levantamiento en campo', hipervinculo: '' },
+    // PTAR ROTOPLAS PACÍFICO (3)
+    { id: 'RSA-IL-PRO-18-26-01', project: 'PTAR ROTOPLAS PACÍFICO', area: 'IL', disc: 'PRO', title: 'DOSSIER FINAL DE INGENIERÍA', responsible: 'Andrea Santos Gomez', dueDate: '2026-11-03', progress: 100, stage: 'Cierre', priority: 'Media', notes: 'Cierre documental completo', hipervinculo: 'https://docs.google.com/spreadsheets/d/1gA6hqr2T2zBb0zhzDiHgHqBxfxS76DMZURNZHISaLXQ/edit?usp=drivesdk' },
+    { id: 'RSA-ID-MEC-18-26-01', project: 'PTAR ROTOPLAS PACÍFICO', area: 'ID', disc: 'MEC', title: 'PLANOS AS-BUILT MECÁNICOS', responsible: 'Jose Luis Reyes Flores', dueDate: '2026-11-01', progress: 100, stage: 'Cierre', priority: 'Media', notes: '', hipervinculo: '' },
+    { id: 'RSA-ID-ELE-18-26-01', project: 'PTAR ROTOPLAS PACÍFICO', area: 'ID', disc: 'ELE', title: 'MANUAL DE OPERACIÓN TABLERO', responsible: 'Jose Alfredo Camacho Perez', dueDate: '2026-12-10', progress: 90, stage: 'Seguimiento y Control', priority: 'Baja', notes: '', hipervinculo: '' },
 
-    // Fundación Coca Cola
-    { id: 'RSA-ID-MEC-16-26-01', project: 'Fundación Coca Cola', area: 'ID', disc: 'MEC', title: 'PLANO DE INTERCONEXIÓN MECÁNICA', responsible: 'Leonardo Daniel Hernandez Saldivar', dueDate: '2026-09-17', progress: 60, stage: 'Ejecución', priority: 'Media', notes: '', hipervinculo: '' }
+    // Fundación Coca Cola (2)
+    { id: 'RSA-ID-BIM-16-26-01', project: 'Fundación Coca Cola', area: 'ID', disc: 'BIM', title: 'MODELADO 3D SISTEMA CAPTACIÓN', responsible: 'Leonardo Daniel Hernandez Saldivar', dueDate: '2026-09-15', progress: 100, stage: 'Cierre', priority: 'Media', notes: '', hipervinculo: 'https://docs.google.com/spreadsheets/d/10PSH2Au07721dY47WwTyvLR8XO13zAFqr4N4IBXgy6s/edit?usp=drivesdk' },
+    { id: 'RSA-ID-MEC-16-26-01', project: 'Fundación Coca Cola', area: 'ID', disc: 'MEC', title: 'PLANO DE INTERCONEXIÓN MECÁNICA', responsible: 'Leonardo Daniel Hernandez Saldivar', dueDate: '2026-09-17', progress: 60, stage: 'Ejecución', priority: 'Media', notes: '', hipervinculo: '' },
+
+    // Eléctrico Isla Mujeres (2)
+    { id: 'RSA-IL-PRO-19-26-01', project: 'Eléctrico Isla Mujeres', area: 'IL', disc: 'PRO', title: 'MEMORIA DESCRIPTIVA ELÉCTRICA', responsible: 'Juan Alberto Rivas Argueta', dueDate: '2026-11-13', progress: 100, stage: 'Cierre', priority: 'Alta', notes: '', hipervinculo: 'https://docs.google.com/spreadsheets/d/1Xj4U-oOw5wEV-MdnGKp6QmAd0aEiOnX0w9DO-DfRNNA/edit?usp=drivesdk' },
+    { id: 'RSA-ID-ELE-19-26-02', project: 'Eléctrico Isla Mujeres', area: 'ID', disc: 'ELE', title: 'PLANOS AS-BUILT SUBESTACIÓN Y CCM', responsible: 'Jose Alfredo Camacho Perez', dueDate: '2026-12-19', progress: 45, stage: 'Ejecución', priority: 'Alta', notes: 'Validar levantamiento en campo', hipervinculo: '' }
   ];
 
   // ===========================================================================
-  // 3. ESTADO DE LA APLICACIÓN
+  // 3. ESTADO GLOBAL DE LA APLICACIÓN
   // ===========================================================================
   const state = {
     tab: 'resumen',
@@ -1502,18 +1343,22 @@
     appsScriptUrl: localStorage.getItem('roto_apps_script_url') || '',
     projects: JSON.parse(JSON.stringify(DEFAULT_PROJECTS)),
     employees: JSON.parse(JSON.stringify(DEFAULT_EMPLOYEES)),
-    activities: JSON.parse(localStorage.getItem('roto_auton_activities') || 'null') || JSON.parse(JSON.stringify(DEFAULT_ACTIVITIES)),
-    reminderHistory: JSON.parse(localStorage.getItem('roto_auton_rem_history') || '[]'),
-    selectedArea: 'Todas', // 'Todas', 'IL', 'IP', 'ID', 'Procesos'
+    activities: JSON.parse(localStorage.getItem('roto_rsa_activities_v2') || 'null') || JSON.parse(JSON.stringify(DEFAULT_ACTIVITIES)),
+    reminderHistory: JSON.parse(localStorage.getItem('roto_rsa_rem_history_v2') || '[]'),
+    selectedArea: 'Todas',
     selectedAreaStage: 'Todas',
     projectsViewMode: localStorage.getItem('roto_proj_view_mode') || 'list',
     activeProjectId: null,
+    projectReturnTab: 'proyectos',
     pvStageFilter: 'Todas',
-    pendWindow: 'ventana' // 'ventana', 'vencidas', 'hoy', 'proximas', 'todas'
+    pendWindow: 'ventana',
+    lastDataHash: '',
+    lastSyncTime: null,
+    isSyncing: false
   };
 
   // ===========================================================================
-  // 4. UTILIDADES DE FECHA, NORMALIZACIÓN Y RENDERIZADO
+  // 4. UTILIDADES
   // ===========================================================================
   function normText(str) {
     return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
@@ -1532,8 +1377,7 @@
   function formatDate(d) {
     if (!d || d === '-') return '-';
     const parts = String(d).split('-');
-    if (parts.length !== 3) return d;
-    return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : d;
   }
 
   function diffDaysFromCutoff(dueDateStr) {
@@ -1544,20 +1388,40 @@
     return Math.round((d - c) / 86400000);
   }
 
-  function getDetailStepForActivity(act) {
+  function triggerSmoothEnter(el) {
+    if (!el) return;
+    el.classList.remove('ui-animate');
+    void el.offsetWidth;
+    el.classList.add('ui-animate');
+  }
+
+  function updateLiveIndicator() {
+    const dot = document.getElementById('live-status-dot');
+    const txt = document.getElementById('live-status-text');
+    if (!dot || !txt) return;
+    if (state.appsScriptUrl) {
+      dot.classList.add('online');
+      txt.textContent = state.lastSyncTime ? `En vivo · Act. ${state.lastSyncTime}` : 'En vivo · Conectado';
+    } else {
+      dot.classList.remove('online');
+      txt.textContent = 'Modo local';
+    }
+  }
+
+  function getDetailStepObj(act) {
     if (act.area !== 'ID') return null;
     if (Number(act.progress || 0) >= 100 || normalizeStage(act.stage) === 'Cierre') {
-      return '5. Emisión y Validación CDE';
+      return DETAIL_STEPS[4];
     }
     const disc = String(act.disc || '').toUpperCase();
-    const found = DETAIL_STEPS.find(s => s.discs.includes(disc));
-    return found ? found.label : '3. Mecánica / Tuberías';
+    return DETAIL_STEPS.find(s => s.discs.includes(disc)) || DETAIL_STEPS[2];
   }
 
   function getEngineeringPhaseLabel(act) {
-    if (act.area === 'IL') return 'Ingeniería de Procesos (IL)';
-    if (act.area === 'IP') return 'Ingeniería de Procesos (IP)';
-    return 'Ingeniería de Detalle — ' + (getDetailStepForActivity(act) || 'ID');
+    if (act.area === 'IL') return 'Ing. Procesos (IL)';
+    if (act.area === 'IP') return 'Ing. Procesos (IP)';
+    const st = getDetailStepObj(act);
+    return 'Ing. Detalle · ' + (st ? st.short : 'ID');
   }
 
   function getProjectActivities(proj) {
@@ -1585,7 +1449,6 @@
     } else if (detActs.length > 0 && (procActs.length === 0 || procAvg >= 50)) {
       currentPhase = 'Ingeniería de Detalle (ID)';
     }
-
     return { acts, total, done, pend, progress, procActs, detActs, procAvg, detAvg, currentPhase };
   }
 
@@ -1625,7 +1488,7 @@
     const url = String(act.hipervinculo || act.Hipervinculo || act.link || act.url || '').trim();
     if (url && /^https?:\/\//i.test(url)) {
       return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="link-btn">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
         <span>Abrir archivo</span>
       </a>`;
     }
@@ -1643,7 +1506,7 @@
   }
 
   // ===========================================================================
-  // 5. RENDERIZADO: RESUMEN GENERAL (KPIs + 2 ÁREAS + 3 GRÁFICAS SVG/CSS)
+  // 5. RENDERIZADO: RESUMEN GENERAL (KPIs + 2 ÁREAS + 3 GRÁFICAS RE-ANIMADAS)
   // ===========================================================================
   function renderResumen() {
     const totalProj = state.projects.length;
@@ -1666,14 +1529,14 @@
 
     document.getElementById('resumen-kpis').innerHTML = `
       <div class="kpi-card navy"><div class="kpi-label">Total Proyectos</div><div class="kpi-value">${totalProj}</div><div class="kpi-foot">Catálogo activo RSA</div></div>
-      <div class="kpi-card green"><div class="kpi-label">Cerrados</div><div class="kpi-value">${closedCount}</div><div class="kpi-foot">Entregados al 100%</div></div>
-      <div class="kpi-card"><div class="kpi-label">En Curso (WIP)</div><div class="kpi-value">${wipCount}</div><div class="kpi-foot">Proyectos en ejecución</div></div>
+      <div class="kpi-card green"><div class="kpi-label">Terminados</div><div class="kpi-value">${closedCount}</div><div class="kpi-foot">Proyectos cerrados</div></div>
+      <div class="kpi-card"><div class="kpi-label">En Curso (WIP)</div><div class="kpi-value">${wipCount}</div><div class="kpi-foot">En ejecución activa</div></div>
       <div class="kpi-card amber"><div class="kpi-label">Pausados</div><div class="kpi-value">${pausedCount}</div><div class="kpi-foot">En espera de definición</div></div>
-      <div class="kpi-card cyan"><div class="kpi-label">Ventana -120 a +60 d</div><div class="kpi-value">${inWindow}</div><div class="kpi-foot">Actividades pendientes</div></div>
-      <div class="kpi-card navy"><div class="kpi-label">Avance Promedio</div><div class="kpi-value">${avgProg}%</div><div class="kpi-foot">Consolidado general</div></div>
+      <div class="kpi-card cyan"><div class="kpi-label">Pendientes (-120/+60 d)</div><div class="kpi-value">${inWindow}</div><div class="kpi-foot">Ventana activa</div></div>
+      <div class="kpi-card navy"><div class="kpi-label">Avance Global</div><div class="kpi-value">${avgProg}%</div><div class="kpi-foot">Consolidado general</div></div>
     `;
 
-    // SOLO 2 tarjetas consolidadas: Procesos (IL+IP) e Ingeniería de Detalle (ID)
+    // 2 Tarjetas Consolidadas: Procesos (IL+IP) e Ingeniería de Detalle (ID)
     const mProc = getAreaMetrics('Procesos');
     const mDet = getAreaMetrics('ID');
     const areasGrid = document.getElementById('resumen-areas-grid');
@@ -1705,38 +1568,41 @@
         </div>
       `;
       btn.addEventListener('click', () => {
-        state.selectedArea = item.key === 'Procesos' ? 'Todas' : 'ID';
+        state.selectedArea = item.key;
         state.selectedAreaStage = 'Todas';
         switchTab('areas');
       });
       areasGrid.appendChild(btn);
     });
 
-    // Gráfica 1: Dona SVG Estado de Proyectos
+    // Gráfica 1: Dona SVG animada desde cero
     renderDonutSVG(closedCount, wipCount, pausedCount, totalProj);
 
-    // Gráfica 2: Barras Comparativas Procesos vs Ingeniería de Detalle
+    // Gráfica 2: Procesos vs Ingeniería de Detalle (animada desde 0%)
     const maxDocs = Math.max(1, mProc.total, mDet.total);
+    const procDocsPct = Math.round((mProc.total / maxDocs) * 100);
+    const detDocsPct = Math.round((mDet.total / maxDocs) * 100);
+
     document.getElementById('chart-eng-compare').innerHTML = `
       <div class="bar-row">
         <div class="bar-row-head"><span>Procesos (IL + IP) — Documentos</span><span>${mProc.total} docs</span></div>
-        <div class="bar-row-track"><div class="bar-row-fill" style="width:${Math.round((mProc.total / maxDocs) * 100)}%;background:var(--blue);"></div></div>
+        <div class="bar-row-track"><div class="bar-row-fill" data-target="${procDocsPct}" style="width:0%;background:var(--blue);"></div></div>
       </div>
       <div class="bar-row">
-        <div class="bar-row-head"><span>Procesos (IL + IP) — Avance Promedio</span><span>${mProc.avg}%</span></div>
-        <div class="bar-row-track"><div class="bar-row-fill" style="width:${mProc.avg}%;background:var(--cyan);"></div></div>
+        <div class="bar-row-head"><span>Procesos (IL + IP) — Avance</span><span>${mProc.avg}%</span></div>
+        <div class="bar-row-track"><div class="bar-row-fill" data-target="${mProc.avg}" style="width:0%;background:var(--cyan);"></div></div>
       </div>
       <div class="bar-row" style="margin-top:6px;">
         <div class="bar-row-head"><span>Ingeniería de Detalle (ID) — Documentos</span><span>${mDet.total} docs</span></div>
-        <div class="bar-row-track"><div class="bar-row-fill" style="width:${Math.round((mDet.total / maxDocs) * 100)}%;background:var(--navy);"></div></div>
+        <div class="bar-row-track"><div class="bar-row-fill" data-target="${detDocsPct}" style="width:0%;background:var(--navy);"></div></div>
       </div>
       <div class="bar-row">
-        <div class="bar-row-head"><span>Ingeniería de Detalle (ID) — Avance Promedio</span><span>${mDet.avg}%</span></div>
-        <div class="bar-row-track"><div class="bar-row-fill" style="width:${mDet.avg}%;background:#334155;"></div></div>
+        <div class="bar-row-head"><span>Ingeniería de Detalle (ID) — Avance</span><span>${mDet.avg}%</span></div>
+        <div class="bar-row-track"><div class="bar-row-fill" data-target="${mDet.avg}" style="width:0%;background:#334155;"></div></div>
       </div>
     `;
 
-    // Gráfica 3: Barras Horizontales por Etapa Principal
+    // Gráfica 3: Actividades por Etapa Principal (animada desde 0%)
     const stageData = STAGES.map(st => ({
       name: st,
       count: state.activities.filter(a => normalizeStage(a.stage) === st).length
@@ -1745,9 +1611,20 @@
     document.getElementById('chart-stages-bar').innerHTML = stageData.map(s => `
       <div class="bar-row">
         <div class="bar-row-head"><span>${s.name}</span><span>${s.count}</span></div>
-        <div class="bar-row-track"><div class="bar-row-fill" style="width:${Math.round((s.count / maxSt) * 100)}%;background:var(--blue);"></div></div>
+        <div class="bar-row-track"><div class="bar-row-fill" data-target="${Math.round((s.count / maxSt) * 100)}" style="width:0%;background:var(--rotoplas);"></div></div>
       </div>
     `).join('');
+
+    // Disparar animación progresiva de las barras
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        document.querySelectorAll('#tab-resumen .bar-row-fill[data-target]').forEach((bar, i) => {
+          setTimeout(() => {
+            bar.style.width = bar.dataset.target + '%';
+          }, i * 55);
+        });
+      });
+    });
   }
 
   function renderDonutSVG(closed, wip, paused, total) {
@@ -1758,15 +1635,16 @@
     const p2 = (wip / t) * c;
     const p3 = (paused / t) * c;
 
-    document.getElementById('chart-status-donut').innerHTML = `
+    const wrap = document.getElementById('chart-status-donut');
+    wrap.innerHTML = `
       <svg width="144" height="144" viewBox="0 0 144 144" aria-label="Gráfica de estado de proyectos">
         <circle cx="72" cy="72" r="${r}" fill="none" stroke="#E2E8F0" stroke-width="18"></circle>
-        <circle cx="72" cy="72" r="${r}" fill="none" stroke="#059669" stroke-width="18"
-          stroke-dasharray="${p1} ${c}" stroke-dashoffset="0" transform="rotate(-90 72 72)"></circle>
-        <circle cx="72" cy="72" r="${r}" fill="none" stroke="#0085CA" stroke-width="18"
-          stroke-dasharray="${p2} ${c}" stroke-dashoffset="-${p1}" transform="rotate(-90 72 72)"></circle>
-        <circle cx="72" cy="72" r="${r}" fill="none" stroke="#D97706" stroke-width="18"
-          stroke-dasharray="${p3} ${c}" stroke-dashoffset="-${p1 + p2}" transform="rotate(-90 72 72)"></circle>
+        <circle class="donut-seg" data-da="${p1} ${c}" data-do="0" cx="72" cy="72" r="${r}" fill="none" stroke="#059669" stroke-width="18"
+          stroke-dasharray="0 ${c}" stroke-dashoffset="0" transform="rotate(-90 72 72)"></circle>
+        <circle class="donut-seg" data-da="${p2} ${c}" data-do="-${p1}" cx="72" cy="72" r="${r}" fill="none" stroke="#0085CA" stroke-width="18"
+          stroke-dasharray="0 ${c}" stroke-dashoffset="0" transform="rotate(-90 72 72)"></circle>
+        <circle class="donut-seg" data-da="${p3} ${c}" data-do="-${p1 + p2}" cx="72" cy="72" r="${r}" fill="none" stroke="#D97706" stroke-width="18"
+          stroke-dasharray="0 ${c}" stroke-dashoffset="0" transform="rotate(-90 72 72)"></circle>
         <text x="72" y="68" text-anchor="middle" font-size="22" font-weight="800" fill="#002B7F">${total}</text>
         <text x="72" y="85" text-anchor="middle" font-size="10" font-weight="700" fill="#64748B">PROYECTOS</text>
       </svg>
@@ -1776,26 +1654,34 @@
         <div class="legend-item"><span class="legend-left"><span class="legend-dot" style="background:#D97706;"></span>Pausado</span><strong>${paused}</strong></div>
       </div>
     `;
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        wrap.querySelectorAll('.donut-seg').forEach(seg => {
+          seg.setAttribute('stroke-dasharray', seg.dataset.da);
+          seg.setAttribute('stroke-dashoffset', seg.dataset.do);
+        });
+      });
+    });
   }
 
   // ===========================================================================
-  // 6. RENDERIZADO: ÁREAS DE INGENIERÍA (IL, IP, ID + 5 ETAPAS + HIPERVÍNCULO)
+  // 6. RENDERIZADO: ÁREAS DE INGENIERÍA
   // ===========================================================================
   function renderAreas() {
     const topCards = document.getElementById('areas-top-cards');
     topCards.innerHTML = '';
 
-    const defs = [
+    [
       { code: 'IL', title: 'IL — Industria Ligera', sub: 'Procesos ligeros, comerciales y prototipos', cls: 'cyan' },
       { code: 'IP', title: 'IP — Industria Pesada', sub: 'Procesos industriales y plantas de gran capacidad', cls: 'blue' },
-      { code: 'ID', title: 'ID — Ingeniería de Detalle', sub: 'BIM, Civil, Mecánica, Eléctrica y Validación CDE', cls: '' }
-    ];
-
-    defs.forEach(d => {
+      { code: 'ID', title: 'ID — Ingeniería de Detalle', sub: 'BIM, Civil, Mecánica, Eléctrica y Emisión CDE', cls: '' }
+    ].forEach(d => {
       const m = getAreaMetrics(d.code);
+      const isAct = state.selectedArea === d.code || (state.selectedArea === 'Procesos' && (d.code === 'IL' || d.code === 'IP'));
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'area-card' + (state.selectedArea === d.code ? ' active' : '');
+      btn.className = 'area-card' + (isAct ? ' active' : '');
       btn.innerHTML = `
         <div class="area-head">
           <span class="area-tag ${d.cls}">${d.code}</span>
@@ -1816,29 +1702,30 @@
         state.selectedArea = d.code;
         state.selectedAreaStage = 'Todas';
         renderAreas();
+        triggerSmoothEnter(document.getElementById('areas-detail-card'));
       });
       topCards.appendChild(btn);
     });
 
     const titleMap = {
       'Todas': 'Áreas de Ingeniería',
+      'Procesos': 'Procesos (IL + IP)',
       'IL': 'IL — Industria Ligera',
       'IP': 'IP — Industria Pesada',
       'ID': 'ID — Ingeniería de Detalle'
     };
     document.getElementById('areas-detail-title').textContent = titleMap[state.selectedArea] || 'Áreas de Ingeniería';
 
-    const baseList = state.selectedArea === 'Todas'
-      ? state.activities
-      : state.activities.filter(a => a.area === state.selectedArea);
+    let baseList = state.activities;
+    if (state.selectedArea === 'Procesos') {
+      baseList = state.activities.filter(a => a.area === 'IL' || a.area === 'IP');
+    } else if (state.selectedArea !== 'Todas') {
+      baseList = state.activities.filter(a => a.area === state.selectedArea);
+    }
 
-    // Píldoras de las 5 etapas
     const pillsEl = document.getElementById('areas-stage-pills');
     pillsEl.innerHTML = '';
     const stageOptions = ['Todas', ...STAGES];
-    if (baseList.some(a => normalizeStage(a.stage) === 'Sin etapa asignada')) {
-      stageOptions.push('Sin etapa asignada');
-    }
 
     stageOptions.forEach(st => {
       const subset = st === 'Todas' ? baseList : baseList.filter(a => normalizeStage(a.stage) === st);
@@ -1846,7 +1733,7 @@
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'pill-btn' + (state.selectedAreaStage === st ? ' active' : '');
-      b.innerHTML = `<span>${st === 'Todas' ? 'Todas las etapas' : st}</span><span class="pill-count">${subset.length} &middot; ${avg}%</span>`;
+      b.innerHTML = `<span>${st === 'Todas' ? 'Todas' : st}</span><span class="pill-count">${subset.length} &middot; ${avg}%</span>`;
       b.addEventListener('click', () => {
         state.selectedAreaStage = st;
         renderAreas();
@@ -1860,33 +1747,54 @@
 
     document.getElementById('areas-detail-count').textContent = `${filtered.length} actividades`;
     const tbody = document.getElementById('areas-table-body');
+    tbody.innerHTML = '';
+
     if (!filtered.length) {
       tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;padding:24px;color:var(--text-light);">Sin actividades registradas para esta selección.</td></tr>';
       return;
     }
 
-    tbody.innerHTML = filtered.map(a => {
-      const stLabel = Number(a.progress || 0) >= 100 ? '<span class="badge badge-green">Terminado</span>' : Number(a.progress || 0) > 0 ? '<span class="badge badge-blue">En proceso</span>' : '<span class="badge badge-slate">No iniciado</span>';
-      return `
-        <tr>
-          <td class="mono truncate" title="${a.id}">${a.id}</td>
-          <td class="truncate" style="font-weight:700;color:var(--navy);" title="${a.project}">${a.project}</td>
-          <td style="max-width:210px;">${a.title}</td>
-          <td><span class="badge badge-blue">${a.area}</span></td>
-          <td class="truncate">${a.responsible}</td>
-          <td><strong>${a.disc}</strong></td>
-          <td style="white-space:nowrap;">${formatDate(a.dueDate)}</td>
-          <td>${stLabel}</td>
-          <td>${renderProgressBar(a.progress)}</td>
-          <td class="truncate" title="${a.notes || ''}">${a.notes || '--'}</td>
-          <td>${renderHyperlinkCell(a)}</td>
-        </tr>
+    filtered.forEach(a => {
+      const tr = document.createElement('tr');
+      const stLabel = Number(a.progress || 0) >= 100
+        ? '<span class="badge badge-green">Terminado</span>'
+        : Number(a.progress || 0) > 0
+          ? '<span class="badge badge-blue">En proceso</span>'
+          : '<span class="badge badge-slate">No iniciado</span>';
+
+      tr.innerHTML = `
+        <td class="mono truncate col-code" title="${a.id}">${a.id}</td>
+        <td>
+          <button type="button" class="proj-link-btn" title="Abrir proyecto ${a.project}">
+            <span>${a.project}</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </td>
+        <td class="col-desc">${a.title}</td>
+        <td><span class="badge badge-blue">${a.area}</span></td>
+        <td class="truncate col-resp" title="${a.responsible}">${a.responsible}</td>
+        <td><strong>${a.disc}</strong></td>
+        <td style="white-space:nowrap;">${formatDate(a.dueDate)}</td>
+        <td>${stLabel}</td>
+        <td>${renderProgressBar(a.progress)}</td>
+        <td class="truncate col-notes" title="${a.notes || ''}">${a.notes || '--'}</td>
+        <td>${renderHyperlinkCell(a)}</td>
       `;
-    }).join('');
+
+      tr.querySelector('.proj-link-btn').addEventListener('click', () => {
+        const match = state.projects.find(p => normText(p.name) === normText(a.project));
+        if (match) {
+          openProjectView(match.idProyecto, 'areas');
+        } else {
+          showToast('No se encontró el proyecto en el catálogo.', 'error');
+        }
+      });
+      tbody.appendChild(tr);
+    });
   }
 
   // ===========================================================================
-  // 7. RENDERIZADO: PROYECTOS (LISTA / CUADROS + HOVER PREVIEW + VISTA DEDICADA)
+  // 7. RENDERIZADO: PROYECTOS (CATÁLOGO + HOVER PREVIEW + VISTA DEDICADA)
   // ===========================================================================
   function populateProjectFilters() {
     const selLeader = document.getElementById('filter-proj-leader');
@@ -1930,7 +1838,6 @@
     list.forEach(p => {
       const m = computeProjectMetrics(p);
 
-      // Fila Lista
       const tr = document.createElement('tr');
       tr.className = 'clickable';
       tr.innerHTML = `
@@ -1946,10 +1853,9 @@
       tr.addEventListener('mouseenter', ev => showHoverPreview(p, ev));
       tr.addEventListener('mousemove', positionHoverPreview);
       tr.addEventListener('mouseleave', hideHoverPreview);
-      tr.addEventListener('click', () => { hideHoverPreview(); openProjectView(p.idProyecto); });
+      tr.addEventListener('click', () => { hideHoverPreview(); openProjectView(p.idProyecto, 'proyectos'); });
       tbody.appendChild(tr);
 
-      // Tarjeta Cuadros
       const card = document.createElement('div');
       card.className = 'proj-card';
       card.innerHTML = `
@@ -1975,12 +1881,11 @@
       card.addEventListener('mouseenter', ev => showHoverPreview(p, ev));
       card.addEventListener('mousemove', positionHoverPreview);
       card.addEventListener('mouseleave', hideHoverPreview);
-      card.addEventListener('click', () => { hideHoverPreview(); openProjectView(p.idProyecto); });
+      card.addEventListener('click', () => { hideHoverPreview(); openProjectView(p.idProyecto, 'proyectos'); });
       grid.appendChild(card);
     });
   }
 
-  // Hover Preview inteligente
   function showHoverPreview(p, ev) {
     const m = computeProjectMetrics(p);
     const discs = p.refDisciplines || {};
@@ -2031,17 +1936,31 @@
     document.getElementById('hover-popover').classList.remove('visible');
   }
 
-  // Vista Dedicada de Proyecto
-  function openProjectView(idProyecto) {
+  function openProjectView(idProyecto, returnTab) {
     state.activeProjectId = idProyecto;
+    state.projectReturnTab = returnTab || 'proyectos';
     state.pvStageFilter = 'Todas';
+
+    if (state.tab !== 'proyectos') {
+      state.tab = 'proyectos';
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === 'proyectos');
+      });
+      ['resumen', 'areas', 'proyectos', 'pendientes', 'recordatorios'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== 'proyectos');
+      });
+    }
+
+    document.getElementById('btn-back-label').textContent = state.projectReturnTab === 'areas'
+      ? 'Volver a Áreas de Ingeniería'
+      : 'Volver a Catálogo Proyectos';
+
     document.getElementById('projects-catalog-view').classList.add('hidden');
     const pv = document.getElementById('project-dedicated-view');
-    pv.classList.remove('hidden', 'project-view-animate');
-    void pv.offsetWidth;
-    pv.classList.add('project-view-animate');
+    pv.classList.remove('hidden');
     document.getElementById('pv-obs-panel').classList.add('hidden');
     renderProjectDedicatedView();
+    triggerSmoothEnter(pv);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -2069,12 +1988,10 @@
       <span><strong>Documentos:</strong> ${m.done} / ${m.total} (${m.progress}%)</span>
     `;
 
-    // Poblar selector de observaciones
     const obsSel = document.getElementById('obs-target');
     obsSel.innerHTML = `<option value="__GENERAL__">General del Proyecto — ${proj.name}</option>` +
       m.acts.map(a => `<option value="${a.id}">${a.id} — ${a.title}</option>`).join('');
 
-    // Flujo Macro: Procesos (IL/IP) -> Detalle (ID)
     document.getElementById('pv-macro-status-badge').textContent = m.currentPhase;
     const isProcCurrent = m.currentPhase.includes('Procesos');
     const isDetCurrent = m.currentPhase.includes('Detalle');
@@ -2085,7 +2002,7 @@
           <strong style="color:var(--navy);font-size:13px;">Ingeniería de Procesos (IL / IP)</strong>
           <span class="badge ${m.procAvg >= 100 ? 'badge-green' : 'badge-blue'}">${m.procAvg}%</span>
         </div>
-        <div style="font-size:11px;color:var(--text-light);margin-bottom:8px;">${m.procActs.length} documentos asignados a Procesos</div>
+        <div style="font-size:11px;color:var(--text-light);margin-bottom:8px;">${m.procActs.length} documentos en Procesos</div>
         ${renderProgressBar(m.procAvg)}
       </div>
       <div class="macro-arrow" style="color:var(--blue);">
@@ -2096,15 +2013,13 @@
           <strong style="color:var(--navy);font-size:13px;">Ingeniería de Detalle (ID)</strong>
           <span class="badge ${m.detAvg >= 100 ? 'badge-green' : 'badge-blue'}">${m.detAvg}%</span>
         </div>
-        <div style="font-size:11px;color:var(--text-light);margin-bottom:8px;">${m.detActs.length} documentos asignados a Detalle</div>
+        <div style="font-size:11px;color:var(--text-light);margin-bottom:8px;">${m.detActs.length} documentos en Detalle</div>
         ${renderProgressBar(m.detAvg)}
       </div>
     `;
 
-    // 5 Pasos de Ingeniería de Detalle (ID)
-    const stepsEl = document.getElementById('pv-detail-steps');
-    stepsEl.innerHTML = DETAIL_STEPS.map(step => {
-      const stepActs = m.detActs.filter(a => getDetailStepForActivity(a) === step.label);
+    document.getElementById('pv-detail-steps').innerHTML = DETAIL_STEPS.map(step => {
+      const stepActs = m.detActs.filter(a => getDetailStepObj(a)?.key === step.key);
       const pct = stepActs.length ? Math.round(stepActs.reduce((s, a) => s + Number(a.progress || 0), 0) / stepActs.length) : 0;
       const stTxt = stepActs.length === 0 ? 'Sin asignar' : pct >= 100 ? 'Completado' : pct > 0 ? 'En curso' : 'Pendiente';
       return `
@@ -2116,7 +2031,6 @@
       `;
     }).join('');
 
-    // 5 Tarjetas de Etapas Principales
     const stageCards = document.getElementById('pv-stage-cards');
     stageCards.innerHTML = '';
     STAGES.forEach(st => {
@@ -2139,34 +2053,34 @@
       stageCards.appendChild(btn);
     });
 
-    // Tabla de Actividades del Proyecto
     const filteredActs = state.pvStageFilter === 'Todas'
       ? m.acts
       : m.acts.filter(a => normalizeStage(a.stage) === state.pvStageFilter);
 
     document.getElementById('pv-table-count').textContent = `${filteredActs.length} documentos`;
     const tbody = document.getElementById('pv-activities-tbody');
+    tbody.innerHTML = '';
+
     if (!filteredActs.length) {
       tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;padding:24px;color:var(--text-light);">Sin actividades registradas para esta etapa.</td></tr>';
       return;
     }
 
-    tbody.innerHTML = '';
     filteredActs.forEach(a => {
       const tr = document.createElement('tr');
       const phaseCls = a.area === 'ID' ? 'badge-blue' : 'badge-amber';
       tr.innerHTML = `
-        <td class="mono truncate" title="${a.id}">${a.id}</td>
-        <td style="max-width:210px;font-weight:600;">${a.title}</td>
+        <td class="mono truncate col-code" title="${a.id}">${a.id}</td>
+        <td class="col-desc" style="font-weight:600;">${a.title}</td>
         <td><span class="badge ${phaseCls}">${getEngineeringPhaseLabel(a)}</span></td>
         <td style="white-space:nowrap;">${normalizeStage(a.stage)}</td>
-        <td class="truncate">${a.responsible}</td>
+        <td class="truncate col-resp" title="${a.responsible}">${a.responsible}</td>
         <td><strong>${a.disc}</strong></td>
         <td style="white-space:nowrap;">${formatDate(a.dueDate)}</td>
         <td>${renderProgressBar(a.progress)}</td>
         <td>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
-            <span class="truncate" style="max-width:130px;color:var(--text-muted);" title="${a.notes || ''}">${a.notes || '--'}</span>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:5px;">
+            <span class="truncate col-notes" style="color:var(--text-muted);" title="${a.notes || ''}">${a.notes || '--'}</span>
             <button type="button" class="btn btn-outline btn-sm btn-quick-note">Nota</button>
           </div>
         </td>
@@ -2190,13 +2104,6 @@
       selStage.innerHTML = '<option value="Todas">Etapa: Todas</option>' +
         STAGES.map(s => `<option value="${s}">${s}</option>`).join('');
     }
-    const selProj = document.getElementById('filter-pend-project');
-    const projs = [...new Set(state.activities.map(a => a.project))].sort();
-    const cp = selProj.value;
-    selProj.innerHTML = '<option value="Todos">Proyecto: Todos</option>' +
-      projs.map(p => `<option value="${p}">${p}</option>`).join('');
-    if (projs.includes(cp)) selProj.value = cp;
-
     const selResp = document.getElementById('filter-pend-resp');
     const resps = [...new Set(state.activities.map(a => a.responsible))].sort();
     const cr = selResp.value;
@@ -2237,7 +2144,6 @@
     const fArea = document.getElementById('filter-pend-area').value;
     const fStage = document.getElementById('filter-pend-stage').value;
     const fPrio = document.getElementById('filter-pend-priority').value;
-    const fProj = document.getElementById('filter-pend-project').value;
     const fResp = document.getElementById('filter-pend-resp').value;
 
     const list = openActs.filter(a => {
@@ -2251,7 +2157,6 @@
       if (fArea === 'ID' && a.area !== 'ID') return false;
       if (fStage !== 'Todas' && normalizeStage(a.stage) !== fStage) return false;
       if (fPrio !== 'Todas' && (a.priority || 'Media') !== fPrio) return false;
-      if (fProj !== 'Todos' && a.project !== fProj) return false;
       if (fResp !== 'Todos' && a.responsible !== fResp) return false;
       return true;
     }).sort((a, b) => (diffDaysFromCutoff(a.dueDate) ?? 9999) - (diffDaysFromCutoff(b.dueDate) ?? 9999));
@@ -2259,30 +2164,30 @@
     document.getElementById('pend-table-count').textContent = `${list.length} registros`;
     const tbody = document.getElementById('pend-table-body');
     if (!list.length) {
-      tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;padding:24px;color:var(--text-light);">No hay actividades pendientes para los filtros seleccionados.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:24px;color:var(--text-light);">No hay actividades pendientes para los filtros seleccionados.</td></tr>';
       return;
     }
 
     tbody.innerHTML = list.map(a => {
       const d = diffDaysFromCutoff(a.dueDate);
       let dayBadge = '<span class="badge badge-slate">Sin fecha</span>';
+      let stBadge = '<span class="badge badge-slate">Pendiente</span>';
       if (d !== null) {
-        if (d < 0) dayBadge = `<span class="badge badge-red">${d} d</span>`;
-        else if (d === 0) dayBadge = '<span class="badge badge-amber">Hoy (0 d)</span>';
-        else dayBadge = `<span class="badge badge-blue">+${d} d</span>`;
+        if (d < 0) { dayBadge = `<span class="badge badge-red">${d} d</span>`; stBadge = '<span class="badge badge-red">Vencida</span>'; }
+        else if (d === 0) { dayBadge = '<span class="badge badge-amber">Hoy (0 d)</span>'; stBadge = '<span class="badge badge-amber">Vence Hoy</span>'; }
+        else { dayBadge = `<span class="badge badge-blue">+${d} d</span>`; stBadge = '<span class="badge badge-blue">Próxima</span>'; }
       }
       return `
         <tr>
           <td>${dayBadge}</td>
-          <td class="mono truncate" title="${a.id}">${a.id}</td>
-          <td class="truncate" style="font-weight:700;color:var(--navy);" title="${a.project}">${a.project}</td>
-          <td style="max-width:210px;">${a.title}</td>
-          <td style="white-space:nowrap;"><span class="badge badge-slate">${a.area}</span> ${normalizeStage(a.stage)}</td>
-          <td class="truncate">${a.responsible}</td>
-          <td style="white-space:nowrap;">${formatDate(a.dueDate)}</td>
+          <td>${stBadge}</td>
           <td>${renderPriorityBadge(a.priority || 'Media')}</td>
+          <td style="font-weight:700;color:var(--navy);">${a.project}</td>
+          <td><div style="font-weight:600;">${a.title}</div><div class="mono">${a.id}</div></td>
+          <td style="white-space:nowrap;"><span class="badge badge-slate">${a.area}</span> ${normalizeStage(a.stage)}</td>
+          <td class="truncate col-resp">${a.responsible}</td>
+          <td style="white-space:nowrap;">${formatDate(a.dueDate)}</td>
           <td>${renderProgressBar(a.progress)}</td>
-          <td>${renderHyperlinkCell(a)}</td>
         </tr>
       `;
     }).join('');
@@ -2373,7 +2278,7 @@
       detail
     });
     state.reminderHistory = state.reminderHistory.slice(0, 50);
-    localStorage.setItem('roto_auton_rem_history', JSON.stringify(state.reminderHistory));
+    localStorage.setItem('roto_rsa_rem_history_v2', JSON.stringify(state.reminderHistory));
     renderReminderHistory();
   }
 
@@ -2395,36 +2300,48 @@
   }
 
   // ===========================================================================
-  // 10. INTEGRACIÓN GOOGLE APPS SCRIPT (GET SYNC, POST OBSERVACIÓN Y RECORDATORIO)
+  // 10. SINCRONIZACIÓN EN VIVO (POLLING 15s) Y ESCRITURA APPS SCRIPT
   // ===========================================================================
-  async function syncFromAppsScript() {
+  async function syncFromAppsScript(silent) {
     if (!state.appsScriptUrl) {
-      showToast('Configura primero la URL de Google Apps Script.', 'error');
-      document.getElementById('modal-config').classList.remove('hidden');
+      if (!silent) {
+        showToast('Configura primero la URL de Google Apps Script.', 'error');
+        document.getElementById('modal-config').classList.remove('hidden');
+      }
+      updateLiveIndicator();
       return;
     }
-    showToast('Sincronizando datos con Google Sheets...', '');
+    if (state.isSyncing) return;
+    state.isSyncing = true;
+    if (!silent) showToast('Sincronizando con Google Sheets...', '');
+
     try {
       const res = await fetch(state.appsScriptUrl);
-      if (!res.ok) throw new Error('Error HTTP ' + res.status);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
-      if (Array.isArray(data.projects) && data.projects.length) {
-        state.projects = data.projects;
+      const newHash = JSON.stringify({ p: data.projects || [], a: data.activities || [], e: data.employees || [] });
+      state.lastSyncTime = new Date().toLocaleTimeString('es-MX', { hour12: false });
+      updateLiveIndicator();
+
+      if (newHash !== state.lastDataHash) {
+        state.lastDataHash = newHash;
+        if (Array.isArray(data.projects) && data.projects.length) state.projects = data.projects;
+        if (Array.isArray(data.activities) && data.activities.length) {
+          state.activities = data.activities.map(a => ({
+            ...a,
+            hipervinculo: a.hipervinculo || a.Hipervinculo || a.link || a.url || ''
+          }));
+          localStorage.setItem('roto_rsa_activities_v2', JSON.stringify(state.activities));
+        }
+        if (Array.isArray(data.employees) && data.employees.length) state.employees = data.employees;
+        renderAll();
+        if (silent) showToast('Datos actualizados automáticamente desde Sheets.', 'success');
       }
-      if (Array.isArray(data.activities) && data.activities.length) {
-        state.activities = data.activities.map(a => ({
-          ...a,
-          hipervinculo: a.hipervinculo || a.Hipervinculo || a.link || a.url || ''
-        }));
-        localStorage.setItem('roto_auton_activities', JSON.stringify(state.activities));
-      }
-      if (Array.isArray(data.employees) && data.employees.length) {
-        state.employees = data.employees;
-      }
-      renderAll();
-      showToast('Sincronización completada correctamente.', 'success');
+      if (!silent) showToast('Sincronización completada.', 'success');
     } catch (err) {
-      showToast('No se pudo conectar con Apps Script: ' + err.message, 'error');
+      if (!silent) showToast('Error al conectar con Apps Script: ' + err.message, 'error');
+    } finally {
+      state.isSyncing = false;
     }
   }
 
@@ -2448,7 +2365,7 @@
       const act = state.activities.find(a => a.id === target);
       if (act) {
         act.notes = act.notes ? `${act.notes} | ${nota}` : nota;
-        localStorage.setItem('roto_auton_activities', JSON.stringify(state.activities));
+        localStorage.setItem('roto_rsa_activities_v2', JSON.stringify(state.activities));
       }
     }
 
@@ -2460,9 +2377,10 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
-        showToast('Observación enviada a Google Sheets y actualizada en pantalla.', 'success');
+        showToast('Observación enviada a Google Sheets.', 'success');
+        setTimeout(() => syncFromAppsScript(true), 2500);
       } catch (err) {
-        showToast('Guardada localmente (error de red al enviar a Sheets).', 'error');
+        showToast('Guardada localmente (error de red).', 'error');
       }
     } else {
       showToast('Observación guardada localmente. Configura Apps Script para enviarla a Sheets.', 'success');
@@ -2476,7 +2394,7 @@
 
   async function sendReminderViaScript(emp, inWin) {
     if (!state.appsScriptUrl) {
-      showToast('Configura la URL de Apps Script o utiliza "Abrir en Correo".', 'error');
+      showToast('Configura la URL de Apps Script o usa "Abrir en Correo".', 'error');
       return;
     }
     const payload = {
@@ -2510,7 +2428,10 @@
       btn.classList.toggle('active', btn.dataset.tab === tabName);
     });
     ['resumen', 'areas', 'proyectos', 'pendientes', 'recordatorios'].forEach(t => {
-      document.getElementById('tab-' + t).classList.toggle('hidden', t !== tabName);
+      const sec = document.getElementById('tab-' + t);
+      const isTarget = t === tabName;
+      sec.classList.toggle('hidden', !isTarget);
+      if (isTarget) triggerSmoothEnter(sec);
     });
     if (tabName === 'proyectos') {
       document.getElementById('projects-catalog-view').classList.remove('hidden');
@@ -2542,7 +2463,6 @@
       renderAll();
     });
 
-    // Modal Apps Script
     document.getElementById('btn-open-config').addEventListener('click', () => {
       document.getElementById('input-script-url').value = state.appsScriptUrl;
       document.getElementById('modal-config').classList.remove('hidden');
@@ -2554,18 +2474,19 @@
       state.appsScriptUrl = document.getElementById('input-script-url').value.trim();
       localStorage.setItem('roto_apps_script_url', state.appsScriptUrl);
       document.getElementById('modal-config').classList.add('hidden');
+      updateLiveIndicator();
       showToast('URL de Apps Script guardada.', 'success');
+      if (state.appsScriptUrl) syncFromAppsScript(false);
     });
-    document.getElementById('btn-sync-now').addEventListener('click', syncFromAppsScript);
+    document.getElementById('btn-sync-now').addEventListener('click', () => syncFromAppsScript(false));
 
-    // Áreas
     document.getElementById('btn-area-all').addEventListener('click', () => {
       state.selectedArea = 'Todas';
       state.selectedAreaStage = 'Todas';
       renderAreas();
+      triggerSmoothEnter(document.getElementById('areas-detail-card'));
     });
 
-    // Proyectos: Switch Lista / Cuadros y filtros
     document.getElementById('btn-view-list').addEventListener('click', () => {
       state.projectsViewMode = 'list';
       localStorage.setItem('roto_proj_view_mode', 'list');
@@ -2581,11 +2502,17 @@
       document.getElementById(id).addEventListener('change', renderProjectsCatalog);
     });
 
-    // Vista Dedicada Proyecto
     document.getElementById('btn-back-catalog').addEventListener('click', () => {
-      document.getElementById('project-dedicated-view').classList.add('hidden');
-      document.getElementById('projects-catalog-view').classList.remove('hidden');
+      if (state.projectReturnTab === 'areas') {
+        switchTab('areas');
+      } else {
+        document.getElementById('project-dedicated-view').classList.add('hidden');
+        const cat = document.getElementById('projects-catalog-view');
+        cat.classList.remove('hidden');
+        triggerSmoothEnter(cat);
+      }
     });
+
     document.getElementById('btn-toggle-obs').addEventListener('click', () => {
       document.getElementById('pv-obs-panel').classList.toggle('hidden');
     });
@@ -2598,22 +2525,31 @@
       renderProjectDedicatedView();
     });
 
-    // Filtros Pendientes
-    ['filter-pend-area', 'filter-pend-stage', 'filter-pend-priority', 'filter-pend-project', 'filter-pend-resp'].forEach(id => {
+    ['filter-pend-area', 'filter-pend-stage', 'filter-pend-priority', 'filter-pend-resp'].forEach(id => {
       document.getElementById(id).addEventListener('change', renderPendientes);
     });
 
-    // Historial recordatorios
     document.getElementById('btn-clear-history').addEventListener('click', () => {
       state.reminderHistory = [];
-      localStorage.removeItem('roto_auton_rem_history');
+      localStorage.removeItem('roto_rsa_rem_history_v2');
       renderReminderHistory();
+    });
+
+    // Polling automático cada 15 segundos y al volver a la pestaña
+    setInterval(() => {
+      if (state.appsScriptUrl && !document.hidden) syncFromAppsScript(true);
+    }, 15000);
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && state.appsScriptUrl) syncFromAppsScript(true);
     });
   }
 
   window.addEventListener('DOMContentLoaded', () => {
     initEvents();
+    updateLiveIndicator();
     renderAll();
+    if (state.appsScriptUrl) syncFromAppsScript(true);
   });
 })();
 </script>
